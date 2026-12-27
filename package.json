@@ -1,0 +1,50 @@
+{
+  "name": "accordpay",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=24.15.0"
+  },
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env --use-env-proxy --import tsx scripts/dev.ts",
+    "server": "node --env-file-if-exists=.env --use-env-proxy --import tsx server/index.ts",
+    "web": "vite --config web/vite.config.ts",
+    "build": "tsc --noEmit && vite build --config web/vite.config.ts",
+    "test": "node --env-file-if-exists=.env --import tsx --test shared/*.test.ts server/*.test.ts",
+    "test:contract": "bash scripts/cargo.sh test --workspace",
+    "build:contract": "bash scripts/build-contract.sh",
+    "deploy": "node --env-file-if-exists=.env --use-env-proxy --import tsx scripts/testnet.ts deploy",
+    "verify:testnet": "node --env-file-if-exists=.env --use-env-proxy --import tsx scripts/testnet.ts verify",
+    "seed:demo": "node --env-file-if-exists=.env --import tsx scripts/seed-demo.ts",
+    "audit:testnet": "node --env-file-if-exists=.env --use-env-proxy --import tsx scripts/audit.ts",
+    "test:api": "node --env-file-if-exists=.env --use-env-proxy --import tsx scripts/api-smoke.ts",
+    "mint:demo": "node --env-file-if-exists=.env --use-env-proxy --import tsx scripts/testnet.ts mint",
+    "test:network-negative": "node --env-file-if-exists=.env --use-env-proxy --import tsx scripts/negative-testnet.ts",
+    "report": "node --env-file-if-exists=.env --import tsx scripts/report.ts",
+    "preflight:browser": "node --env-file-if-exists=.env --use-env-proxy --import tsx scripts/browser-preflight.ts"
+  },
+  "dependencies": {
+    "@stellar/freighter-api": "6.0.2",
+    "@stellar/stellar-sdk": "17.5.0",
+    "express": "5.2.1",
+    "react": "19.2.3",
+    "react-dom": "19.2.3"
+  },
+  "devDependencies": {
+    "@types/express": "5.0.6",
+    "@types/node": "24.10.1",
+    "@types/react": "19.2.7",
+    "@types/react-dom": "19.2.3",
+    "@vitejs/plugin-react": "5.1.2",
+    "prettier": "3.10.3",
+    "tsx": "4.21.0",
+    "typescript": "5.9.3",
+    "vite": "7.3.8"
+  },
+  "overrides": {
+    "axios": "^1.22.0",
+    "semver": "^7.7.4",
+    "esbuild": "^0.28.1"
+  }
+}

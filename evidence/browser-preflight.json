@@ -1,0 +1,46 @@
+{
+  "checked_at": "2026-12-27T03:41:00.295Z",
+  "mode": "read-only",
+  "local_app": "http://127.0.0.1:5173/",
+  "network": {
+    "friendbotUrl": "https://friendbot.stellar.org/",
+    "passphrase": "Test SDF Network ; September 2015",
+    "protocolVersion": 30
+  },
+  "token": "CAZCQ7QUED6CPSJFQZJFMK3LAREJGYJUXNSTBOK3CHIVMSGOBVCCO7WD",
+  "issuer": "GDYNWCSW42H7SYXBDZLDGNS7FVW2GHRGLTFAEFTGITWEA3YNOVOR7DAA",
+  "roles": [
+    {
+      "role": "provider",
+      "public_key": "GC2SGCN4KK4Q6EA7SMFY5MUFT6LDG375KZHHJWKT4CIFNHHLP5OI3H3Z",
+      "account_exists": true,
+      "demousd_trustline_authorized": true,
+      "demousd_smallest_units": "440000000",
+      "demousd": "44.0",
+      "spendable_xlm_stroops": "99953327981",
+      "spendable_xlm": "9995.3327981"
+    },
+    {
+      "role": "client",
+      "public_key": "GBGIJOO4OGUQO3XPVRN2LEWHC3UWMJDNXXML653YHQ7UTWHPR7B4MYFP",
+      "account_exists": true,
+      "demousd_trustline_authorized": true,
+      "demousd_smallest_units": "99560000000",
+      "demousd": "9956.0",
+      "spendable_xlm_stroops": "99984533448",
+      "spendable_xlm": "9998.4533448"
+    },
+    {
+      "role": "resolver",
+      "public_key": "GDOWKOZHTTTF2MM5PRTIAWR2DA3QHUR2ZL3B6OQ6Q4RUGIHBUHQOEXC7",
+      "account_exists": true,
+      "demousd_trustline_authorized": true,
+      "demousd_smallest_units": "0",
+      "demousd": "0.0",
+      "spendable_xlm_stroops": "99984990172",
+      "spendable_xlm": "9998.4990172"
+    }
+  ],
+  "note": "Balances are a current baseline. Each real transaction is re-simulated for its actual fee.",
+  "browser_wallet_signing": "not performed; user deferred installation/import/signatures"
+}

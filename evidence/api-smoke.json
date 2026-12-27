@@ -1,0 +1,26 @@
+{
+  "checked_at": "2026-12-26T14:59:31.849Z",
+  "results": [
+    {
+      "check": "Public chain state without document access",
+      "passed": true
+    },
+    {
+      "check": "One-use signed login, private snapshot ACL, on-chain parameter match",
+      "passed": true
+    },
+    {
+      "check": "Participant order index and confirmed transaction binding",
+      "passed": true
+    },
+    {
+      "check": "Persist -> readback -> real constructor simulation, no submit",
+      "passed": true
+    },
+    {
+      "check": "Index recovery from chain and immutable snapshot",
+      "passed": true
+    }
+  ],
+  "browser": false
+}

@@ -1,0 +1,243 @@
+[
+  {
+    "hash": "8bf32e0adbd111271b9ededf5a9b0b0c9b73164753080e6331fc61629ac68223",
+    "body": {
+      "client": "GBGIJOO4OGUQO3XPVRN2LEWHC3UWMJDNXXML653YHQ7UTWHPR7B4MYFP",
+      "deliverables": "Source commit, acceptance checklist, reproducible runbook.",
+      "exclusions": "No mainnet, no real assets, no scope changes.",
+      "fast": true,
+      "grace_duration": "30",
+      "kind": "terms",
+      "network": "Test SDF Network ; September 2015",
+      "offer_expires_at": "1798302099",
+      "provider": "GC2SGCN4KK4Q6EA7SMFY5MUFT6LDG375KZHHJWKT4CIFNHHLP5OI3H3Z",
+      "resolver": "GDOWKOZHTTTF2MM5PRTIAWR2DA3QHUR2ZL3B6OQ6Q4RUGIHBUHQOEXC7",
+      "review_duration": "60",
+      "schema_version": "1",
+      "scope": "Build a fixed-scope demo using the repository commit recorded in the delivery snapshot.",
+      "stages": [
+        {
+          "amount": "100000000",
+          "checklist": [
+            "Source is readable at the fixed commit",
+            "Runbook reproduces the feature"
+          ],
+          "delivery_duration": "120",
+          "name": "Milestone 1"
+        },
+        {
+          "amount": "100000000",
+          "checklist": [
+            "Source is readable at the fixed commit",
+            "Runbook reproduces the feature"
+          ],
+          "delivery_duration": "120",
+          "name": "Milestone 2"
+        }
+      ],
+      "title": "AccordPay normal",
+      "token": "CAZCQ7QUED6CPSJFQZJFMK3LAREJGYJUXNSTBOK3CHIVMSGOBVCCO7WD"
+    }
+  },
+  {
+    "hash": "dbfc6b6e35cb6a451b6ef6d1f174269168f2c7d7693948b1aa50ad4eb5d62976",
+    "body": {
+      "author": "GC2SGCN4KK4Q6EA7SMFY5MUFT6LDG375KZHHJWKT4CIFNHHLP5OI3H3Z",
+      "commit": "2c482d3eafba836731fcde04569bf07aeac0aeaa",
+      "description": "delivery for normal; immutable commit 2c482d3eafba836731fcde04569bf07aeac0aeaa",
+      "kind": "delivery",
+      "links": [
+        "https://github.com/stellar/soroban-examples/tree/2c482d3eafba836731fcde04569bf07aeac0aeaa"
+      ],
+      "order": "CDOGCDWHH7PZRGYLGWAGBNXCEFLDEQYPLSKN77TOH37QBRAIFCUYUVYS",
+      "schema_version": "1",
+      "stage": "0"
+    }
+  },
+  {
+    "hash": "305757112c67cb53c073ef56f764a8066111a15a7f16d03a69f11a2253b0677b",
+    "body": {
+      "author": "GC2SGCN4KK4Q6EA7SMFY5MUFT6LDG375KZHHJWKT4CIFNHHLP5OI3H3Z",
+      "commit": "2c482d3eafba836731fcde04569bf07aeac0aeaa",
+      "description": "delivery for normal; immutable commit 2c482d3eafba836731fcde04569bf07aeac0aeaa",
+      "kind": "delivery",
+      "links": [
+        "https://github.com/stellar/soroban-examples/tree/2c482d3eafba836731fcde04569bf07aeac0aeaa"
+      ],
+      "order": "CDOGCDWHH7PZRGYLGWAGBNXCEFLDEQYPLSKN77TOH37QBRAIFCUYUVYS",
+      "schema_version": "1",
+      "stage": "1"
+    }
+  },
+  {
+    "hash": "c7fad8a3aa1e4ae239fe4695b598cfdd13d9a7872d534e4535e0e22e99096965",
+    "body": {
+      "client": "GBGIJOO4OGUQO3XPVRN2LEWHC3UWMJDNXXML653YHQ7UTWHPR7B4MYFP",
+      "deliverables": "Source commit, acceptance checklist, reproducible runbook.",
+      "exclusions": "No mainnet, no real assets, no scope changes.",
+      "fast": true,
+      "grace_duration": "30",
+      "kind": "terms",
+      "network": "Test SDF Network ; September 2015",
+      "offer_expires_at": "1798302197",
+      "provider": "GC2SGCN4KK4Q6EA7SMFY5MUFT6LDG375KZHHJWKT4CIFNHHLP5OI3H3Z",
+      "resolver": "GDOWKOZHTTTF2MM5PRTIAWR2DA3QHUR2ZL3B6OQ6Q4RUGIHBUHQOEXC7",
+      "review_duration": "60",
+      "schema_version": "1",
+      "scope": "Build a fixed-scope demo using the repository commit recorded in the delivery snapshot.",
+      "stages": [
+        {
+          "amount": "100000000",
+          "checklist": [
+            "Source is readable at the fixed commit",
+            "Runbook reproduces the feature"
+          ],
+          "delivery_duration": "120",
+          "name": "Milestone 1"
+        }
+      ],
+      "title": "AccordPay review-timeout",
+      "token": "CAZCQ7QUED6CPSJFQZJFMK3LAREJGYJUXNSTBOK3CHIVMSGOBVCCO7WD"
+    }
+  },
+  {
+    "hash": "f8064f6d23746fc8a93310f2278f8dd5fbf2e54606faba15eca839a96b8fa069",
+    "body": {
+      "author": "GC2SGCN4KK4Q6EA7SMFY5MUFT6LDG375KZHHJWKT4CIFNHHLP5OI3H3Z",
+      "commit": "2c482d3eafba836731fcde04569bf07aeac0aeaa",
+      "description": "delivery for review-timeout; immutable commit 2c482d3eafba836731fcde04569bf07aeac0aeaa",
+      "kind": "delivery",
+      "links": [
+        "https://github.com/stellar/soroban-examples/tree/2c482d3eafba836731fcde04569bf07aeac0aeaa"
+      ],
+      "order": "CDEABP2LLR23V56UJZ46KL6EQCNZXDZZFLB7ZZRZMWXAVGFOZVT377OH",
+      "schema_version": "1",
+      "stage": "0"
+    }
+  },
+  {
+    "hash": "4eb170c28d1bcbb6b86537dffdce648cdc82ea509ddbbdcaf3324f62660e1cde",
+    "body": {
+      "client": "GBGIJOO4OGUQO3XPVRN2LEWHC3UWMJDNXXML653YHQ7UTWHPR7B4MYFP",
+      "deliverables": "Source commit, acceptance checklist, reproducible runbook.",
+      "exclusions": "No mainnet, no real assets, no scope changes.",
+      "fast": true,
+      "grace_duration": "30",
+      "kind": "terms",
+      "network": "Test SDF Network ; September 2015",
+      "offer_expires_at": "1798302283",
+      "provider": "GC2SGCN4KK4Q6EA7SMFY5MUFT6LDG375KZHHJWKT4CIFNHHLP5OI3H3Z",
+      "resolver": "GDOWKOZHTTTF2MM5PRTIAWR2DA3QHUR2ZL3B6OQ6Q4RUGIHBUHQOEXC7",
+      "review_duration": "60",
+      "schema_version": "1",
+      "scope": "Build a fixed-scope demo using the repository commit recorded in the delivery snapshot.",
+      "stages": [
+        {
+          "amount": "100000000",
+          "checklist": [
+            "Source is readable at the fixed commit",
+            "Runbook reproduces the feature"
+          ],
+          "delivery_duration": "120",
+          "name": "Milestone 1"
+        }
+      ],
+      "title": "AccordPay delivery-overdue",
+      "token": "CAZCQ7QUED6CPSJFQZJFMK3LAREJGYJUXNSTBOK3CHIVMSGOBVCCO7WD"
+    }
+  },
+  {
+    "hash": "2b4b44aeca6e73abb9b53c110f7ec2d753639a961452b384e7e647eef1d3ba01",
+    "body": {
+      "client": "GBGIJOO4OGUQO3XPVRN2LEWHC3UWMJDNXXML653YHQ7UTWHPR7B4MYFP",
+      "deliverables": "Source commit, acceptance checklist, reproducible runbook.",
+      "exclusions": "No mainnet, no real assets, no scope changes.",
+      "fast": true,
+      "grace_duration": "30",
+      "kind": "terms",
+      "network": "Test SDF Network ; September 2015",
+      "offer_expires_at": "1798302462",
+      "provider": "GC2SGCN4KK4Q6EA7SMFY5MUFT6LDG375KZHHJWKT4CIFNHHLP5OI3H3Z",
+      "resolver": "GDOWKOZHTTTF2MM5PRTIAWR2DA3QHUR2ZL3B6OQ6Q4RUGIHBUHQOEXC7",
+      "review_duration": "60",
+      "schema_version": "1",
+      "scope": "Build a fixed-scope demo using the repository commit recorded in the delivery snapshot.",
+      "stages": [
+        {
+          "amount": "100000000",
+          "checklist": [
+            "Source is readable at the fixed commit",
+            "Runbook reproduces the feature"
+          ],
+          "delivery_duration": "120",
+          "name": "Milestone 1"
+        },
+        {
+          "amount": "100000000",
+          "checklist": [
+            "Source is readable at the fixed commit",
+            "Runbook reproduces the feature"
+          ],
+          "delivery_duration": "120",
+          "name": "Milestone 2"
+        },
+        {
+          "amount": "100000000",
+          "checklist": [
+            "Source is readable at the fixed commit",
+            "Runbook reproduces the feature"
+          ],
+          "delivery_duration": "120",
+          "name": "Milestone 3"
+        }
+      ],
+      "title": "AccordPay dispute",
+      "token": "CAZCQ7QUED6CPSJFQZJFMK3LAREJGYJUXNSTBOK3CHIVMSGOBVCCO7WD"
+    }
+  },
+  {
+    "hash": "df1ed4ada6735f2533ce667d2b5990dbe1e8deddab870b2fd731475f02f5fa22",
+    "body": {
+      "author": "GC2SGCN4KK4Q6EA7SMFY5MUFT6LDG375KZHHJWKT4CIFNHHLP5OI3H3Z",
+      "commit": "2c482d3eafba836731fcde04569bf07aeac0aeaa",
+      "description": "delivery for dispute; immutable commit 2c482d3eafba836731fcde04569bf07aeac0aeaa",
+      "kind": "delivery",
+      "links": [
+        "https://github.com/stellar/soroban-examples/tree/2c482d3eafba836731fcde04569bf07aeac0aeaa"
+      ],
+      "order": "CAEOS74PSUHGVDPYP52L7OAPDB6YPIYKKD54VDDLU6M6WJD4QEOPJPBS",
+      "schema_version": "1",
+      "stage": "0"
+    }
+  },
+  {
+    "hash": "5bab37d6a47cf5d6e0269a6e4efb2e5966f6d2d5d815ddc98735e27909d15e6b",
+    "body": {
+      "author": "GBGIJOO4OGUQO3XPVRN2LEWHC3UWMJDNXXML653YHQ7UTWHPR7B4MYFP",
+      "commit": "2c482d3eafba836731fcde04569bf07aeac0aeaa",
+      "description": "dispute for dispute; immutable commit 2c482d3eafba836731fcde04569bf07aeac0aeaa",
+      "kind": "dispute",
+      "links": [
+        "https://github.com/stellar/soroban-examples/tree/2c482d3eafba836731fcde04569bf07aeac0aeaa"
+      ],
+      "order": "CAEOS74PSUHGVDPYP52L7OAPDB6YPIYKKD54VDDLU6M6WJD4QEOPJPBS",
+      "schema_version": "1",
+      "stage": "1"
+    }
+  },
+  {
+    "hash": "76ede7c1fbbf435772d03df20b4311de2959fa695c32c87eebabed5d6e53df59",
+    "body": {
+      "author": "GDOWKOZHTTTF2MM5PRTIAWR2DA3QHUR2ZL3B6OQ6Q4RUGIHBUHQOEXC7",
+      "commit": "2c482d3eafba836731fcde04569bf07aeac0aeaa",
+      "description": "decision for dispute; immutable commit 2c482d3eafba836731fcde04569bf07aeac0aeaa",
+      "kind": "decision",
+      "links": [
+        "https://github.com/stellar/soroban-examples/tree/2c482d3eafba836731fcde04569bf07aeac0aeaa"
+      ],
+      "order": "CAEOS74PSUHGVDPYP52L7OAPDB6YPIYKKD54VDDLU6M6WJD4QEOPJPBS",
+      "schema_version": "1",
+      "stage": "1"
+    }
+  }
+]

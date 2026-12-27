@@ -1,0 +1,620 @@
+{
+  "checked_at": "2026-12-27T08:41:16.228Z",
+  "network": "Test SDF Network ; September 2015",
+  "contract": "CAVTY2FUN56T5DYQYPHYDHTBVS4DZ6KBENZBVNGDF5IU3MSFY5VQRK5G",
+  "url": "http://127.0.0.1:5173/orders/CAVTY2FUN56T5DYQYPHYDHTBVS4DZ6KBENZBVNGDF5IU3MSFY5VQRK5G",
+  "browser_deployment": {
+    "hash": "de84c314a5f26a761ccc102534fb2e829020b79ff5b4e2a26887cc7a0a506802",
+    "status": "SUCCESS",
+    "ledger": 6466951,
+    "source": "GC2SGCN4KK4Q6EA7SMFY5MUFT6LDG375KZHHJWKT4CIFNHHLP5OI3H3Z",
+    "origin": "user signed in Varial; successful deployment and order observed in Chrome; independently queried RPC"
+  },
+  "checkpoints": [
+    {
+      "label": "after browser publish, before client funding",
+      "order": {
+        "client_pending": "0",
+        "client_withdrawn": "0",
+        "config": {
+          "client": "GBGIJOO4OGUQO3XPVRN2LEWHC3UWMJDNXXML653YHQ7UTWHPR7B4MYFP",
+          "fast": false,
+          "grace_duration": "86400",
+          "offer_expires_at": "1798531097",
+          "provider": "GC2SGCN4KK4Q6EA7SMFY5MUFT6LDG375KZHHJWKT4CIFNHHLP5OI3H3Z",
+          "resolver": "GDOWKOZHTTTF2MM5PRTIAWR2DA3QHUR2ZL3B6OQ6Q4RUGIHBUHQOEXC7",
+          "review_duration": "86400",
+          "schema_version": 1,
+          "stages": [
+            {
+              "amount": "100000000",
+              "delivery_duration": "86400"
+            },
+            {
+              "amount": "100000000",
+              "delivery_duration": "86400"
+            }
+          ],
+          "terms_hash": "4b362376f4ea3228eb5edaeb7bf40808e90734073346a44ca8dd18184d36a737",
+          "token": "CAZCQ7QUED6CPSJFQZJFMK3LAREJGYJUXNSTBOK3CHIVMSGOBVCCO7WD"
+        },
+        "current": 0,
+        "deposited": "0",
+        "locked": "0",
+        "provider_pending": "0",
+        "provider_withdrawn": "0",
+        "stages": [
+          {
+            "activated_at": "0",
+            "client_amount": "0",
+            "decision_hash": null,
+            "delivery_hash": null,
+            "dispute_hash": null,
+            "provider_amount": "0",
+            "reason": [
+              "None"
+            ],
+            "state": [
+              "Pending"
+            ],
+            "submitted_at": "0"
+          },
+          {
+            "activated_at": "0",
+            "client_amount": "0",
+            "decision_hash": null,
+            "delivery_hash": null,
+            "dispute_hash": null,
+            "provider_amount": "0",
+            "reason": [
+              "None"
+            ],
+            "state": [
+              "Pending"
+            ],
+            "submitted_at": "0"
+          }
+        ],
+        "status": [
+          "Published"
+        ],
+        "total": "200000000"
+      },
+      "balances": {
+        "provider": "440000000",
+        "client": "99560000000",
+        "resolver": "0",
+        "escrow": "0"
+      }
+    },
+    {
+      "label": "observed after browser fund",
+      "checked_at": "2026-12-27T08:13:11.433Z",
+      "tx_hash": "9c704247c138dbc582178080bc16ce24e470a91529ca6b3c1c91af1b510ca56b",
+      "order": {
+        "client_pending": "0",
+        "client_withdrawn": "0",
+        "config": {
+          "client": "GBGIJOO4OGUQO3XPVRN2LEWHC3UWMJDNXXML653YHQ7UTWHPR7B4MYFP",
+          "fast": false,
+          "grace_duration": "86400",
+          "offer_expires_at": "1798531097",
+          "provider": "GC2SGCN4KK4Q6EA7SMFY5MUFT6LDG375KZHHJWKT4CIFNHHLP5OI3H3Z",
+          "resolver": "GDOWKOZHTTTF2MM5PRTIAWR2DA3QHUR2ZL3B6OQ6Q4RUGIHBUHQOEXC7",
+          "review_duration": "86400",
+          "schema_version": 1,
+          "stages": [
+            {
+              "amount": "100000000",
+              "delivery_duration": "86400"
+            },
+            {
+              "amount": "100000000",
+              "delivery_duration": "86400"
+            }
+          ],
+          "terms_hash": "4b362376f4ea3228eb5edaeb7bf40808e90734073346a44ca8dd18184d36a737",
+          "token": "CAZCQ7QUED6CPSJFQZJFMK3LAREJGYJUXNSTBOK3CHIVMSGOBVCCO7WD"
+        },
+        "current": 0,
+        "deposited": "200000000",
+        "locked": "200000000",
+        "provider_pending": "0",
+        "provider_withdrawn": "0",
+        "stages": [
+          {
+            "activated_at": "1798359010",
+            "client_amount": "0",
+            "decision_hash": null,
+            "delivery_hash": null,
+            "dispute_hash": null,
+            "provider_amount": "0",
+            "reason": [
+              "None"
+            ],
+            "state": [
+              "Active"
+            ],
+            "submitted_at": "0"
+          },
+          {
+            "activated_at": "0",
+            "client_amount": "0",
+            "decision_hash": null,
+            "delivery_hash": null,
+            "dispute_hash": null,
+            "provider_amount": "0",
+            "reason": [
+              "None"
+            ],
+            "state": [
+              "Pending"
+            ],
+            "submitted_at": "0"
+          }
+        ],
+        "status": [
+          "Active"
+        ],
+        "total": "200000000"
+      },
+      "balances": {
+        "provider": "440000000",
+        "client": "99360000000",
+        "resolver": "0",
+        "escrow": "200000000"
+      },
+      "invariant": true
+    },
+    {
+      "label": "observed after first browser delivery",
+      "checked_at": "2026-12-27T08:18:10.447Z",
+      "tx_hash": "9393dd9f7c669a63dd759b7332d4e3aaf5854c811c80265b1479c4eee990e81f",
+      "order": {
+        "client_pending": "0",
+        "client_withdrawn": "0",
+        "config": {
+          "client": "GBGIJOO4OGUQO3XPVRN2LEWHC3UWMJDNXXML653YHQ7UTWHPR7B4MYFP",
+          "fast": false,
+          "grace_duration": "86400",
+          "offer_expires_at": "1798531097",
+          "provider": "GC2SGCN4KK4Q6EA7SMFY5MUFT6LDG375KZHHJWKT4CIFNHHLP5OI3H3Z",
+          "resolver": "GDOWKOZHTTTF2MM5PRTIAWR2DA3QHUR2ZL3B6OQ6Q4RUGIHBUHQOEXC7",
+          "review_duration": "86400",
+          "schema_version": 1,
+          "stages": [
+            {
+              "amount": "100000000",
+              "delivery_duration": "86400"
+            },
+            {
+              "amount": "100000000",
+              "delivery_duration": "86400"
+            }
+          ],
+          "terms_hash": "4b362376f4ea3228eb5edaeb7bf40808e90734073346a44ca8dd18184d36a737",
+          "token": "CAZCQ7QUED6CPSJFQZJFMK3LAREJGYJUXNSTBOK3CHIVMSGOBVCCO7WD"
+        },
+        "current": 0,
+        "deposited": "200000000",
+        "locked": "200000000",
+        "provider_pending": "0",
+        "provider_withdrawn": "0",
+        "stages": [
+          {
+            "activated_at": "1798359010",
+            "client_amount": "0",
+            "decision_hash": null,
+            "delivery_hash": "31a7bf8d77e468ef41d9666b9bb3a8abb03e092d87837c32f4ad5e5210097802",
+            "dispute_hash": null,
+            "provider_amount": "0",
+            "reason": [
+              "None"
+            ],
+            "state": [
+              "Submitted"
+            ],
+            "submitted_at": "1798359385"
+          },
+          {
+            "activated_at": "0",
+            "client_amount": "0",
+            "decision_hash": null,
+            "delivery_hash": null,
+            "dispute_hash": null,
+            "provider_amount": "0",
+            "reason": [
+              "None"
+            ],
+            "state": [
+              "Pending"
+            ],
+            "submitted_at": "0"
+          }
+        ],
+        "status": [
+          "Active"
+        ],
+        "total": "200000000"
+      },
+      "balances": {
+        "provider": "440000000",
+        "client": "99360000000",
+        "resolver": "0",
+        "escrow": "200000000"
+      },
+      "invariant": true
+    },
+    {
+      "label": "observed after first Client approval",
+      "checked_at": "2026-12-27T08:29:43.363Z",
+      "tx_hash": "d2c207ec4bf58f5e74225cef8c6cf94b7c48a34d21f504629806bdf2a9bfd809",
+      "order": {
+        "client_pending": "0",
+        "client_withdrawn": "0",
+        "config": {
+          "client": "GBGIJOO4OGUQO3XPVRN2LEWHC3UWMJDNXXML653YHQ7UTWHPR7B4MYFP",
+          "fast": false,
+          "grace_duration": "86400",
+          "offer_expires_at": "1798531097",
+          "provider": "GC2SGCN4KK4Q6EA7SMFY5MUFT6LDG375KZHHJWKT4CIFNHHLP5OI3H3Z",
+          "resolver": "GDOWKOZHTTTF2MM5PRTIAWR2DA3QHUR2ZL3B6OQ6Q4RUGIHBUHQOEXC7",
+          "review_duration": "86400",
+          "schema_version": 1,
+          "stages": [
+            {
+              "amount": "100000000",
+              "delivery_duration": "86400"
+            },
+            {
+              "amount": "100000000",
+              "delivery_duration": "86400"
+            }
+          ],
+          "terms_hash": "4b362376f4ea3228eb5edaeb7bf40808e90734073346a44ca8dd18184d36a737",
+          "token": "CAZCQ7QUED6CPSJFQZJFMK3LAREJGYJUXNSTBOK3CHIVMSGOBVCCO7WD"
+        },
+        "current": 1,
+        "deposited": "200000000",
+        "locked": "100000000",
+        "provider_pending": "100000000",
+        "provider_withdrawn": "0",
+        "stages": [
+          {
+            "activated_at": "1798359010",
+            "client_amount": "0",
+            "decision_hash": null,
+            "delivery_hash": "31a7bf8d77e468ef41d9666b9bb3a8abb03e092d87837c32f4ad5e5210097802",
+            "dispute_hash": null,
+            "provider_amount": "100000000",
+            "reason": [
+              "Approved"
+            ],
+            "state": [
+              "Settled"
+            ],
+            "submitted_at": "1798359385"
+          },
+          {
+            "activated_at": "1798359670",
+            "client_amount": "0",
+            "decision_hash": null,
+            "delivery_hash": null,
+            "dispute_hash": null,
+            "provider_amount": "0",
+            "reason": [
+              "None"
+            ],
+            "state": [
+              "Active"
+            ],
+            "submitted_at": "0"
+          }
+        ],
+        "status": [
+          "Active"
+        ],
+        "total": "200000000"
+      },
+      "balances": {
+        "provider": "440000000",
+        "client": "99360000000",
+        "resolver": "0",
+        "escrow": "200000000"
+      },
+      "invariant": true
+    },
+    {
+      "label": "observed after second browser delivery",
+      "checked_at": "2026-12-27T08:35:43.909Z",
+      "tx_hash": "d4e5438f7f203853df1c2299e80341b54a09b5767ab784a9167a47e83bcba0e0",
+      "order": {
+        "client_pending": "0",
+        "client_withdrawn": "0",
+        "config": {
+          "client": "GBGIJOO4OGUQO3XPVRN2LEWHC3UWMJDNXXML653YHQ7UTWHPR7B4MYFP",
+          "fast": false,
+          "grace_duration": "86400",
+          "offer_expires_at": "1798531097",
+          "provider": "GC2SGCN4KK4Q6EA7SMFY5MUFT6LDG375KZHHJWKT4CIFNHHLP5OI3H3Z",
+          "resolver": "GDOWKOZHTTTF2MM5PRTIAWR2DA3QHUR2ZL3B6OQ6Q4RUGIHBUHQOEXC7",
+          "review_duration": "86400",
+          "schema_version": 1,
+          "stages": [
+            {
+              "amount": "100000000",
+              "delivery_duration": "86400"
+            },
+            {
+              "amount": "100000000",
+              "delivery_duration": "86400"
+            }
+          ],
+          "terms_hash": "4b362376f4ea3228eb5edaeb7bf40808e90734073346a44ca8dd18184d36a737",
+          "token": "CAZCQ7QUED6CPSJFQZJFMK3LAREJGYJUXNSTBOK3CHIVMSGOBVCCO7WD"
+        },
+        "current": 1,
+        "deposited": "200000000",
+        "locked": "100000000",
+        "provider_pending": "100000000",
+        "provider_withdrawn": "0",
+        "stages": [
+          {
+            "activated_at": "1798359010",
+            "client_amount": "0",
+            "decision_hash": null,
+            "delivery_hash": "31a7bf8d77e468ef41d9666b9bb3a8abb03e092d87837c32f4ad5e5210097802",
+            "dispute_hash": null,
+            "provider_amount": "100000000",
+            "reason": [
+              "Approved"
+            ],
+            "state": [
+              "Settled"
+            ],
+            "submitted_at": "1798359385"
+          },
+          {
+            "activated_at": "1798359670",
+            "client_amount": "0",
+            "decision_hash": null,
+            "delivery_hash": "13960e655e5ef243df897ab3f91caa689e7880680c1b29ebd4ffdc0721c76bae",
+            "dispute_hash": null,
+            "provider_amount": "0",
+            "reason": [
+              "None"
+            ],
+            "state": [
+              "Submitted"
+            ],
+            "submitted_at": "1798360450"
+          }
+        ],
+        "status": [
+          "Active"
+        ],
+        "total": "200000000"
+      },
+      "balances": {
+        "provider": "440000000",
+        "client": "99360000000",
+        "resolver": "0",
+        "escrow": "200000000"
+      },
+      "invariant": true
+    },
+    {
+      "label": "observed after second Client approval",
+      "checked_at": "2026-12-27T08:37:59.802Z",
+      "tx_hash": "9e11bccc4c5ef6ad3eed2ed81bd46051a8b2fcdaa20d8386d4751824ae7eb248",
+      "order": {
+        "client_pending": "0",
+        "client_withdrawn": "0",
+        "config": {
+          "client": "GBGIJOO4OGUQO3XPVRN2LEWHC3UWMJDNXXML653YHQ7UTWHPR7B4MYFP",
+          "fast": false,
+          "grace_duration": "86400",
+          "offer_expires_at": "1798531097",
+          "provider": "GC2SGCN4KK4Q6EA7SMFY5MUFT6LDG375KZHHJWKT4CIFNHHLP5OI3H3Z",
+          "resolver": "GDOWKOZHTTTF2MM5PRTIAWR2DA3QHUR2ZL3B6OQ6Q4RUGIHBUHQOEXC7",
+          "review_duration": "86400",
+          "schema_version": 1,
+          "stages": [
+            {
+              "amount": "100000000",
+              "delivery_duration": "86400"
+            },
+            {
+              "amount": "100000000",
+              "delivery_duration": "86400"
+            }
+          ],
+          "terms_hash": "4b362376f4ea3228eb5edaeb7bf40808e90734073346a44ca8dd18184d36a737",
+          "token": "CAZCQ7QUED6CPSJFQZJFMK3LAREJGYJUXNSTBOK3CHIVMSGOBVCCO7WD"
+        },
+        "current": 1,
+        "deposited": "200000000",
+        "locked": "0",
+        "provider_pending": "200000000",
+        "provider_withdrawn": "0",
+        "stages": [
+          {
+            "activated_at": "1798359010",
+            "client_amount": "0",
+            "decision_hash": null,
+            "delivery_hash": "31a7bf8d77e468ef41d9666b9bb3a8abb03e092d87837c32f4ad5e5210097802",
+            "dispute_hash": null,
+            "provider_amount": "100000000",
+            "reason": [
+              "Approved"
+            ],
+            "state": [
+              "Settled"
+            ],
+            "submitted_at": "1798359385"
+          },
+          {
+            "activated_at": "1798359670",
+            "client_amount": "0",
+            "decision_hash": null,
+            "delivery_hash": "13960e655e5ef243df897ab3f91caa689e7880680c1b29ebd4ffdc0721c76bae",
+            "dispute_hash": null,
+            "provider_amount": "100000000",
+            "reason": [
+              "Approved"
+            ],
+            "state": [
+              "Settled"
+            ],
+            "submitted_at": "1798360450"
+          }
+        ],
+        "status": [
+          "Completed"
+        ],
+        "total": "200000000"
+      },
+      "balances": {
+        "provider": "440000000",
+        "client": "99360000000",
+        "resolver": "0",
+        "escrow": "200000000"
+      },
+      "invariant": true
+    },
+    {
+      "label": "observed after Provider browser withdrawal",
+      "checked_at": "2026-12-27T08:41:16.221Z",
+      "tx_hash": "84e3c1a009823c476b6910c4732cee024feaafabd5118a1ba887e93adcfcea29",
+      "order": {
+        "client_pending": "0",
+        "client_withdrawn": "0",
+        "config": {
+          "client": "GBGIJOO4OGUQO3XPVRN2LEWHC3UWMJDNXXML653YHQ7UTWHPR7B4MYFP",
+          "fast": false,
+          "grace_duration": "86400",
+          "offer_expires_at": "1798531097",
+          "provider": "GC2SGCN4KK4Q6EA7SMFY5MUFT6LDG375KZHHJWKT4CIFNHHLP5OI3H3Z",
+          "resolver": "GDOWKOZHTTTF2MM5PRTIAWR2DA3QHUR2ZL3B6OQ6Q4RUGIHBUHQOEXC7",
+          "review_duration": "86400",
+          "schema_version": 1,
+          "stages": [
+            {
+              "amount": "100000000",
+              "delivery_duration": "86400"
+            },
+            {
+              "amount": "100000000",
+              "delivery_duration": "86400"
+            }
+          ],
+          "terms_hash": "4b362376f4ea3228eb5edaeb7bf40808e90734073346a44ca8dd18184d36a737",
+          "token": "CAZCQ7QUED6CPSJFQZJFMK3LAREJGYJUXNSTBOK3CHIVMSGOBVCCO7WD"
+        },
+        "current": 1,
+        "deposited": "200000000",
+        "locked": "0",
+        "provider_pending": "0",
+        "provider_withdrawn": "200000000",
+        "stages": [
+          {
+            "activated_at": "1798359010",
+            "client_amount": "0",
+            "decision_hash": null,
+            "delivery_hash": "31a7bf8d77e468ef41d9666b9bb3a8abb03e092d87837c32f4ad5e5210097802",
+            "dispute_hash": null,
+            "provider_amount": "100000000",
+            "reason": [
+              "Approved"
+            ],
+            "state": [
+              "Settled"
+            ],
+            "submitted_at": "1798359385"
+          },
+          {
+            "activated_at": "1798359670",
+            "client_amount": "0",
+            "decision_hash": null,
+            "delivery_hash": "13960e655e5ef243df897ab3f91caa689e7880680c1b29ebd4ffdc0721c76bae",
+            "dispute_hash": null,
+            "provider_amount": "100000000",
+            "reason": [
+              "Approved"
+            ],
+            "state": [
+              "Settled"
+            ],
+            "submitted_at": "1798360450"
+          }
+        ],
+        "status": [
+          "Completed"
+        ],
+        "total": "200000000"
+      },
+      "balances": {
+        "provider": "640000000",
+        "client": "99360000000",
+        "resolver": "0",
+        "escrow": "0"
+      },
+      "invariant": true
+    }
+  ],
+  "browser_funds_paths_complete": true,
+  "browser_funding": {
+    "hash": "9c704247c138dbc582178080bc16ce24e470a91529ca6b3c1c91af1b510ca56b",
+    "status": "SUCCESS",
+    "ledger": 6467070,
+    "source": "GBGIJOO4OGUQO3XPVRN2LEWHC3UWMJDNXXML653YHQ7UTWHPR7B4MYFP",
+    "amount": "200000000",
+    "origin": "user signed and reported payment; live Chrome showed Confirmed on chain: fund; RPC independently verified"
+  },
+  "browser_delivery_1": {
+    "hash": "9393dd9f7c669a63dd759b7332d4e3aaf5854c811c80265b1479c4eee990e81f",
+    "status": "SUCCESS",
+    "ledger": 6467145,
+    "source": "GC2SGCN4KK4Q6EA7SMFY5MUFT6LDG375KZHHJWKT4CIFNHHLP5OI3H3Z",
+    "delivery_hash": "31a7bf8d77e468ef41d9666b9bb3a8abb03e092d87837c32f4ad5e5210097802",
+    "submitted_at": "1798359385",
+    "review_deadline_utc": "2026-12-28T08:16:25.000Z",
+    "origin": "user signed; Chrome showed confirmed submit_delivery and material; RPC independently verified"
+  },
+  "browser_approval_1": {
+    "hash": "d2c207ec4bf58f5e74225cef8c6cf94b7c48a34d21f504629806bdf2a9bfd809",
+    "status": "SUCCESS",
+    "ledger": 6467202,
+    "source": "GBGIJOO4OGUQO3XPVRN2LEWHC3UWMJDNXXML653YHQ7UTWHPR7B4MYFP",
+    "method": "approve",
+    "origin": "Hash discovered in app timeline following guided manual browser flow; receipt, method, source, target and allocation independently verified. Signing dialog not observed by agent."
+  },
+  "browser_delivery_2": {
+    "hash": "d4e5438f7f203853df1c2299e80341b54a09b5767ab784a9167a47e83bcba0e0",
+    "status": "SUCCESS",
+    "ledger": 6467358,
+    "source": "GC2SGCN4KK4Q6EA7SMFY5MUFT6LDG375KZHHJWKT4CIFNHHLP5OI3H3Z",
+    "delivery_hash": "13960e655e5ef243df897ab3f91caa689e7880680c1b29ebd4ffdc0721c76bae",
+    "submitted_at": "1798360450",
+    "review_deadline_utc": "2026-12-28T08:34:10.000Z",
+    "origin": "Browser signing reported by user; hash from app timeline; receipt/source/target/hash independently verified. Signing dialog not observed."
+  },
+  "browser_approval_2": {
+    "hash": "9e11bccc4c5ef6ad3eed2ed81bd46051a8b2fcdaa20d8386d4751824ae7eb248",
+    "status": "SUCCESS",
+    "ledger": 6467392,
+    "source": "GBGIJOO4OGUQO3XPVRN2LEWHC3UWMJDNXXML653YHQ7UTWHPR7B4MYFP",
+    "method": "approve",
+    "origin": "Browser signing reported by user; hash from app timeline; receipt/source/target/order independently verified. Signing dialog not observed."
+  },
+  "browser_withdrawal": {
+    "hash": "84e3c1a009823c476b6910c4732cee024feaafabd5118a1ba887e93adcfcea29",
+    "status": "SUCCESS",
+    "ledger": 6467426,
+    "source": "GC2SGCN4KK4Q6EA7SMFY5MUFT6LDG375KZHHJWKT4CIFNHHLP5OI3H3Z",
+    "recipient": "GC2SGCN4KK4Q6EA7SMFY5MUFT6LDG375KZHHJWKT4CIFNHHLP5OI3H3Z",
+    "amount_smallest_units": "200000000",
+    "origin": "User reported browser signing; transaction from app index independently checked for successful receipt, method, source, fixed recipient, final ledger and actual token balance delta. Signing dialog not observed by agent."
+  },
+  "completion_scope": "Normal two-stage browser workflow only; three exception browser paths remain unverified."
+}

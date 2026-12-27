@@ -1,0 +1,241 @@
+{
+  "checked_at": "2026-12-26T14:30:49.754Z",
+  "network": {
+    "friendbotUrl": "https://friendbot.stellar.org/",
+    "passphrase": "Test SDF Network ; September 2015",
+    "protocolVersion": 30
+  },
+  "latest": {
+    "sequence": 6454357,
+    "closeTime": "1798295445"
+  },
+  "transactions": [
+    {
+      "hash": "1e27ccd9cb3aa68dca4166f69f69066ad1ad73637d5fa7c45eb2282118de0b44",
+      "status": "SUCCESS",
+      "ledger": 6454198,
+      "label": "Deploy DemoUSD SAC"
+    },
+    {
+      "hash": "f6b00615f08867e07b34cb251b2962ea7a545e8bf0160c1e9868b971785dba10",
+      "status": "SUCCESS",
+      "ledger": 6454199,
+      "label": "DemoUSD trustline provider"
+    },
+    {
+      "hash": "0b28a40b26ce69ed0c598c4f2487ed60319a2deadeba74ce6d554c9bec4aeac9",
+      "status": "SUCCESS",
+      "ledger": 6454200,
+      "label": "DemoUSD trustline client"
+    },
+    {
+      "hash": "21102b3d14e90700c33548d15cd757b8f279f0bc1d2b85d82ecac62e9285054b",
+      "status": "SUCCESS",
+      "ledger": 6454201,
+      "label": "DemoUSD trustline resolver"
+    },
+    {
+      "hash": "d8f96cf4d2c86f18b2d27ef1e59c32168f84ffb9a8cc8dde6a40a95ff076c1e0",
+      "status": "SUCCESS",
+      "ledger": 6454202,
+      "label": "Mint DemoUSD to client"
+    },
+    {
+      "hash": "f6914f1d641d1cf214ebf2d422dba5db01fecde93816857ddebe690f0a287d78",
+      "status": "SUCCESS",
+      "ledger": 6454209,
+      "label": "Upload escrow WASM"
+    },
+    {
+      "hash": "a02bda452f14485a939e2390949e104a7c940a12e314b545e50a07d9032d3c73",
+      "status": "SUCCESS",
+      "ledger": 6454249,
+      "label": "Deploy normal"
+    },
+    {
+      "hash": "1481a179d96230d56b1307a70384bbd7b0abecc3f400f52a544c6fabf89c7573",
+      "status": "SUCCESS",
+      "ledger": 6454262,
+      "label": "normal: fund"
+    },
+    {
+      "hash": "bd409cb70c23e557490456e41799fbff83014f3b8df411061f27e545f7d0d8c0",
+      "status": "SUCCESS",
+      "ledger": 6454263,
+      "label": "normal: submit_delivery"
+    },
+    {
+      "hash": "a36f58fc17c85e9fdb408d48362dd8f5d41070e51f224dc4c896182f542ae2c1",
+      "status": "SUCCESS",
+      "ledger": 6454264,
+      "label": "normal: approve"
+    },
+    {
+      "hash": "05daa9337d93b239742f512d22f68d3c4b10a9da7655756f1691ea0ff286ff21",
+      "status": "SUCCESS",
+      "ledger": 6454265,
+      "label": "normal: submit_delivery"
+    },
+    {
+      "hash": "27e779f87d11517650accde4e20b0555d3e975275a37230c6f5072fe967f1324",
+      "status": "SUCCESS",
+      "ledger": 6454266,
+      "label": "normal: approve"
+    },
+    {
+      "hash": "9b2c9f6959fb8ed661962c92aa20746850ac6f68f4cac3f90e82fe5e19f8aa9b",
+      "status": "SUCCESS",
+      "ledger": 6454267,
+      "label": "normal: withdraw"
+    },
+    {
+      "hash": "c55314edb848f5458ce913318289e1ca14b053505d5a5b4d076f70912c187dd6",
+      "status": "SUCCESS",
+      "ledger": 6454268,
+      "label": "Deploy review-timeout"
+    },
+    {
+      "hash": "a3530c9b7a07461e27bd45ec638cd95706775b76a27c3822c3b47a73b598bcae",
+      "status": "SUCCESS",
+      "ledger": 6454269,
+      "label": "review-timeout: fund"
+    },
+    {
+      "hash": "a73504894114c58401b62a238f346f576b1781072f1d5560bddc0b289aec9618",
+      "status": "SUCCESS",
+      "ledger": 6454270,
+      "label": "review-timeout: submit_delivery"
+    },
+    {
+      "hash": "f00394d3bdb583c9f87c12a4c531901409f3133d5448fe6bb7f4fbd846c94b35",
+      "status": "SUCCESS",
+      "ledger": 6454283,
+      "label": "review-timeout: settle_after_review"
+    },
+    {
+      "hash": "cbddb45d82a145aca675ee2c70eeaef46ac91a6782b97e11a17291740d2af105",
+      "status": "SUCCESS",
+      "ledger": 6454284,
+      "label": "review-timeout: withdraw"
+    },
+    {
+      "hash": "05ff37ee88f3ebda168c5bdd201140b1ee8edb7dc8944d86386b60a52c5aa7fa",
+      "status": "SUCCESS",
+      "ledger": 6454285,
+      "label": "Deploy delivery-overdue"
+    },
+    {
+      "hash": "b8f2cd5c0e64f8088aea7266a3896b45f07508df60d2ce5286bf62dd962c3551",
+      "status": "SUCCESS",
+      "ledger": 6454286,
+      "label": "delivery-overdue: fund"
+    },
+    {
+      "hash": "bc081dd24320c22a4b563ea58ebd13a4355b6e45eed2e5e2c59a03753651d5ef",
+      "status": "SUCCESS",
+      "ledger": 6454319,
+      "label": "delivery-overdue: terminate_overdue"
+    },
+    {
+      "hash": "2c2a5d68263a3cbd1578069f1debd35ce7e53a3ca994b48d3f2f12ab49784f70",
+      "status": "SUCCESS",
+      "ledger": 6454320,
+      "label": "delivery-overdue: withdraw"
+    },
+    {
+      "hash": "da3c1411ac11d0353c785269f68ad0b31617e02893413fe77e4ddbf489ce8b42",
+      "status": "SUCCESS",
+      "ledger": 6454321,
+      "label": "Deploy dispute"
+    },
+    {
+      "hash": "b44c614af94dcee3d0b8f324dfa167b34536873229f4d38ee8dbf8f1b0df0247",
+      "status": "SUCCESS",
+      "ledger": 6454322,
+      "label": "dispute: fund"
+    },
+    {
+      "hash": "602f998e97b6fb549f08e1ae357184b16a9a723674bd206a7f11aeee909da024",
+      "status": "SUCCESS",
+      "ledger": 6454323,
+      "label": "dispute: submit_delivery"
+    },
+    {
+      "hash": "2a6892485e93517bf8659b9f7ce6baf225d335c2b3ceacdc1c57b0028dbc7ae7",
+      "status": "SUCCESS",
+      "ledger": 6454324,
+      "label": "dispute: approve"
+    },
+    {
+      "hash": "3fe2c6c8cb6ca5e857184a4192abd945a9370abea510cf725d55b4886c4147f1",
+      "status": "SUCCESS",
+      "ledger": 6454325,
+      "label": "dispute: raise_dispute"
+    },
+    {
+      "hash": "cc0c3c8fd11f4b3bf165b93afbaed9c8aa9e839552a2e033b4f4f500998ec134",
+      "status": "SUCCESS",
+      "ledger": 6454326,
+      "label": "dispute: resolve_dispute"
+    },
+    {
+      "hash": "271ca701664d06385ad13785100fb603b6e690c3d83a8cc0820d18667629a391",
+      "status": "SUCCESS",
+      "ledger": 6454327,
+      "label": "dispute: withdraw"
+    },
+    {
+      "hash": "3b5d01191e55bf425caae3da0b7de0ab0be93edc2751eec0e6e6fe0e2bfcfd5a",
+      "status": "SUCCESS",
+      "ledger": 6454328,
+      "label": "dispute: withdraw"
+    }
+  ],
+  "orders": [
+    {
+      "name": "normal",
+      "contract": "CDOGCDWHH7PZRGYLGWAGBNXCEFLDEQYPLSKN77TOH37QBRAIFCUYUVYS",
+      "status": "Completed",
+      "deposited": "200000000",
+      "provider_withdrawn": "200000000",
+      "client_withdrawn": "0",
+      "asset_balance": "0",
+      "instance_live_until": 6575208
+    },
+    {
+      "name": "review-timeout",
+      "contract": "CDEABP2LLR23V56UJZ46KL6EQCNZXDZZFLB7ZZRZMWXAVGFOZVT377OH",
+      "status": "Completed",
+      "deposited": "100000000",
+      "provider_withdrawn": "100000000",
+      "client_withdrawn": "0",
+      "asset_balance": "0",
+      "instance_live_until": 6575227
+    },
+    {
+      "name": "delivery-overdue",
+      "contract": "CD4JJ3DP2JT4D34REJOBBTEM2Q6LOID7F5EDGRAVEZSTJUTEZTJNV7YY",
+      "status": "Terminated",
+      "deposited": "100000000",
+      "provider_withdrawn": "0",
+      "client_withdrawn": "100000000",
+      "asset_balance": "0",
+      "instance_live_until": 6575244
+    },
+    {
+      "name": "dispute",
+      "contract": "CAEOS74PSUHGVDPYP52L7OAPDB6YPIYKKD54VDDLU6M6WJD4QEOPJPBS",
+      "status": "Terminated",
+      "deposited": "300000000",
+      "provider_withdrawn": "140000000",
+      "client_withdrawn": "160000000",
+      "asset_balance": "0",
+      "instance_live_until": 6575280
+    }
+  ],
+  "code_live_until": 6575168,
+  "wallet_balances": {
+    "provider": "440000000",
+    "client": "99560000000"
+  }
+}

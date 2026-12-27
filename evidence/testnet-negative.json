@@ -1,0 +1,16 @@
+{
+  "checked_at": "2026-12-26T14:49:39.263Z",
+  "mode": "Real Testnet RPC simulations of production WASM; no signatures or submitted transactions",
+  "results": [
+    {
+      "check": "wrong fixed asset",
+      "rejected_before_signing": true,
+      "error": "Simulation failed: HostError: Error(Context, InvalidAction)"
+    },
+    {
+      "check": "invalid fast review duration",
+      "rejected_before_signing": true,
+      "error": "Simulation failed: HostError: Error(Context, InvalidAction)"
+    }
+  ]
+}

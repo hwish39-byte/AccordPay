@@ -1,0 +1,19 @@
+
+> accordpay@0.1.0 test
+> node --env-file-if-exists=.env --import tsx --test shared/*.test.ts server/*.test.ts
+
+✔ one-use expiring wallet challenge, address binding and session (23.392042ms)
+✔ immutable snapshots and private access (3.438333ms)
+✔ order index keeps distinct participants and idempotent associations (0.43375ms)
+✔ XLM fee preflight preserves reserve, sponsorship and selling liabilities (0.757208ms)
+✔ snapshot execution parameters encode with exact Soroban XDR types (4.225166ms)
+✔ client terms reject invalid mode, sums and malformed integer strings (0.316709ms)
+✔ canonical cross-runtime fixture, normalization and integer precision (3.455791ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 892.380709

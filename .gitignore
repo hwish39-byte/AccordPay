@@ -1,0 +1,23 @@
+.DS_Store
+node_modules/
+target/
+work/
+dist/
+.env
+.env.*
+!.env.example
+*.sqlite*
+.soroban/
+.stellar/
+
+# Private key exports, credentials and local diagnostic output.
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+*.jks
+*-keys.json
+credentials.json
+secrets.json
+*.log

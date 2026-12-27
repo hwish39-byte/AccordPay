@@ -1,0 +1,14 @@
+
+> accordpay@0.1.0 build:contract
+> bash scripts/build-contract.sh
+
+warning: use of deprecated method `soroban_sdk::events::Events::publish`: use the #[contractevent] macro on a contract event type
+  --> contracts/escrow/src/lib.rs:54:55
+   |
+54 | fn event(e: &Env, name: &str, o: &Order) { e.events().publish((String::from_str(e,name),o.current),(o.status.clone(),o.provider_pending,o...
+   |                                                       ^^^^^^^
+   |
+   = note: `#[warn(deprecated)]` on by default
+
+warning: `accordpay-escrow` (lib) generated 1 warning
+    Finished `release` profile [optimized] target(s) in 0.29s

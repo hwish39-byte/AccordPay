@@ -1,0 +1,136 @@
+{
+  "date": "2026-12-26",
+  "environment": "ChatGPT in-app browser, local Vite frontend and live Stellar Testnet RPC",
+  "observed": [
+    "Homepage loaded with Testnet and DemoUSD labels, empty wallet state and role/status filters",
+    "Normal two-stage chain order rendered Completed, deposit 20 DemoUSD, provider received 20, zero locked and pending",
+    "Review-timeout chain order rendered Completed, provider received 10 DemoUSD, Timeout stage reason",
+    "Overdue chain order rendered Terminated, client received 10 DemoUSD, Overdue stage reason",
+    "Three-stage dispute chain order rendered Terminated, historical provider 10, current 4/6, future client 10, cumulative provider/client received 14/16",
+    "Unauthenticated views kept private scope and evidence hidden while retaining public chain state, digests and addresses",
+    "Create form allowed at most three milestones and kept draft title/count after reload",
+    "Missing extension produced bounded explicit Freighter-not-detected error and restored connection button",
+    "With the API process deliberately stopped, a new browser tab still read the dispute contract directly from Testnet RPC and showed the original 30 deposit, 14/16 received, and zero pending/locked values; private materials stayed unavailable."
+  ],
+  "browser_wallet_login_signature": true,
+  "browser_deployment_signature": true,
+  "browser_funds_transaction_signatures": true,
+  "four_browser_operated_funds_paths": false,
+  "blocker": "Normal browser funds workflow is fully confirmed including actual withdrawal. Three exception paths still require new browser orders and manual signatures.",
+  "not_claimed": [
+    "wallet switching/refusal E2E",
+    "browser payment/settlement/withdrawal E2E",
+    "mainnet or real assets"
+  ],
+  "api_outage_direct_rpc_read": true,
+  "followup": {
+    "checked_at": "2026-12-27T03:41:00.295Z",
+    "chrome_app_opened": true,
+    "freighter_seen_in_current_chrome_extension_menu": false,
+    "prepared_test_keys_match_manifest": true,
+    "read_only_preflight": "evidence/browser-preflight.json",
+    "manual_actions": "deferred by user; no new browser transaction submitted",
+    "pending": [
+      "Resolver browser login verification",
+      "Review timeout browser path",
+      "Delivery overdue browser path",
+      "Dispute resolution browser path"
+    ]
+  },
+  "provider_browser_login": {
+    "observed_at": "2026-12-27T07:59:00.536925+00:00",
+    "browser": "Google Chrome",
+    "wallet": "Varial Wallet (Freighter API compatibility)",
+    "source": "user confirmed signing; live UI showed Connected to Testnet and the expected Provider; full Provider address confirmed in preview",
+    "public_key": "GC2SGCN4KK4Q6EA7SMFY5MUFT6LDG375KZHHJWKT4CIFNHHLP5OI3H3Z",
+    "other_role_logins": "not yet observed"
+  },
+  "normal_browser_draft": {
+    "observed_at": "2026-12-27T07:59:00.536925+00:00",
+    "title": "Browser - Normal",
+    "stage_amounts_demousd": [
+      "10",
+      "10"
+    ],
+    "delivery_seconds_per_stage": "86400",
+    "review_seconds": "86400",
+    "grace_seconds": "86400",
+    "offer_validity_hours": "48",
+    "state": "published successfully by user signature; client funding pending"
+  },
+  "normal_browser_deployment": {
+    "contract": "CAVTY2FUN56T5DYQYPHYDHTBVS4DZ6KBENZBVNGDF5IU3MSFY5VQRK5G",
+    "hash": "de84c314a5f26a761ccc102534fb2e829020b79ff5b4e2a26887cc7a0a506802",
+    "status": "SUCCESS",
+    "ledger": 6466951,
+    "evidence": "evidence/browser-normal.json"
+  },
+  "client_browser_session": {
+    "observed_at": "2026-12-27T08:13:11.433Z",
+    "public_key": "GBGIJOO4OGUQO3XPVRN2LEWHC3UWMJDNXXML653YHQ7UTWHPR7B4MYFP",
+    "evidence": "Chrome displayed Client and confirmed fund; message signature itself was not independently observed"
+  },
+  "normal_browser_funding": {
+    "contract": "CAVTY2FUN56T5DYQYPHYDHTBVS4DZ6KBENZBVNGDF5IU3MSFY5VQRK5G",
+    "hash": "9c704247c138dbc582178080bc16ce24e470a91529ca6b3c1c91af1b510ca56b",
+    "status": "SUCCESS",
+    "ledger": 6467070,
+    "evidence": "evidence/browser-normal.json"
+  },
+  "normal_browser_delivery_1": {
+    "contract": "CAVTY2FUN56T5DYQYPHYDHTBVS4DZ6KBENZBVNGDF5IU3MSFY5VQRK5G",
+    "hash": "9393dd9f7c669a63dd759b7332d4e3aaf5854c811c80265b1479c4eee990e81f",
+    "status": "SUCCESS",
+    "ledger": 6467145,
+    "source": "GC2SGCN4KK4Q6EA7SMFY5MUFT6LDG375KZHHJWKT4CIFNHHLP5OI3H3Z",
+    "delivery_hash": "31a7bf8d77e468ef41d9666b9bb3a8abb03e092d87837c32f4ad5e5210097802",
+    "submitted_at": "1798359385",
+    "review_deadline_utc": "2026-12-28T08:16:25.000Z",
+    "origin": "user signed; Chrome showed confirmed submit_delivery and material; RPC independently verified",
+    "evidence": "evidence/browser-normal.json"
+  },
+  "normal_browser_approval_1": {
+    "contract": "CAVTY2FUN56T5DYQYPHYDHTBVS4DZ6KBENZBVNGDF5IU3MSFY5VQRK5G",
+    "hash": "d2c207ec4bf58f5e74225cef8c6cf94b7c48a34d21f504629806bdf2a9bfd809",
+    "status": "SUCCESS",
+    "ledger": 6467202,
+    "source": "GBGIJOO4OGUQO3XPVRN2LEWHC3UWMJDNXXML653YHQ7UTWHPR7B4MYFP",
+    "method": "approve",
+    "origin": "Hash discovered in app timeline following guided manual browser flow; receipt, method, source, target and allocation independently verified. Signing dialog not observed by agent.",
+    "evidence": "evidence/browser-normal.json"
+  },
+  "normal_browser_delivery_2": {
+    "contract": "CAVTY2FUN56T5DYQYPHYDHTBVS4DZ6KBENZBVNGDF5IU3MSFY5VQRK5G",
+    "hash": "d4e5438f7f203853df1c2299e80341b54a09b5767ab784a9167a47e83bcba0e0",
+    "status": "SUCCESS",
+    "ledger": 6467358,
+    "source": "GC2SGCN4KK4Q6EA7SMFY5MUFT6LDG375KZHHJWKT4CIFNHHLP5OI3H3Z",
+    "delivery_hash": "13960e655e5ef243df897ab3f91caa689e7880680c1b29ebd4ffdc0721c76bae",
+    "submitted_at": "1798360450",
+    "review_deadline_utc": "2026-12-28T08:34:10.000Z",
+    "origin": "Browser signing reported by user; hash from app timeline; receipt/source/target/hash independently verified. Signing dialog not observed.",
+    "evidence": "evidence/browser-normal.json"
+  },
+  "normal_browser_approval_2": {
+    "contract": "CAVTY2FUN56T5DYQYPHYDHTBVS4DZ6KBENZBVNGDF5IU3MSFY5VQRK5G",
+    "hash": "9e11bccc4c5ef6ad3eed2ed81bd46051a8b2fcdaa20d8386d4751824ae7eb248",
+    "status": "SUCCESS",
+    "ledger": 6467392,
+    "source": "GBGIJOO4OGUQO3XPVRN2LEWHC3UWMJDNXXML653YHQ7UTWHPR7B4MYFP",
+    "method": "approve",
+    "origin": "Browser signing reported by user; hash from app timeline; receipt/source/target/order independently verified. Signing dialog not observed.",
+    "evidence": "evidence/browser-normal.json"
+  },
+  "normal_browser_withdrawal": {
+    "contract": "CAVTY2FUN56T5DYQYPHYDHTBVS4DZ6KBENZBVNGDF5IU3MSFY5VQRK5G",
+    "hash": "84e3c1a009823c476b6910c4732cee024feaafabd5118a1ba887e93adcfcea29",
+    "status": "SUCCESS",
+    "ledger": 6467426,
+    "source": "GC2SGCN4KK4Q6EA7SMFY5MUFT6LDG375KZHHJWKT4CIFNHHLP5OI3H3Z",
+    "recipient": "GC2SGCN4KK4Q6EA7SMFY5MUFT6LDG375KZHHJWKT4CIFNHHLP5OI3H3Z",
+    "amount_smallest_units": "200000000",
+    "origin": "User reported browser signing; transaction from app index independently checked for successful receipt, method, source, fixed recipient, final ledger and actual token balance delta. Signing dialog not observed by agent.",
+    "evidence": "evidence/browser-normal.json"
+  },
+  "normal_browser_funds_path_complete": true
+}

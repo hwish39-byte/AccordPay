@@ -1,0 +1,20 @@
+
+> accordpay@0.1.0 build
+> tsc --noEmit && vite build --config web/vite.config.ts
+
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 674 modules transformed.
+rendering chunks...
+computing gzip size...
+../dist/index.html                     0.47 kB │ gzip:   0.31 kB
+../dist/assets/index-BLOGQcJl.css     12.26 kB │ gzip:   3.30 kB
+../dist/assets/sac-spec-DbwpsrbI.js    9.79 kB │ gzip:   3.03 kB
+../dist/assets/client-DU8DJrAN.js     69.30 kB │ gzip:  17.48 kB
+../dist/assets/index-DBXVVT7Y.js     830.44 kB │ gzip: 200.17 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 1.41s

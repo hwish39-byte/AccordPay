@@ -4,9 +4,17 @@
 
 AccordPay helps independent developers working with overseas clients agree on scope, pricing and acceptance criteria before work begins. Clients fund an isolated escrow in full, developers deliver by milestone, and recipients withdraw their allocated funds after settlement.
 
-> **Stellar Testnet demonstration only.** DemoUSD is a test asset with no real-dollar backing or redemption promise. Full real-wallet acceptance is incomplete. Vercel frontend deployment is configured; a hosted backend and production database are not.
+> **Stellar Testnet demonstration only.** DemoUSD is a test asset with no real-dollar backing or redemption promise. Full real-wallet acceptance is incomplete. The public frontend is deployed on Vercel; the backend and production database are not deployed.
 
-[Quick start](#quick-start) · [Wallet walkthrough](#wallet-walkthrough) · [Architecture](#architecture-and-repository-layout) · [Tests and verification](#tests-and-verification) · [Documentation](docs/README.md) · [Demo video](deliverables/demo-video/final/accordpay-demo-en-final.mp4)
+[Live frontend](https://accord-pay.vercel.app/) · [Quick start](#quick-start) · [Wallet walkthrough](#wallet-walkthrough) · [Architecture](#architecture-and-repository-layout) · [Tests and verification](#tests-and-verification) · [Documentation](docs/README.md) · [Demo video](deliverables/demo-video/final/accordpay-demo-en-final.mp4)
+
+## Online frontend preview
+
+**Website:** [https://accord-pay.vercel.app/](https://accord-pay.vercel.app/)
+
+Explore the [interactive archived demo](https://accord-pay.vercel.app/demo) and [verification page](https://accord-pay.vercel.app/verify) without installing the project or connecting a wallet.
+
+**Only the frontend is deployed.** The online site does not provide the backend needed for wallet login, private agreement storage, on-chain project publication or payment operations. To experience the complete project creation and publication workflow, **clone this repository and follow [Quick start](#quick-start) to run both the frontend and API locally**. Then prepare the Testnet wallets and assets described in the [wallet walkthrough](#wallet-walkthrough).
 
 ## Features
 
@@ -87,7 +95,7 @@ Import this repository's `main` branch into Vercel. Keep **Root Directory at the
 
 No environment variables or wallet secrets are required for the public frontend. Vercel regenerates `dist/`; it is not committed. The [project emblem](deliverables/branding/accordpay-logo.png) and demo video remain repository delivery assets, not frontend public URLs.
 
-After deployment, open `/`, `/demo` and `/verify` in a private browser window and reload each page. Use the public production domain for judges and verify it does not require a Vercel login. This repository configuration does not establish a successful cloud deployment; the site must be checked after import.
+The public frontend is available at [accord-pay.vercel.app](https://accord-pay.vercel.app/). Its homepage, `/demo` and `/verify` have been checked for rendering and direct-page refresh; this was a frontend-only check. After each redeployment, check these pages again in a private browser window and confirm the production domain does not require a Vercel login.
 
 This is a **frontend-only deployment**. Wallet login, participant documents, publishing, funding and withdrawals require a separately hosted API and persistent database. The current Vite development proxy is local-only; `vercel.json` does not route `/api` to a backend. See [deployment notes](docs/vercel-deployment.md) before enabling real business actions.
 

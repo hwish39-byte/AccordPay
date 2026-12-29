@@ -1,72 +1,12 @@
 {
-  "created_at": "2026-12-29T14:30:58.668Z",
-  "base_commit": "cb8e98376a34e04b565a5aab833891cd5e5135ab",
+  "created_at": "2026-12-29T14:47:28.198Z",
+  "base_commit": "ed70db45ffbc94b9191267a4cd18198b90f66498",
   "action": "Review inventory only; no staging, commit or push",
   "files": [
     {
       "path": "README.md",
       "status": " M",
       "group": "documentation",
-      "recommendation": "include"
-    },
-    {
-      "path": "deliverables/branding/accordpay-logo.png",
-      "status": "??",
-      "group": "delivery artifacts",
-      "recommendation": "include"
-    },
-    {
-      "path": "deliverables/browser-results.json",
-      "status": " M",
-      "group": "delivery artifacts",
-      "recommendation": "include"
-    },
-    {
-      "path": "deliverables/logs/contract-tests.txt",
-      "status": " M",
-      "group": "delivery artifacts",
-      "recommendation": "include"
-    },
-    {
-      "path": "deliverables/logs/diff-check.txt",
-      "status": " M",
-      "group": "delivery artifacts",
-      "recommendation": "include"
-    },
-    {
-      "path": "deliverables/logs/service-tests.txt",
-      "status": " M",
-      "group": "delivery artifacts",
-      "recommendation": "include"
-    },
-    {
-      "path": "deliverables/logs/vercel-clean-build.txt",
-      "status": "??",
-      "group": "delivery artifacts",
-      "recommendation": "include"
-    },
-    {
-      "path": "deliverables/logs/vercel-clean-install.txt",
-      "status": "??",
-      "group": "delivery artifacts",
-      "recommendation": "include"
-    },
-    {
-      "path": "deliverables/logs/vercel-config.txt",
-      "status": "??",
-      "group": "delivery artifacts",
-      "recommendation": "include"
-    },
-    {
-      "path": "deliverables/logs/vercel-preview.txt",
-      "status": "??",
-      "group": "delivery artifacts",
-      "recommendation": "include"
-    },
-    {
-      "path": "deliverables/logs/web-build.txt",
-      "status": " M",
-      "group": "delivery artifacts",
       "recommendation": "include"
     },
     {
@@ -85,60 +25,6 @@
       "path": "deliverables/submission-files.md",
       "status": "??",
       "group": "delivery artifacts",
-      "recommendation": "include"
-    },
-    {
-      "path": "deliverables/verification.json",
-      "status": " M",
-      "group": "delivery artifacts",
-      "recommendation": "include"
-    },
-    {
-      "path": "docs/README.md",
-      "status": " M",
-      "group": "documentation",
-      "recommendation": "include"
-    },
-    {
-      "path": "docs/known-limitations.md",
-      "status": " M",
-      "group": "documentation",
-      "recommendation": "include"
-    },
-    {
-      "path": "docs/vercel-deployment.md",
-      "status": "??",
-      "group": "documentation",
-      "recommendation": "include"
-    },
-    {
-      "path": "docs/verification-index.md",
-      "status": " M",
-      "group": "documentation",
-      "recommendation": "include"
-    },
-    {
-      "path": "package-lock.json",
-      "status": " M",
-      "group": "implementation and tests",
-      "recommendation": "include"
-    },
-    {
-      "path": "package.json",
-      "status": " M",
-      "group": "implementation and tests",
-      "recommendation": "include"
-    },
-    {
-      "path": "shared/delivery.ts",
-      "status": " M",
-      "group": "implementation and tests",
-      "recommendation": "include"
-    },
-    {
-      "path": "vercel.json",
-      "status": "??",
-      "group": "implementation and tests",
       "recommendation": "include"
     }
   ]

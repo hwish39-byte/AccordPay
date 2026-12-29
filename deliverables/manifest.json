@@ -1,9 +1,9 @@
 {
   "version": 2,
-  "created_at": "2026-12-29T14:30:58.668Z",
+  "created_at": "2026-12-29T14:47:28.198Z",
   "format": "SHA-256 exact file bytes; files sorted by path; aggregate SHA-256 of JSON.stringify(files)",
   "git": {
-    "base_commit": "cb8e98376a34e04b565a5aab833891cd5e5135ab",
+    "base_commit": "ed70db45ffbc94b9191267a4cd18198b90f66498",
     "commit_includes_delivery": false,
     "state": "uncommitted working-tree snapshot"
   },
@@ -22,7 +22,7 @@
     "local credentials and databases",
     "dependency/build caches and temporary browser profiles"
   ],
-  "aggregate": "aaf2930c90dba18b005d9325b7b7acd2c209a4aec98a41dd7ad0968f2151dad6",
+  "aggregate": "2688470064e1e9741a213978b3e7d8e60b5caf6fd37a9a37ad6295c6a9ee7093",
   "files": {
     ".env.example": {
       "sha256": "5f4eb6feeebb00c7cea8cfb60108b19970bf1c386a422215768b12e3fc308759",
@@ -45,8 +45,8 @@
       "bytes": 1079
     },
     "README.md": {
-      "sha256": "a0b10dd2350a13ac01b6cb2d3c00935461cf95c37c331aadd22ab8900a28eb03",
-      "bytes": 28093
+      "sha256": "a50f867af9e154e26200bd57f4d6a4d023ba7d0e59f6c62d250d6b7199b311a3",
+      "bytes": 28968
     },
     "contracts/escrow/Cargo.toml": {
       "sha256": "c178dc873d72a0f05bb35b0375639a1c7d03af44ae025d2129afcf42b600495e",
@@ -189,12 +189,12 @@
       "bytes": 2828
     },
     "deliverables/submission-files.json": {
-      "sha256": "48f5ac6bbfb2c19c891808cdfc8e5d0903cf7982ea7c9e765b46eca2f7fbc3cf",
-      "bytes": 3680
+      "sha256": "713d05731b52925c1c91903a96c2fe594d782a7c5ef3179b10ff1cbcc92dbcc3",
+      "bytes": 782
     },
     "deliverables/submission-files.md": {
-      "sha256": "b0a4d1d19aa339f46a485597b57b16c9c7c4011a9798b46b91c3eb71ad5935eb",
-      "bytes": 3497
+      "sha256": "397b2ead0bcfa4909ecc6aa9c15e1299e46dd1ffdc11c8877141fa116b2d36d9",
+      "bytes": 1467
     },
     "deliverables/testnet-evidence-index.md": {
       "sha256": "ebef79d28be7a006e5705bd34dc4a899c992c7917037a5ae9d2ac99376cc83fd",

@@ -2,37 +2,45 @@
 
 **Agree first. Deliver with confidence. Get paid by milestone.**
 
-AccordPay puts scope, price, acceptance rules and escrow in one agreement for independent developers serving overseas clients. Stellar **Testnet only**, using a clearly marked **DemoUSD test asset**, with no real-dollar backing or redemption promise.
+AccordPay helps independent developers working with overseas clients agree on scope, pricing and acceptance criteria before work begins. Clients fund an isolated escrow in full, developers deliver by milestone, and recipients withdraw their allocated funds after settlement.
 
-## Current delivery and verification
+> **Stellar Testnet demonstration only.** DemoUSD is a test asset with no real-dollar backing or redemption promise. Full real-wallet acceptance is incomplete, and production deployment is not configured.
 
-Start with the [documentation guide](docs/README.md) for architecture, operations, wallet demonstrations and verification.
+[Quick start](#quick-start) · [Wallet walkthrough](#wallet-walkthrough) · [Architecture](#architecture-and-repository-layout) · [Tests and verification](#tests-and-verification) · [Documentation](docs/README.md) · [Demo video](deliverables/demo-video/final/accordpay-demo-en-final.mp4)
 
-The workspace navigation, project portal and overview tasks have a separate [implementation and verification note](docs/workspace-verification.md). The subsequent [creation wizard, templates, local drafts and confirmed-project sharing](docs/creation-verification.md) are documented separately. The [funds overview and per-project withdrawals](docs/payments-verification.md) have their own implementation and verification note. The current reports under `deliverables/` have been refreshed for this working tree; dated reports under `docs/` and `evidence/` retain their original scope.
+## Features
 
-Implemented: isolated Soroban escrow; wallet-connected creation, funding, delivery, acceptance, dispute and withdrawal; immutable participant-only documents; SQLite discovery/timeline index; transaction simulation/signature/query flow; durable recovery for unknown transactions and confirmed-but-unindexed work.
+- **Agreement before funding:** templates and a creation wizard support 1–3 milestones with fixed participants, a Resolver, amounts and deadlines. Published projects include a client confirmation link.
+- **Isolated escrow per order:** each order has its own Soroban contract instance. The Client reviews the agreement and deposits the full amount; funds are allocated by milestone.
+- **Versioned delivery and acceptance records:** agreement, delivery, dispute and decision materials are stored as immutable snapshots, with their hashes linked to on-chain records. Private materials are accessible only to the three participants.
+- **Exception handling:** review-timeout settlement, overdue-delivery termination and dispute resolution. Allocated funds require a separate signed withdrawal.
+- **Role-specific workspace:** project lists, next-action tasks, agreements and files, activity history, a funds overview and wallet-separated local project drafts.
+- **Transaction recovery:** pending transaction hashes survive reloads. Confirmed transactions with incomplete document or activity associations enter a repair queue.
+- **Wallet-free browsing:** the home, demo and verification pages explain the product and archived evidence without login or signatures.
 
-Public routes are `/` (product introduction), `/demo` (wallet-free archived walkthrough) and `/verify` (historical verification). The workspace starts at `/app` (role-specific tasks), with `/app/projects`, `/app/projects/new` and `/app/projects/:id` (project overview, milestones, agreement/files, activity and dispute sections). The funds overview is `/app/payments`. Templates live at `/app/templates`, wallet-separated local drafts at `/app/drafts` and `/app/drafts/:id`, and confirmed-project sharing at `/app/projects/:id/share`. Legacy `/projects`, `/create`, `/orders/:id` and client links `/orders/:id/confirm` remain supported. Public home/demo/verification browsing does not require API configuration, a wallet or a signature. Known-order current reads need Testnet RPC; private materials and funds actions need the API and an authorized wallet.
+## Demo and verification status
 
-| Verification | Recorded result | Scope |
-| --- | --- | --- |
-| Current shared/service tests | See the [latest run](deliverables/verification.json) | Local automated tests; includes recovery, ACL, exact amounts and bundle boundaries |
-| Contract SDK tests | 19 passed | Current contract test suite; existing event API deprecation warning |
-| Current TypeScript / production build | Passed in the reliability run; refreshed for this delivery | SDK and wallet remain deferred; exact latest sizes are in the current bundle report |
-| Isolated production browser | Reliability regression passed, zero page errors | API and wallet responses are fixtures; no new chain transaction |
-| Clean source-copy installation | Install, 55 tests, build and startup passed | Empty npm cache and fresh database on the same host; [scope and commands](docs/clean-install-verification.md) |
-| Four Testnet funds paths | Recorded complete | Historical script execution: normal, review timeout, delivery overdue, dispute |
-| Normal browser wallet path | Seven transactions recorded complete | Historical Chrome/Varial user-signed deploy, fund, two deliveries, two approvals and withdrawal |
-| Three exception browser wallet paths | Pending | Separate real wallets/orders/signatures still needed |
-| Actually archived Testnet restoration | Unverified | SDK persistent snapshot and TTL tests are a different verification level |
+The current working tree includes a [final English demo video](deliverables/demo-video/final/accordpay-demo-en-final.mp4), [subtitles](deliverables/demo-video/final/accordpay-demo-en-final.srt) and [production notes](deliverables/demo-video/final/README.md). The recording follows a real two-milestone Testnet order, with waits shortened in the edit. Its [receipt table](deliverables/demo-video/evidence-en.md) records seven transactions and a 20 DemoUSD withdrawal. Availability from the remote repository depends on whether these new delivery files have been committed.
 
-Use the [current verification index](docs/verification-index.md) for the latest results and their sources. The [delivery manifest](deliverables/manifest.json) hashes the source, docs and evidence captured before the delivery commit; its Git commit field identifies the **base commit**, not the later commit containing that snapshot. The older [source manifest](evidence/source-manifest.json) and every original `evidence/` file are preserved as historical records. They do not attest to the updated frontend or API.
+| Verification layer                             | Recorded result                                                            | Scope                                                                                      |
+| ---------------------------------------------- | -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| Shared logic and service tests                 | 55 passed                                                                  | Results apply to the source captured in the [local report](deliverables/verification.json) |
+| Soroban contract tests                         | 19 passed                                                                  | SDK unit tests; an event API deprecation warning remains                                   |
+| TypeScript and frontend build                  | Passed                                                                     | See the same report and its logs                                                           |
+| Isolated browser regression                    | Passing runs recorded                                                      | API and wallet responses are fixtures; no real signatures or chain transactions            |
+| Four Testnet script funds paths                | Normal, review timeout, overdue delivery and dispute recorded              | Script signing does not establish browser-wallet acceptance                                |
+| Normal real-wallet workflow                    | Seven transactions recorded; additional receipts accompany the video order | The three exception paths still require separate real-wallet acceptance                    |
+| Restoration of actually archived Testnet state | Unverified                                                                 | SDK TTL and snapshot tests do not establish this capability                                |
 
-The normal historical browser run ended with 20 DemoUSD withdrawn by Provider, zero contract/pending balances and actual Provider balance 44 → 64; details are in [browser-normal.json](evidence/browser-normal.json). These are recorded balances, not a live wallet balance query.
+These are retained verification records, not live chain queries. Testnet resets and RPC retention can affect historical receipt availability. See the [verification index](docs/verification-index.md) and [known limitations](docs/known-limitations.md) for current local checks, video provenance and acceptance gaps.
 
 ## Quick start
 
-Requires Node **24.15.0 or later in Node 24** and npm 11. Rust is needed for contract tests or a fresh deployment, not public walkthrough browsing.
+### Requirements
+
+- **Node.js 24.15.0+; Node 24 recommended**, with npm 11. The API uses Node's built-in SQLite.
+- Rust, Stellar CLI and a wallet are unnecessary for public browsing and frontend development.
+- Contract tests, compilation and a fresh Testnet deployment additionally require Rust 1.88.0 and the `wasm32v1-none` target.
 
 ```sh
 git clone https://github.com/hwish39-byte/AccordPay.git
@@ -42,73 +50,199 @@ cp .env.example .env
 npm run dev
 ```
 
-Open **http://127.0.0.1:5173**. The API listens on 127.0.0.1:3001 and Vite proxies `/api`. Check whether ports are occupied before starting another copy; Ctrl-C stops both processes. Source, public deployment configuration and archived demo data are included in the repository; local dependencies, databases and private test identities are not.
+If `.env` already exists, preserve your configuration and skip the copy. Open **[http://127.0.0.1:5173](http://127.0.0.1:5173)**.
 
-Choose the appropriate path:
+`npm run dev` starts Vite on port 5173 and the Express API on port 3001. Vite proxies `/api` to the API; `Ctrl-C` stops both processes. Check for occupied ports before starting another instance.
 
-- **No wallet / offline chain:** `/`, `/demo` and `/verify` explain the product and archived evidence. They do not contact Testnet merely to play a walkthrough. Installing dependencies and external fonts can still require network access.
-- **Inspect known orders:** follow the historical contract links. Current state needs network access to Testnet RPC. Optional `npm run seed:demo` imports explicitly public synthetic materials into the local database; it does not modify the chain or grant a stranger access to participant-only documents.
-- **Create/fund new orders:** use distinct Testnet participant wallets, XLM and DemoUSD trustlines. New wallets do not inherit the historical roles or issuer credentials. See the wallet walkthrough below; a clone needs its own fresh deployment/identities for a reproducible funds run.
+### Choose an experience
 
-For public frontend preview only:
+| Goal                          | Entry points and prerequisites                                                                                                                       |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Explore without a wallet      | `/`, `/demo` and `/verify` display archived content; the page walkthrough does not require Testnet access                                            |
+| Inspect a known order         | Open its contract link; current state reads require access to Testnet RPC                                                                            |
+| Use the full transaction flow | Run the API and prepare Testnet wallets, test XLM, DemoUSD trustlines and balances; create your own deployment or obtain test assets from its issuer |
+
+Dependency installation and external fonts may still require network access. The public demo does not grant roles in historical orders. Private agreements and funds actions require a participant's wallet login.
+
+To import explicitly public synthetic demo materials into the local database:
+
+```sh
+npm run seed:demo
+```
+
+This does not change chain state or grant nonparticipants access to private documents.
+
+### Preview the frontend build
 
 ```sh
 npm run build
 node node_modules/vite/bin/vite.js preview --config web/vite.config.ts --host 127.0.0.1 --port 5176 --strictPort
 ```
 
-A frontend-only preview supports the public pages; it does not start the API or provide private documents and transaction operations. No externally hosted site or completed demo video is included. A [recording script](docs/demo-script.zh-CN.md) is available.
+Open [http://127.0.0.1:5176](http://127.0.0.1:5176). This previews public pages without starting the API. Private documents and transaction operations require the full service. `dist/` is generated output ignored by Git. Video production has a separate toolchain; running the application does not require dependencies from `demo-video/`.
 
-## Versions and installation
+## Wallet walkthrough
 
-| Component                 | Verified version                                                                 |
-| ------------------------- | -------------------------------------------------------------------------------- |
-| Rust / WASM target        | 1.88.0 / wasm32v1-none                                                           |
-| Soroban SDK               | 23.5.3                                                                           |
-| Stellar CLI               | 30.1.0                                                                           |
-| Node / npm                | 24.15.0 / 11.12.1                                                                |
-| Stellar JS SDK            | 17.5.0                                                                           |
-| Freighter API             | 6.0.2 (package deprecation warning; normal Chrome/Varial path recorded, exception paths pending) |
-| React / Vite / TypeScript | 19.2.3 / 7.3.8 / 5.9.3                                                           |
+The **Provider** is the developer, the **Client** commissions the work, and the **Resolver** is fixed when the order is published. All three addresses must differ.
 
-For a local Rust and CLI installation under ignored `work/`:
+### Prepare accounts
+
+1. Use a wallet extension compatible with the current Freighter API integration and select **Stellar Testnet**. The repository retains a normal Chrome / Varial workflow; compatibility with other wallets requires verification.
+2. Fund new accounts with test XLM through Friendbot for reserves and transaction fees.
+3. Connect the wallet, check its account and network, and sign the one-time login message. Choose **Enable DemoUSD** when prompted and sign the trustline transaction.
+4. The Client needs enough DemoUSD to fund the order. The Provider also needs a trustline to receive withdrawals. A fresh clone does not include the issuer keys for the committed deployment.
+
+If you hold the **local test issuer identity matching the current deployment**, you can mint 1,000 DemoUSD to the Client's public key:
+
+```sh
+npm run mint:demo -- G_REPLACE_WITH_CLIENT_PUBLIC_KEY
+```
+
+Replace the placeholder with a complete, valid Stellar public key. Back up or import wallets through the extension's own secure interface. Never enter private keys in the application, commit them to the repository or paste them into chat.
+
+### Complete a normal two-milestone order
+
+1. **Provider publishes:** open `/app/projects/new`, choose a template or enter the scope, acceptance criteria and 1–3 milestones. Verify the Client, fixed Resolver and amounts, then sign publication.
+2. **Client confirms and funds:** open `/orders/:id/confirm`, read the complete agreement, verify the material-matching status and accept the timeout and dispute rules. Sign full funding.
+3. **Provider delivers:** save the current milestone's delivery description, links and version, then sign submission.
+4. **Client accepts:** inspect the materials and sign approval. The amount becomes available for the Provider to withdraw; the next milestone starts immediately if one remains.
+5. **Continue and withdraw:** complete the remaining milestone, then sign withdrawal to transfer tokens from escrow to the wallet. The funds overview is at `/app/payments`.
+
+To switch roles, choose **Switch wallet**, select the intended account in the extension, then reconnect and log in. A normal two-milestone order has seven order transactions: publication, funding, two deliveries, two approvals and withdrawal. Login signatures and trustline transactions are additional.
+
+See the [wallet handoff guide (Chinese)](docs/browser-handoff.zh-CN.md), [guided demo materials (Chinese)](docs/demo-video/README.md) and [wallet acceptance checklist](docs/browser-verification.md). `npm run preflight:browser` checks network access, trustlines and balances without signing or sending transactions.
+
+### Deadlines and exception rules
+
+| Parameter                     | Normal mode                       | Explicit fast Testnet mode |
+| ----------------------------- | --------------------------------- | -------------------------- |
+| Delivery period per milestone | 1–30 days                         | 120 seconds                |
+| Review period                 | 24–168 hours; UI default 72 hours | 60 seconds                 |
+| Delivery grace period         | Fixed at 24 hours                 | 30 seconds                 |
+| Offer validity                | At most 48 hours                  | At most 48 hours           |
+
+- **Review timeout:** the Provider must sign a settlement transaction. No background process automatically pays out.
+- **Overdue delivery:** after the delivery period and grace period, the Client can terminate an order whose current delivery has not been submitted. Current and future milestone amounts become refundable balances.
+- **Dispute:** either party can raise a dispute while the contract permits it. The Resolver can split only the current milestone, refunds all future milestones to the Client and terminates the order. Historical allocations remain intact.
+- **Unresponsive Resolver:** there is no replacement, response deadline or automatic refund fallback. Disputed funds may remain locked indefinitely.
+
+Allocation and withdrawal are separate steps. Do not transfer tokens directly to the contract: extra transfers do not enter the order ledger and have no admin recovery interface. See [architecture](docs/architecture.md) for exact deadline boundaries and state transitions.
+
+## Architecture and repository layout
+
+```mermaid
+flowchart LR
+  W[Testnet wallet] -->|Login and transaction signatures| U[React / Vite frontend]
+  U -->|Materials, index and transaction requests| A[Express API]
+  A --> D[(SQLite)]
+  A -->|Simulate, submit and query| R[Stellar Testnet RPC]
+  U -. Public state read fallback .-> R
+  R --> E[Isolated Soroban escrow per order]
+  E --> T[Fixed DemoUSD test asset]
+```
+
+The contract enforces role authorization, deadlines, allocation and withdrawal, and stores agreement and material hashes. The API stores immutable materials, a discovery index and activity history. It builds transactions but cannot replace wallet authorization. The database is not the authority for balances, and on-chain hashes cannot restore lost private documents.
+
+Pending transactions are queried by their original hash, and success is shown only after confirmation. Confirmed transactions with incomplete material or activity associations enter a repair queue, avoiding blind resubmission after reloads or API interruptions. See [operations](docs/operations.md) for recovery procedures and limits.
+
+```text
+AccordPay/
+├── contracts/escrow/    # Rust / Soroban contract and unit tests
+├── web/                # React pages, routing, wallet and recovery UI
+├── server/             # Express API, SQLite storage and index recovery
+├── shared/             # Amounts, snapshots, chain integration and tests
+├── scripts/            # Development, build, deployment and verification tools
+├── deployments/        # Committed public Testnet deployment configuration
+├── docs/               # Architecture, operations and acceptance guides
+├── evidence/           # Original historical chain evidence and source capture
+├── deliverables/       # Reports, manifests and demo video
+├── demo-video/         # Separate recording and editing toolchain
+└── work/               # Local database, toolchains and test identities; ignored
+```
+
+The application lockfiles pin React 19.2.3, Vite 7.3.8, TypeScript 5.9.3, Express 5.2.1, Stellar JS SDK 17.5.0, Freighter API 6.0.2 and Soroban SDK 23.5.3. The Rust toolchain is 1.88.0; the bootstrap script uses Stellar CLI 30.1.0. The Freighter API package emits a deprecation warning; real-wallet coverage is described above.
+
+### Routes
+
+| Page                                        | Path                                                                            |
+| ------------------------------------------- | ------------------------------------------------------------------------------- |
+| Introduction / archived demo / verification | `/`, `/demo`, `/verify`                                                         |
+| Workspace / projects / creation             | `/app`, `/app/projects`, `/app/projects/new`                                    |
+| Project detail                              | `/app/projects/:id`; subpages: `milestones`, `agreement`, `activity`, `dispute` |
+| Funds overview                              | `/app/payments`                                                                 |
+| Templates / local drafts                    | `/app/templates`, `/app/drafts`, `/app/drafts/:id`                              |
+| Published project sharing                   | `/app/projects/:id/share`                                                       |
+| Client confirmation                         | `/orders/:id/confirm`                                                           |
+
+Legacy `/projects`, `/create` and `/orders/:id` routes remain supported. Project drafts are stored in the browser and separated by wallet. Private delivery/dispute editing drafts and login sessions are held in memory: a full reload requires login again and can discard unsubmitted materials.
+
+## Local configuration
+
+Use [.env.example](.env.example) as the reference. Keep your local `.env` out of Git.
+
+| Variable          | Default                 | Purpose                                                                                                                   |
+| ----------------- | ----------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `PORT`            | `3001`                  | API port; the combined development command also uses it for Vite's API proxy                                              |
+| `DB_PATH`         | `work/accordpay.sqlite` | SQLite file location                                                                                                      |
+| `APP_ORIGIN`      | `http://127.0.0.1:5173` | Site identity included in wallet login challenges                                                                         |
+| `ACCORDPAY_TOKEN` | Empty                   | Fixed DemoUSD SAC address embedded when compiling the contract; the build script can read it from the deployment manifest |
+| `DEMO_COMMIT`     | Empty                   | Optional pinned version for public demo materials                                                                         |
+
+The network is fixed to Stellar Testnet; see [shared/network.ts](shared/network.ts) for RPC configuration and [deployments/testnet.json](deployments/testnet.json) for public deployment metadata. The asset is fixed at WASM compilation time and cannot be changed through a payment page.
+
+The API listens on `127.0.0.1` by default. SQLite uses WAL and requires persistent writable storage and one API process. Use SQLite-consistent backups. Do not delete a database containing private materials merely to restart a demo. Multiple service instances, public HTTPS hosting and production request limiting are not configured.
+
+## Tests and verification
+
+Run local checks with:
+
+```sh
+npm test                 # Shared logic, service and storage tests
+npm run test:contract    # Rust / Soroban SDK tests; requires Rust
+npm run build            # Public evidence generation, TypeScript and frontend build
+```
+
+Browser regression additionally requires Playwright / Chromium and a separate local production preview. Follow the [browser regression guide](docs/reliability-verification.md), then run `npm run test:browser:reliability`. Mock API and wallet results do not establish real-wallet acceptance.
+
+### Delivery reporting tools
+
+| Command                     | Purpose                                                                                                     |
+| --------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `npm run verify:delivery`   | Run local tests, contract tests, build and diff checks; update reports and logs                             |
+| `npm run report`            | Generate a derived historical evidence index under `deliverables/`                                          |
+| `npm run manifest:delivery` | Capture file hashes and a pending-file inventory; requires matching source verification and browser reports |
+| `npm run check:delivery`    | Read-only validation of manifest bytes, coverage and verification provenance                                |
+
+Editing this README makes its previous manifest hash stale. To produce a complete delivery snapshot, follow the [verification sequence](docs/verification-index.md#reproduce-the-current-snapshot) and regenerate the manifest. Its Git field records the base commit at capture time, not a later commit containing the delivery files. These tools do not commit or push changes.
+
+### Network checks and historical evidence
+
+`test:api` requires local services and matching Testnet identities; `audit:testnet` queries historical chain receipts; `test:network-negative` simulates production WASM. These network-dependent commands are separate from ordinary local tests. Funds workflows are unnecessary for README updates.
+
+Historical script results are recorded in [evidence/testnet.json](evidence/testnet.json):
+
+| Path                    | Recorded final allocation / withdrawal |
+| ----------------------- | -------------------------------------- |
+| Normal, two milestones  | Provider: 20 DemoUSD                   |
+| Review timeout          | Provider: 10 DemoUSD                   |
+| Overdue delivery        | Client refund: 10 DemoUSD              |
+| Three-milestone dispute | Provider: 14; Client: 16 DemoUSD       |
+
+At checkpoints, the script verifies that deposits equal locked funds plus both parties' pending and withdrawn balances, and checks actual token balance deltas. The original audit's 30 transactions / four orders, the later historical review's 37 receipts / five orders, and the video's seven receipts have different observation times and scopes. They are not one current audit.
+
+## Deploy your own Testnet instance
+
+Public browsing requires no deployment. Independently reproducing the funds flow requires your own test identities and test asset issuer access.
+
+Optionally install Rust and Stellar CLI under the ignored `work/` directory and install npm dependencies:
 
 ```sh
 bash scripts/bootstrap.sh
 ```
 
-The script downloads from official Rust and Stellar releases, does not edit the system PATH, installs the target, and runs `npm ci`. A matching global toolchain also works through `scripts/cargo.sh`. `Cargo.lock`, `package-lock.json` and `rust-toolchain.toml` are included inputs. `work/cargo` and `work/rustup` are local installation locations. Current upstream broad Rust dependency selection required pinning ed25519-dalek to 2.2.0 in the lockfile; no cryptography was changed.
+The script downloads the toolchains without changing the system PATH. A matching global Rust installation also works through `scripts/cargo.sh`. To compile only the contract, run `npm run build:contract`.
 
-`.env.example` describes `PORT`, `DB_PATH`, `APP_ORIGIN`, optional fixed demo commit and the compile-time token binding. Default SQLite storage is `work/accordpay.sqlite`; it needs Node 24's built-in SQLite and a persistent writable volume. Use one API process and a SQLite-consistent backup. The API never reads deployment secrets.
-
-## Tests and delivery tools
-
-```sh
-npm test
-npm run test:contract
-npm run build
-npm run test:browser:reliability  # separate local preview + Playwright/Chromium required
-npm run verify:delivery         # refresh local test/build logs; no chain operations
-npm run report                  # regenerate a new historical-evidence index under deliverables/
-npm run manifest:delivery       # current snapshot + pending-file inventory; preserves evidence/
-npm run check:delivery          # verify bytes, coverage and aggregate without rewriting files
-```
-
-The [latest verification report](deliverables/verification.json) contains actual execution times, outcomes, a source digest and log locations. Browser runner prerequisites and fixture boundaries are in [reliability verification](docs/reliability-verification.md). Historical SDK/service logs remain under `evidence/`; their old test counts are intentionally unchanged.
-
-Network tools are separate and are **not** part of local delivery verification: `test:api` needs local services and matching local Testnet identities; `audit:testnet` queries historical network receipts; `test:network-negative` simulates production WASM. They can depend on RPC retention and do not substitute for browser extension signing. Do not run funds scripts just to refresh documentation.
-
-The original `evidence/audit.json` records 30 successful transactions/four orders. A later read-only review in [hackathon-review-chain.json](docs/hackathon-review-chain.json), at its recorded time, covers 37 receipts/five orders including the browser run. Neither is a promise that Testnet links remain queryable indefinitely, and neither is a new query made by this documentation update.
-
-## Testnet deployment and test roles
-
-The current public configuration is [deployments/testnet.json](deployments/testnet.json). The escrow is built for one fixed Testnet DemoUSD SAC:
-
-`CAZCQ7QUED6CPSJFQZJFMK3LAREJGYJUXNSTBOK3CHIVMSGOBVCCO7WD`
-
-There is one separate escrow instance per order. See the evidence index for all four actual contract IDs, deployments and transaction hashes. The manifest records issuer, all role public keys, WASM hash, upload transaction and source digest. `source_hash` is SHA-256 of escrow source plus Cargo.lock, not an invented Git commit. The original file hashes remain in `evidence/source-manifest.json`; current delivery hashes and coverage are in `deliverables/manifest.json`.
-
-To reproduce with **your own new Testnet identities**, preserving the old public evidence in ignored `work/archive-*`:
+Use a separate repository copy for a fresh funds demonstration:
 
 ```sh
 npm run deploy -- --fresh
@@ -116,53 +250,40 @@ npm run verify:testnet
 npm run audit:testnet
 ```
 
-On this original machine, `npm run deploy` resumes the matching existing deployment without reissuing keys or assets; `verify:testnet` skips already completed paths. A clone has no private keys for the committed manifest, so use `--fresh` for a new funds run. The script stops rather than automatically repeating a partially executed funds path; query recorded hashes and see [recovery](docs/operations.md).
+**These commands create test identities and send real Testnet transactions.** `--fresh` first backs up the existing deployment manifest, script evidence and local identities to ignored `work/archive-*`, then creates a new deployment. Subsequent commands write new deployment and evidence files. Use a separate copy to retain the original records.
 
-Deployment uses official SDK host functions: fresh roles funded by Friendbot, classic DemoUSD SAC deployment, trustlines, test mint, compile with the fixed SAC address, then WASM upload. Each order is created using a single createContractV2 operation with constructor args and Provider authorization; there is no uninitialized public contract window. Keys are freshly generated only for this task, stored mode 0600 in ignored `work/testnet-keys.json`, and never written to source, evidence or logs. Do not paste them into chat or use unrelated mainnet identities.
+Deployment prepares accounts through Friendbot, creates the DemoUSD SAC, establishes trustlines, mints test assets, then compiles and uploads asset-bound WASM. Each order is initialized atomically with constructor arguments. Generated test private keys are stored only in ignored `work/testnet-keys.json` with mode `0600`; the API does not read this file.
 
-## Four reproducible funds paths
+With matching local identities, `npm run deploy` can resume the existing deployment and `verify:testnet` skips completed paths. A clone does not include the private keys for the committed manifest. Partially executed paths stop for review: check original transaction hashes and follow [recovery procedures](docs/operations.md) before retrying.
 
-`npm run verify:testnet` creates isolated orders, persists/read-verifies snapshots before submitting hashes, signs real transactions using the new local Testnet identities, waits for real ledger timestamps, and records before/after states and token balances after every operation.
+## Current limitations
 
-| Path              | Operations                                                                                            | Verified final allocation / withdrawal |
-| ----------------- | ----------------------------------------------------------------------------------------------------- | -------------------------------------- |
-| Normal, 2 stages  | fund → submit/approve twice → provider withdraw                                                       | 20 DemoUSD to Provider                 |
-| Review timeout    | fund → submit → wait 60s chain review window → provider settles → withdraw                            | 10 DemoUSD to Provider                 |
-| Delivery overdue  | fund → wait past 120s delivery + 30s grace → client terminates → withdraw                             | 10 DemoUSD refunded to Client          |
-| Dispute, 3 stages | fund → stage 1 approved → stage 2 disputed → Resolver allocates 4/6 → stage 3 refunds → both withdraw | Provider 14, Client 16 DemoUSD         |
+- Mainnet, real stablecoins, fiat payments, cross-chain transfers, instalment funding, AI arbitration, passkeys, sponsored fees and background settlement are not implemented.
+- An unresponsive Resolver can leave disputed funds locked indefinitely. No operating arbitration service is provided.
+- Three exception browser-wallet paths and restoration of actually archived Testnet state remain unverified. Full P0 wallet acceptance is incomplete.
+- Browser storage is not a cross-device transaction lock. Expired RPC history can prevent index repair; archived state requires the operations procedures.
+- No verified public application deployment is provided. The independent source-copy installation record used the same host and does not prove reproduction on another machine.
+- Material hashes bind versions, not remote file availability or delivery quality. Lost private materials cannot be recovered from hashes alone.
 
-Every checkpoint verifies `D = L + P + C + WP + WC`, sufficient escrow asset coverage, and exact wallet balance deltas relative to the order's baseline. All four final escrow balances and all pending balances are zero. The script checks settlement and withdrawal separately. Full smallest-unit values, hashes, ledger numbers and outcomes are in [evidence/testnet.json](evidence/testnet.json).
+See [known limitations](docs/known-limitations.md) and the [wallet lifecycle review (Chinese)](docs/wallet-and-lifecycle-review.zh-CN.md).
 
-## Wallet-operated demonstration
+## Development and documentation
 
-For a step-by-step Chinese handoff (normal historical browser path complete; exception paths pending) with role preparation and required signatures, see [browser handoff](docs/browser-handoff.zh-CN.md). Run `npm run preflight:browser` for a read-only fresh network/trustline/balance check; it never signs or sends a transaction.
+Read the relevant implementation and existing tests before making changes. Shared rules live in `shared/`, API and persistence code in `server/`, and funds rules in `contracts/escrow/`. Run checks appropriate to your changes; extend contract tests for funds state-machine changes and follow the browser guide for transaction UI changes.
 
-Use a regular browser with Freighter installed, choose **Testnet**, fund a new wallet with Friendbot, and click **Connect wallet**. Login uses a one-time signed message. Never enter private keys in AccordPay or chat. Test identities may be imported by the owner through their wallet's own secure import UI, or use newly created wallet identities and prepare the test asset:
+Keep historical `evidence/` records intact and write new local delivery reports under `deliverables/`. Record fixture tests, script-signed transactions and real-extension signatures separately. Do not relabel old reports as new executions.
 
-1. Connect and sign the login challenge. Click **Enable DemoUSD** and sign the trustline transaction.
-2. With matching local demo issuer, run `npm run mint:demo -- G...` for the Client wallet. This issues 1,000 DemoUSD test units, no real currency. Provider also needs the trustline to receive withdrawal.
-3. Provider creates 1–3 milestones, enters the Client address, previews the fixed Resolver authority, and signs deploy/constructor. Refused/failed signing leaves the browser draft intact.
-4. Client opens `/orders/:id/confirm`, reads/downloads the full terms, verifies the matching badge, explicitly accepts timeout and dispute rules, and signs full funding. Wrong hash/config, unreadable documents or insufficient balance prevent it.
-5. Use the four operation sequences above, switching wallets for each role. The predefined Resolver must be accessible in its own Testnet wallet for the dispute case.
+| Task                                  | Documentation                                                                                                                                                       |
+| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Documentation entry point             | [Documentation guide](docs/README.md)                                                                                                                               |
+| Architecture and design choices       | [Architecture](docs/architecture.md), [decisions](docs/decisions.md), [original PRD](docs/MVP-PRD.md)                                                               |
+| Installation, operations and recovery | [Source-copy installation record](docs/clean-install-verification.md), [operations](docs/operations.md)                                                             |
+| Workspace implementation              | [Navigation and tasks](docs/workspace-verification.md), [creation and drafts](docs/creation-verification.md), [funds](docs/payments-verification.md)                |
+| Verification and wallets              | [Verification index](docs/verification-index.md), [browser regression](docs/reliability-verification.md), [wallet handoff (Chinese)](docs/browser-handoff.zh-CN.md) |
+| Demo production                       | [Recording script (Chinese)](docs/demo-script.zh-CN.md), [recording tools](demo-video/README.md), [final video notes](deliverables/demo-video/final/README.md)      |
 
-The details page explains who acts next, local/UTC deadlines, allocation vs received funds, private material versions, and transaction links. Review expiry only enables the Provider to send a settlement transaction. It never runs a background settlement. Follow [the detailed browser checklist](docs/browser-verification.md) and record fresh wallet transaction evidence before declaring browser E2E complete.
+## License and attribution
 
-## Rules and limitations
+Project code is licensed under the [MIT License](LICENSE). Third-party dependencies retain their own licenses.
 
-Normal mode: delivery 1–30 days per stage, review 24–168 hours (72 default), grace fixed 24 hours, offer at most 48 hours. Explicit fast Testnet mode fixes 120s / 60s / 30s in the constructor. Order parameters, roles and asset cannot be edited after publication.
-
-Resolver may split the **current** stage, refund every future stage and terminate; they cannot touch historical allocations or send to a third party. If they stop responding, funds can remain locked indefinitely. No fallback refund rule is hidden in the code. Extra direct transfers do not increase the order ledger and have no admin recovery path.
-
-No mainnet, real stablecoin, cross-chain, fiat, instalment funding, AI arbitration, wallet passkeys, sponsored fees or automated settlement is implemented. Public hosting and a demo video are not provided; local run instructions and a [three-minute live demo script](docs/demo.md) are provided. The three remaining exception browser paths mean the complete P0 acceptance bar is **not yet met**.
-
-See [architecture](docs/architecture.md), [decisions](docs/decisions.md), [operations and TTL recovery](docs/operations.md), [original PRD](docs/MVP-PRD.md), and [known limitations](docs/known-limitations.md).
-
-## Official references and reused components
-
-- [Soroban constructor example](https://developers.stellar.org/docs/build/smart-contracts/example-contracts/constructor) and [SDK source/docs](https://github.com/stellar/rs-soroban-sdk).
-- [Stellar JavaScript SDK](https://stellar.github.io/js-stellar-sdk/) for typed XDR, deployment, simulation, authorization and RPC.
-- [Freighter API source](https://github.com/stellar/freighter) for wallet interfaces. Its package warns of deprecation in favor of Varial. The normal Chrome/Varial browser workflow is recorded separately; exception wallet paths remain unverified.
-- [State archival](https://developers.stellar.org/docs/learn/fundamentals/contract-development/storage/state-archival).
-- [Pinned public Stellar example material](https://github.com/stellar/soroban-examples/tree/2c482d3eafba836731fcde04569bf07aeac0aeaa) used as attributed synthetic delivery evidence. Its files are not claimed as AccordPay-authored code.
-
-Project code is MIT licensed; third-party packages retain their own licenses.
+The contract uses Soroban SDK; transaction encoding, signatures and RPC use Stellar JS SDK; wallet integration uses Freighter API. Demo materials reference a [pinned version of the official Stellar examples](https://github.com/stellar/soroban-examples/tree/2c482d3eafba836731fcde04569bf07aeac0aeaa) as attributed synthetic delivery materials, not AccordPay-authored code.

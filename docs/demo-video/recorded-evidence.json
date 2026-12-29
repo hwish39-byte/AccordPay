@@ -1,0 +1,158 @@
+{
+  "checked_at": "2026-12-29T08:48:23.546Z",
+  "mode": "read-only",
+  "contract": "CAFLM6QDSPR36ER3PQ7QGD6RRQFIBVZOTUN3MSEQIVL6A5RI6JTJDBIR",
+  "transactions": [
+    {
+      "action": "deploy",
+      "hash": "19c858602058b22b7fbc8a2ab25f20778f710699f2f1c798e6fb8db07314d1a6",
+      "status": "SUCCESS",
+      "ledger": 6501796
+    },
+    {
+      "action": "fund",
+      "hash": "eeecc9db8d18fc34ab955976eddead69588a18d59331b5760394f7f1448dfff8",
+      "status": "SUCCESS",
+      "ledger": 6501856
+    },
+    {
+      "action": "deliver_1",
+      "hash": "946a37b9b09025ba6cff7659188efe86f3cb72c8af20b698f31b7cf6f602a2f5",
+      "status": "SUCCESS",
+      "ledger": 6501907
+    },
+    {
+      "action": "approve_1",
+      "hash": "1374f179bf24022743571e2146d27db047ab2a1345d43f6cccec159ad17ca910",
+      "status": "SUCCESS",
+      "ledger": 6501943
+    },
+    {
+      "action": "deliver_2",
+      "hash": "d6cab0cef3dd5f6882baf853b6ce6cdfe1d457426dc237344086ba5533f23c21",
+      "status": "SUCCESS",
+      "ledger": 6501984
+    },
+    {
+      "action": "approve_2",
+      "hash": "a5599fe180c1c63d84cd2d2bd7a79adf5b62e9ed643a49394360555bc4a1d34e",
+      "status": "SUCCESS",
+      "ledger": 6502015
+    },
+    {
+      "action": "withdraw",
+      "hash": "3f962684ca39e61e0165025d88a9fb9353145f84bb35f429be65d92e2d3bf465",
+      "status": "SUCCESS",
+      "ledger": 6502052
+    }
+  ],
+  "observed_in_browser": {
+    "provider_before": "64",
+    "provider_after": "84",
+    "client_after": "9916",
+    "signatures": "user performed",
+    "source": "Chrome application and wallet UI"
+  },
+  "checks": [
+    {
+      "name": "seven receipts",
+      "ok": true
+    },
+    {
+      "name": "Testnet",
+      "ok": true
+    },
+    {
+      "name": "participants",
+      "ok": true
+    },
+    {
+      "name": "Completed",
+      "ok": true
+    },
+    {
+      "name": "final allocation",
+      "ok": true
+    },
+    {
+      "name": "actual token balances",
+      "ok": true
+    }
+  ],
+  "network": {
+    "friendbotUrl": "https://friendbot.stellar.org/",
+    "passphrase": "Test SDF Network ; September 2015",
+    "protocolVersion": 30
+  },
+  "order": {
+    "client_pending": "0",
+    "client_withdrawn": "0",
+    "config": {
+      "client": "GBGIJOO4OGUQO3XPVRN2LEWHC3UWMJDNXXML653YHQ7UTWHPR7B4MYFP",
+      "fast": false,
+      "grace_duration": "86400",
+      "offer_expires_at": "1798705409",
+      "provider": "GC2SGCN4KK4Q6EA7SMFY5MUFT6LDG375KZHHJWKT4CIFNHHLP5OI3H3Z",
+      "resolver": "GDOWKOZHTTTF2MM5PRTIAWR2DA3QHUR2ZL3B6OQ6Q4RUGIHBUHQOEXC7",
+      "review_duration": "86400",
+      "schema_version": 1,
+      "stages": [
+        {
+          "amount": "100000000",
+          "delivery_duration": "86400"
+        },
+        {
+          "amount": "100000000",
+          "delivery_duration": "86400"
+        }
+      ],
+      "terms_hash": "598188fba3c8f4f911167d44e063f69d5ba0a1e39652f5e7084ab050eee6acb3",
+      "token": "CAZCQ7QUED6CPSJFQZJFMK3LAREJGYJUXNSTBOK3CHIVMSGOBVCCO7WD"
+    },
+    "current": 1,
+    "deposited": "200000000",
+    "locked": "0",
+    "provider_pending": "0",
+    "provider_withdrawn": "200000000",
+    "stages": [
+      {
+        "activated_at": "1798532941",
+        "client_amount": "0",
+        "decision_hash": null,
+        "delivery_hash": "b27576ba578d8eff0bf5630e900a0273fb24e059bc749b9961571c039dd85310",
+        "dispute_hash": null,
+        "provider_amount": "100000000",
+        "reason": [
+          "Approved"
+        ],
+        "state": [
+          "Settled"
+        ],
+        "submitted_at": "1798533196"
+      },
+      {
+        "activated_at": "1798533376",
+        "client_amount": "0",
+        "decision_hash": null,
+        "delivery_hash": "7814db2c3fe7e3a991043e06502f81bc229d0d5bab96ada9a91053fd37ffacf7",
+        "dispute_hash": null,
+        "provider_amount": "100000000",
+        "reason": [
+          "Approved"
+        ],
+        "state": [
+          "Settled"
+        ],
+        "submitted_at": "1798533581"
+      }
+    ],
+    "status": [
+      "Completed"
+    ],
+    "total": "200000000"
+  },
+  "escrow_balance": "0",
+  "provider_balance": "840000000",
+  "client_balance": "99160000000",
+  "verified": true
+}

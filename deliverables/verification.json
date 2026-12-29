@@ -1,17 +1,17 @@
 {
   "version": 1,
-  "started_at": "2026-12-29T07:23:37.639Z",
-  "completed_at": "2026-12-29T07:23:42.483Z",
+  "started_at": "2026-12-29T13:46:56.359Z",
+  "completed_at": "2026-12-29T13:47:03.174Z",
   "mode": "local automated checks; no new chain execution or wallet signing",
-  "source_aggregate": "e80014700129307b76d10e4cc1d5855171f7658576a38434d960446b47ca6702",
+  "source_aggregate": "fd9ca9528c6d631115896451514660d8cf158e8b8d3cfce93054b278d7e41b4a",
   "source_files": {
     ".env.example": {
       "sha256": "5f4eb6feeebb00c7cea8cfb60108b19970bf1c386a422215768b12e3fc308759",
       "bytes": 289
     },
     ".gitignore": {
-      "sha256": "94eb1084ed8bd14a1c1637f86c5186315782c00641bfd52e23f028101d2e856b",
-      "bytes": 254
+      "sha256": "55a5ebb764210fafe7cbac7c7b9e52a27a54bf294ea4c9bf37eb34fc86c82983",
+      "bytes": 277
     },
     "Cargo.lock": {
       "sha256": "8fe4a81da083f2295905c574468f39dc2596b3c538c6af830a7822fac6e7e0ed",
@@ -98,8 +98,8 @@
       "bytes": 1076
     },
     "scripts/source-manifest.ts": {
-      "sha256": "b6be9c60e63a673b878de88cd74adb45bc13c9e709b0be4b08f1e68f439e047c",
-      "bytes": 6232
+      "sha256": "aaa5e46ae3779363f9d270a0590ef985c40f9744eb3d7679f721c53b98bbb036",
+      "bytes": 6283
     },
     "scripts/stellar.sh": {
       "sha256": "cdd88d1f3f171584692e99373ee750a916a4e9183c1f3fd531019bf8e3705689",
@@ -158,8 +158,8 @@
       "bytes": 3186
     },
     "shared/delivery.ts": {
-      "sha256": "784e23507a962c8cd04e3970582c63b277b03a9534dc02e55f3fbb359c29c51d",
-      "bytes": 4254
+      "sha256": "0af0f75ebb112059425a7f4d9db7ee7190fe2f6b94dcf4825f7d39b0d4631763",
+      "bytes": 4302
     },
     "shared/fees.test.ts": {
       "sha256": "456a2efd0deec2bf4b92a010e331794b4fb1d0f24fc4f7ebe6e4f62ebf79d644",
@@ -393,8 +393,8 @@
         "npm",
         "test"
       ],
-      "started_at": "2026-12-29T07:23:37.640Z",
-      "completed_at": "2026-12-29T07:23:39.987Z",
+      "started_at": "2026-12-29T13:46:56.363Z",
+      "completed_at": "2026-12-29T13:46:59.237Z",
       "exit_code": 0,
       "tests_passed": 55,
       "log": "deliverables/logs/service-tests.txt"
@@ -406,8 +406,8 @@
         "run",
         "test:contract"
       ],
-      "started_at": "2026-12-29T07:23:37.641Z",
-      "completed_at": "2026-12-29T07:23:40.263Z",
+      "started_at": "2026-12-29T13:46:56.368Z",
+      "completed_at": "2026-12-29T13:46:59.321Z",
       "exit_code": 0,
       "tests_passed": 19,
       "log": "deliverables/logs/contract-tests.txt"
@@ -419,8 +419,8 @@
         "run",
         "build"
       ],
-      "started_at": "2026-12-29T07:23:37.642Z",
-      "completed_at": "2026-12-29T07:23:42.477Z",
+      "started_at": "2026-12-29T13:46:56.373Z",
+      "completed_at": "2026-12-29T13:47:03.164Z",
       "exit_code": 0,
       "tests_passed": null,
       "log": "deliverables/logs/web-build.txt"
@@ -432,8 +432,8 @@
         "diff",
         "--check"
       ],
-      "started_at": "2026-12-29T07:23:37.643Z",
-      "completed_at": "2026-12-29T07:23:37.749Z",
+      "started_at": "2026-12-29T13:46:56.377Z",
+      "completed_at": "2026-12-29T13:46:56.419Z",
       "exit_code": 0,
       "tests_passed": null,
       "log": "deliverables/logs/diff-check.txt"

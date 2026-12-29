@@ -13,6 +13,7 @@ export const inputRoots = [
   "deployments",
   "evidence",
   "deliverables",
+  "demo-video",
 ];
 const rootFiles = [
   ".gitignore",
@@ -25,7 +26,6 @@ const rootFiles = [
   "tsconfig.json",
   "README.md",
   "LICENSE",
-  "DESIGN.md",
 ];
 const excludedDirectories = new Set([
   ".git",
@@ -33,12 +33,14 @@ const excludedDirectories = new Set([
   "work",
   "target",
   "dist",
+  "__pycache__",
   ".aws",
   ".codex",
   ".agents",
 ]);
 export const excludedName = (name: string) =>
   name === ".DS_Store" ||
+  /\.py[cod]$/i.test(name) ||
   (name.startsWith(".env") && name !== ".env.example") ||
   /\.(?:sqlite(?:3)?(?:-wal|-shm)?|pem|key|p12|pfx|keystore|jks|log)$/i.test(
     name,

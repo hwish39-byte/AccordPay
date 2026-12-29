@@ -1,0 +1,44 @@
+{
+  "draft": {
+    "title": "AccordPay · Testnet handoff",
+    "client": "GBGIJOO4OGUQO3XPVRN2LEWHC3UWMJDNXXML653YHQ7UTWHPR7B4MYFP",
+    "scope": "Review the escrow design and reproduce a two-stage wallet workflow using public examples.",
+    "exclusions": "No mainnet funds, hosting or new software development.",
+    "deliverables": "Two versioned demo documents: architecture overview and browser verification guide.",
+    "fast": false,
+    "review": "24",
+    "offer": "48",
+    "stages": [
+      {
+        "name": "Escrow design",
+        "amount": "10",
+        "duration": "1",
+        "checklist": "Identify the contract and storage responsibilities.\nLocate the milestone settlement rules."
+      },
+      {
+        "name": "Wallet walkthrough",
+        "amount": "10",
+        "duration": "1",
+        "checklist": "Locate the two-stage acceptance flow.\nCheck how withdrawal is verified separately."
+      }
+    ]
+  },
+  "deliveries": [
+    {
+      "stage": 1,
+      "description": "Public AccordPay demo material 1 — Escrow design. Identify the contract and storage responsibilities. Locate the milestone settlement rules.",
+      "links": [
+        "https://raw.githubusercontent.com/hwish39-byte/AccordPay/0c5be14cdc94a036b3ba0ac886f26937ae1bde87/docs/architecture.md"
+      ],
+      "commit": "0c5be14cdc94a036b3ba0ac886f26937ae1bde87"
+    },
+    {
+      "stage": 2,
+      "description": "Public AccordPay demo material 2 — Wallet walkthrough. Locate the two-stage acceptance flow. Check how withdrawal is verified separately.",
+      "links": [
+        "https://raw.githubusercontent.com/hwish39-byte/AccordPay/0c5be14cdc94a036b3ba0ac886f26937ae1bde87/docs/browser-verification.md"
+      ],
+      "commit": "0c5be14cdc94a036b3ba0ac886f26937ae1bde87"
+    }
+  ]
+}

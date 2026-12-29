@@ -1,0 +1,269 @@
+[
+  [
+    "AccordPay",
+    "Real milestone payments, on Testnet",
+    null,
+    [
+      "AccordPay helps developers and overseas clients agree on scope and get paid by milestone.",
+      "This is a real two-stage order on Stellar Testnet, using Demo U S D test tokens."
+    ]
+  ],
+  [
+    "Before you start",
+    "Two participant wallets",
+    null,
+    [
+      "Prepare separate developer and client wallets. Select Testnet, add test Lumens, and enable the project's Demo U S D asset.",
+      "The client needs twenty test tokens. Wallet owners personally authorize login messages and every transaction."
+    ]
+  ],
+  [
+    "01  Define the agreement",
+    "Provider",
+    [
+      [
+        1,
+        0,
+        25,
+        18
+      ]
+    ],
+    [
+      "The developer starts with a template, then defines the scope, exclusions, deliverables, and acceptance checklist.",
+      "This order has two sequential milestones, each worth ten Demo U S D, with a twenty four hour review window."
+    ]
+  ],
+  [
+    "02  Publish fixed terms",
+    "Provider",
+    [
+      [
+        2,
+        85,
+        100,
+        10
+      ],
+      [
+        2,
+        145,
+        153,
+        8
+      ]
+    ],
+    [
+      "Review the final terms before publishing. The participant addresses, asset, prices, and execution rules become fixed.",
+      "After the developer signs, a dedicated escrow contract is created. The application confirms the published agreement."
+    ]
+  ],
+  [
+    "03  Share with the client",
+    "Provider to Client",
+    [
+      [
+        2,
+        145,
+        163,
+        18
+      ]
+    ],
+    [
+      "Share the client review link. It opens this specific order, while private materials still require a participant login.",
+      "Switch to the client wallet to continue. Sharing a link alone does not grant access to the private agreement."
+    ]
+  ],
+  [
+    "04  Review before funding",
+    "Client",
+    [
+      [
+        2,
+        350,
+        368,
+        18
+      ]
+    ],
+    [
+      "The client reviews the fixed scope, milestone checklists, deadlines, and resolver authority before funding.",
+      "The verified badge confirms the document digest and execution parameters match. The client then explicitly accepts the rules."
+    ]
+  ],
+  [
+    "05  Escrow 20 DemoUSD",
+    "Client",
+    [
+      [
+        2,
+        405,
+        414,
+        9
+      ],
+      [
+        2,
+        430,
+        439,
+        9
+      ]
+    ],
+    [
+      "The client signs one transaction to escrow the full twenty Demo U S D. Chain confirmation starts the first milestone.",
+      "Funds are held by the contract. No milestone has been accepted yet, and the developer has not received payment."
+    ]
+  ],
+  [
+    "06  Submit milestone one",
+    "Provider",
+    [
+      [
+        2,
+        641,
+        657,
+        9
+      ],
+      [
+        2,
+        665,
+        684,
+        9
+      ]
+    ],
+    [
+      "The developer submits the first delivery with a description, a secure evidence link, and a fixed document version.",
+      "This example delivers the public architecture guide. Successful submission starts the agreed review window for the client."
+    ]
+  ],
+  [
+    "07  Approve milestone one",
+    "Client",
+    [
+      [
+        2,
+        837,
+        849,
+        9
+      ],
+      [
+        2,
+        868,
+        880,
+        9
+      ]
+    ],
+    [
+      "The client checks the architecture document against the first acceptance checklist, then signs the milestone approval.",
+      "Ten Demo U S D becomes available for withdrawal. The second milestone starts immediately, while the wallet balance remains unchanged."
+    ]
+  ],
+  [
+    "08  Submit milestone two",
+    "Provider",
+    [
+      [
+        2,
+        1029,
+        1042,
+        9
+      ],
+      [
+        2,
+        1058,
+        1072,
+        9
+      ]
+    ],
+    [
+      "For milestone two, the developer delivers the versioned browser verification guide, including acceptance and withdrawal checks.",
+      "The first settlement remains recorded. The developer signs this second delivery and waits for the client's final review."
+    ]
+  ],
+  [
+    "09  Final acceptance",
+    "Client",
+    [
+      [
+        2,
+        1194,
+        1206,
+        9
+      ],
+      [
+        2,
+        1238,
+        1250,
+        9
+      ]
+    ],
+    [
+      "The client reviews the second delivery and signs the final approval. Both milestones are now settled, and the order is completed.",
+      "The full twenty Demo U S D is assigned to the developer. A separate withdrawal is still required to receive the tokens."
+    ]
+  ],
+  [
+    "10  Withdraw to the fixed wallet",
+    "Provider",
+    [
+      [
+        2,
+        1386,
+        1398,
+        9
+      ],
+      [
+        2,
+        1438,
+        1450,
+        9
+      ]
+    ],
+    [
+      "The developer reconnects, checks the twenty token withdrawal balance, and signs Withdraw to my fixed wallet.",
+      "The application confirms withdrawal on chain. The developer's observed token balance increases from sixty four to eighty four."
+    ]
+  ],
+  [
+    "11  Verify the final ledger",
+    "Live chain read",
+    [
+      [
+        2,
+        1458,
+        1474,
+        18
+      ]
+    ],
+    [
+      "The final ledger records twenty deposited and twenty withdrawn by the developer. Unallocated escrow and both pending balances are zero.",
+      "An independent read only query also confirms zero tokens in this escrow contract, and eighty four in the developer wallet."
+    ]
+  ],
+  [
+    "12  Keep the transaction evidence",
+    "Seven successful receipts",
+    [
+      [
+        2,
+        1484,
+        1488,
+        9
+      ],
+      [
+        3,
+        0,
+        9,
+        9
+      ]
+    ],
+    [
+      "The activity timeline preserves all seven transaction hashes, covering publication, funding, two deliveries, two approvals, and withdrawal.",
+      "Each receipt was independently queried and returned success. Full hashes and ledger numbers are included in the accompanying evidence report."
+    ]
+  ],
+  [
+    "Agree. Deliver. Get paid.",
+    "AccordPay",
+    null,
+    [
+      "Reproduce this flow with your own Testnet wallets and a new order.",
+      "Demo U S D has no real dollar value. An unresponsive resolver can leave disputed funds locked."
+    ]
+  ]
+]

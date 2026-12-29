@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><title>AccordPay · 录制演示</title>
+  <style>
+    body {
+      max-width: 600px;
+      margin: 12vh auto;
+      font: 18px/1.7 system-ui;
+      color: #183d36;
+      padding: 24px;
+    }
+    button,
+    a {
+      background: #175c4d;
+      color: white;
+      padding: 12px 20px;
+      border: 0;
+      border-radius: 8px;
+      font: inherit;
+    }
+    button:disabled {
+      opacity: 0.4;
+    }
+    video {
+      width: 100%;
+      margin: 24px 0;
+    }
+  </style>
+  <h1>AccordPay · 录制演示</h1>
+  <p>
+    仅选择已打开的 AccordPay
+    标签页。浏览器会请求共享权限。录制不含声音，钱包扩展弹窗在画面外。结束后请保存到本机。
+  </p>
+  <button id="start">选择标签页</button>
+  <button id="stop" disabled>结束录制</button>
+  <p role="status"></p>
+  <video controls muted hidden></video
+  ><a hidden>保存 WebM</a>
+  <script>
+    const start = document.querySelector("#start"),
+      stop = document.querySelector("#stop"),
+      statusLine = document.querySelector("[role=status]"),
+      video = document.querySelector("video"),
+      link = document.querySelector("a");
+    start.onclick = async () => {
+      let stream;
+      try {
+        start.disabled = true;
+        stream = await navigator.mediaDevices.getDisplayMedia({
+          video: {
+            displaySurface: "browser",
+            width: { ideal: 1920 },
+            height: { ideal: 1080 },
+            frameRate: { ideal: 30 },
+          },
+          audio: false,
+          selfBrowserSurface: "exclude",
+          monitorTypeSurfaces: "exclude",
+          surfaceSwitching: "exclude",
+        });
+        const track = stream.getVideoTracks()[0],
+          settings = track.getSettings();
+        if (settings.displaySurface !== "browser")
+          throw Error("请选择浏览器标签页。");
+        const chunks = [],
+          rec = new MediaRecorder(stream, {
+            mimeType: "video/webm;codecs=vp9",
+            videoBitsPerSecond: 8000000,
+          });
+        rec.ondataavailable = (e) => {
+          if (e.data.size) chunks.push(e.data);
+        };
+        rec.onstop = () => {
+          stream.getTracks().forEach((t) => t.stop());
+          stop.disabled = true;
+          video.src = link.href = URL.createObjectURL(
+            new Blob(chunks, { type: "video/webm" }),
+          );
+          link.download = "AccordPay-" + Date.now() + ".webm";
+          video.hidden = link.hidden = false;
+          statusLine.textContent = "已停止。保存本段后刷新即可开始下一段。";
+        };
+        stop.onclick = track.onended = () => {
+          if (rec.state !== "inactive") rec.stop();
+        };
+        rec.start(1000);
+        stop.disabled = false;
+        statusLine.textContent =
+          "正在录制 · " + settings.width + " × " + settings.height;
+      } catch (e) {
+        stream?.getTracks().forEach((t) => t.stop());
+        start.disabled = false;
+        statusLine.textContent = e.message;
+      }
+    };
+  </script>
+</html>

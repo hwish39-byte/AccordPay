@@ -1,0 +1,17 @@
+{
+  "duration_seconds": 270,
+  "resolution": [
+    1920,
+    1080
+  ],
+  "fps": 30,
+  "audio": "AAC English narration",
+  "subtitles": "burned-in and mov_text, separate SRT",
+  "narration_peak": 0.842315673828125,
+  "narration_rms": 0.09861161183331531,
+  "source_clips": 2,
+  "chapters": 15,
+  "speech_sections": 15,
+  "evidence_receipts": 7,
+  "auditory_review": "not available; decoding, signal levels and frame inspection performed"
+}

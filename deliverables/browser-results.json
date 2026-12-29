@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-29T07:13:30.985Z",
-  "source_aggregate": "e80014700129307b76d10e4cc1d5855171f7658576a38434d960446b47ca6702",
+  "checkedAt": "2026-12-29T13:49:20.042Z",
+  "source_aggregate": "fd9ca9528c6d631115896451514660d8cf158e8b8d3cfce93054b278d7e41b4a",
   "mode": "isolated production UI; all API and wallet responses are fixtures",
   "results": [
     "Public routes: no API or wallet/chain requests; API 503 does not affect browsing; desktop/mobile pass",

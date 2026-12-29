@@ -17,6 +17,8 @@ Latest wallet/session and lifecycle review: [Chinese findings and pre-delivery c
 | Normal real browser wallet run | [browser-normal.json](../evidence/browser-normal.json), [browser-verification.json](../evidence/browser-verification.json) | Seven user-signed transactions; normal two-stage flow complete; other three real browser paths incomplete |
 | Later read-only network review | [hackathon-review-chain.json](hackathon-review-chain.json) | 37 receipts/five orders at the recorded review time; no new query is implied by this index |
 | Original source capture | [source-manifest.json](../evidence/source-manifest.json) | Historical file hashes; some current files differ and later files are absent by design |
+| Final English demo | [Video](../deliverables/demo-video/final/accordpay-demo-en-final.mp4), [subtitles](../deliverables/demo-video/final/accordpay-demo-en-final.srt), [receipt table](../deliverables/demo-video/evidence-en.md), [recorded evidence](demo-video/recorded-evidence.json) | A separate normal Testnet order with seven recorded transactions and a 20 DemoUSD withdrawal; video edits shorten waits, and this cleanup does not re-query RPC or replay transactions |
+| Packaging checks | [Final video decode](../deliverables/logs/final-video-check.txt), [temporary-database startup](../deliverables/logs/startup-check.txt) | Local checks of the retained media and real API startup using a new SQLite database; no wallet signatures or chain submissions |
 | Browser regression guide | [reliability-verification.md](reliability-verification.md) | Current reproduction commands, fixture boundaries and bundle isolation; results are under deliverables |
 
 ## Historical preservation
@@ -25,9 +27,11 @@ Every existing file under `evidence/` is preserved byte-for-byte; see [preservat
 
 Historical local reports that remain are labelled by stage and are not relabelled as new executions. Superseded P0/SDK reports, the old reliability result copy, the design proposal and the historical competition score were removed during documentation cleanup; current test, browser and bundle reports live under `deliverables/`. Original `evidence/` files remain unchanged. `npm run report` writes a derived index under `deliverables/`, not over the original index. `npm run manifest:delivery` likewise writes a new manifest instead of replacing the old source capture.
 
+The delivery manifest also covers the separate `demo-video/` production sources and retained video files. Dependency directories, Python caches, local recordings and editing intermediates under `work/` are excluded. Superseded large video/audio exports and temporary app recording pages were removed; the final MP4, matching SRT and transaction evidence are retained.
+
 ## Remaining acceptance gaps
 
-Review timeout, delivery overdue and dispute still require real browser-wallet testing. Actual archived-Testnet restoration, an externally hosted site and a recorded video remain unprovided. The source-copy installation check does not establish reproduction on another machine or independently verify a fresh GitHub clone. Target-user feedback remains unverified. See [known limitations](known-limitations.md).
+Review timeout, delivery overdue and dispute still require real browser-wallet testing. Actual archived-Testnet restoration and an externally hosted site remain unprovided. The final video covers a normal workflow only. The source-copy installation check does not establish reproduction on another machine or independently verify a fresh GitHub clone. Target-user feedback remains unverified. See [known limitations](known-limitations.md).
 
 ## Reproduce the current snapshot
 

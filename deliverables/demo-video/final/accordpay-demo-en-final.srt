@@ -1,0 +1,119 @@
+1
+00:00:00,000 --> 00:00:08,220
+AccordPay helps developers and overseas clients agree on scope and get paid by milestone.
+
+2
+00:00:09,260 --> 00:00:16,980
+This is a real two-stage order on Stellar Testnet, using DemoUSD test tokens.
+
+3
+00:00:18,060 --> 00:00:26,100
+Prepare separate developer and client wallets. Select Testnet, add test Lumens, and enable the project's DemoUSD asset.
+
+4
+00:00:26,100 --> 00:00:35,140
+The client needs twenty test tokens. Wallet owners personally authorize login messages and every transaction.
+
+5
+00:00:36,000 --> 00:00:44,160
+The developer starts with a template, then defines the scope, exclusions, deliverables, and acceptance checklist.
+
+6
+00:00:45,040 --> 00:00:53,440
+This order has two sequential milestones, each worth ten DemoUSD, with a twenty four hour review window.
+
+7
+00:00:54,080 --> 00:01:02,320
+Review the final terms before publishing. The participant addresses, asset, prices, and execution rules become fixed.
+
+8
+00:01:03,300 --> 00:01:11,320
+After the developer signs, a dedicated escrow contract is created. The application confirms the published agreement.
+
+9
+00:01:12,040 --> 00:01:20,200
+Share the client review link. It opens this specific order, while private materials still require a participant login.
+
+10
+00:01:20,980 --> 00:01:29,300
+Switch to the client wallet to continue. Sharing a link alone does not grant access to the private agreement.
+
+11
+00:01:30,220 --> 00:01:38,400
+The client reviews the fixed scope, milestone checklists, deadlines, and resolver authority before funding.
+
+12
+00:01:39,300 --> 00:01:47,200
+The verified badge confirms the document digest and execution parameters match. The client then explicitly accepts the rules.
+
+13
+00:01:47,740 --> 00:01:56,080
+The client signs one transaction to escrow the full twenty DemoUSD. Chain confirmation starts the first milestone.
+
+14
+00:01:57,100 --> 00:02:05,240
+Funds are held by the contract. No milestone has been accepted yet, and the developer has not received payment.
+
+15
+00:02:06,300 --> 00:02:14,180
+The developer submits the first delivery with a description, a secure evidence link, and a fixed document version.
+
+16
+00:02:14,920 --> 00:02:23,380
+This example delivers the public architecture guide. Successful submission starts the agreed review window for the client.
+
+17
+00:02:24,200 --> 00:02:32,400
+The client checks the architecture document against the first acceptance checklist, then signs the milestone approval.
+
+18
+00:02:33,200 --> 00:02:41,220
+Ten DemoUSD becomes available for withdrawal. The second milestone starts immediately, while the wallet balance remains unchanged.
+
+19
+00:02:41,220 --> 00:02:50,340
+For milestone two, the developer delivers the versioned browser verification guide, including acceptance and withdrawal checks.
+
+20
+00:02:51,220 --> 00:02:59,220
+The first settlement remains recorded. The developer signs this second delivery and waits for the client's final review.
+
+21
+00:02:59,940 --> 00:03:08,340
+The client reviews the second delivery and signs the final approval. Both milestones are now settled, and the order is completed.
+
+22
+00:03:09,240 --> 00:03:17,120
+The full twenty DemoUSD is assigned to the developer. A separate withdrawal is still required to receive the tokens.
+
+23
+00:03:17,920 --> 00:03:26,340
+The developer reconnects, checks the twenty token withdrawal balance, and signs Withdraw to my fixed wallet.
+
+24
+00:03:27,320 --> 00:03:35,160
+The application confirms withdrawal on chain. The developer's observed token balance increases from sixty four to eighty four.
+
+25
+00:03:36,260 --> 00:03:44,400
+The final ledger records twenty deposited and twenty withdrawn by the developer. Unallocated escrow and both pending balances are zero.
+
+26
+00:03:45,220 --> 00:03:53,400
+An independent read only query also confirms zero tokens in this escrow contract, and eighty four in the developer wallet.
+
+27
+00:03:54,260 --> 00:04:01,960
+The activity timeline preserves all seven transaction hashes, covering publication, funding, two deliveries, two approvals, and withdrawal.
+
+28
+00:04:03,100 --> 00:04:11,460
+Each receipt was independently queried and returned success. Full hashes and ledger numbers are included in the accompanying evidence report.
+
+29
+00:04:12,200 --> 00:04:15,780
+Reproduce this flow with your own Testnet wallets and a new order.
+
+30
+00:04:21,340 --> 00:04:29,100
+DemoUSD has no real dollar value. An unresponsive resolver can leave disputed funds locked.

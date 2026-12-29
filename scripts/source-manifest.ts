@@ -86,15 +86,15 @@ if (process.argv.includes("--check")) {
       path,
       status,
       group:
-        path === "README.md" || path.startsWith("docs/")
+        (!path.includes("/") && path.endsWith(".md")) ||
+        path.startsWith("docs/")
           ? "documentation"
           : path.startsWith("deliverables/")
             ? "delivery artifacts"
-            : path === "DESIGN.md"
-              ? "design"
-              : "implementation and tests",
-      recommendation:
-        allowed.has(path) && !excludedName(path.split("/").at(-1)!)
+            : "implementation and tests",
+      recommendation: status.includes("D")
+        ? "include deletion"
+        : allowed.has(path) && !excludedName(path.split("/").at(-1)!)
           ? "include"
           : "review separately; excluded from delivery scope",
     }));
@@ -119,10 +119,10 @@ if (process.argv.includes("--check")) {
     "| --- | --- | --- | --- |",
     ...pending.map(
       (f) =>
-        `| ${f.group} | \`${f.status}\` | [${f.path}](../${f.path}) | ${f.recommendation} |`,
+        `| ${f.group} | \`${f.status}\` | ${f.status.includes("D") ? `\`${f.path}\`` : `[${f.path}](../${f.path})`} | ${f.recommendation} |`,
     ),
     "",
-    "Keep the implementation, tests, current docs and delivery artifacts together. Historical evidence is preserved as already tracked input; it does not need an unrelated rewrite. DESIGN.md is optional design documentation, not application runtime state.",
+    "Keep the implementation, tests, current docs and delivery artifacts together. Historical evidence is preserved as already tracked input; it does not need an unrelated rewrite. Deleted files are listed as plain paths without links.",
     "",
     "Excluded from submission scope: `.env` except `.env.example`, key/credential exports, SQLite and WAL files, local `work/`, `node_modules/`, `target/`, `dist/` and temporary browser profiles/screenshots. No broad `git add .` is executed by these tools.",
     "",

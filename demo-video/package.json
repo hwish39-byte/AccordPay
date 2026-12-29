@@ -1,0 +1,20 @@
+{
+  "name": "accordpay-demo-video",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Isolated toolchain for recording the real AccordPay Testnet wallet walkthrough",
+  "scripts": {
+    "prepare:browser": "node scripts/prepare-browser.mjs",
+    "record": "open -a \"Google Chrome\" record.html",
+    "preflight": "node --dns-result-order=ipv4first --use-system-ca --use-env-proxy --import tsx scripts/preflight.ts"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.552",
+    "@remotion/transitions": "4.0.552",
+    "playwright": "1.66.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.552"
+  }
+}

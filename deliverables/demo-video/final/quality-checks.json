@@ -1,0 +1,17 @@
+{
+  "duration_seconds": 270,
+  "reference": "one identical existing male narration reference for all revised renders",
+  "method": "two longer narration takes, corrected opening and closing, same-speaker token repair",
+  "automatic_transcription_model": "faster-whisper base.en, local CPU",
+  "sentence_cues": 30,
+  "normalized_word_alignment_coverage": 0.9903,
+  "independently_rechecked_windows": 5,
+  "subtitle_method": "recognized word timestamps, sentence cues with 80 ms lead and 120 ms tail, overlap boundaries adjusted",
+  "pronunciation_checks": [
+    "Stellar Testnet",
+    "DemoUSD",
+    "64 to 84",
+    "twenty deposited and twenty withdrawn"
+  ],
+  "limitations": "ASR and pitch checks are automated. They do not certify human perception of timbre, accent or pronunciation."
+}

@@ -1,0 +1,22 @@
+{
+  "checked_at": "2026-12-29T13:47:57Z",
+  "mode": "temporary API using a new SQLite database; no author database, keys, signatures or transactions",
+  "checks": [
+    {
+      "url": "http://127.0.0.1:3331/api/config",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5176/",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5176/demo",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:5176/verify",
+      "status": 200
+    }
+  ]
+}

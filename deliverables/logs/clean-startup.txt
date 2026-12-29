@@ -1,0 +1,51 @@
+Temporary API log (the startup banner hardcodes port 3001; the configured port 3301 was verified through the Vite proxy):
+
+> accordpay@0.1.0 server
+> node --env-file-if-exists=.env --use-env-proxy --import tsx server/index.ts
+
+AccordPay API http://127.0.0.1:3001
+
+Temporary Vite log (initial proxy retries preceded API readiness):
+
+> accordpay@0.1.0 web
+> vite --config web/vite.config.ts --host 127.0.0.1 --port 5317 --strictPort
+
+
+  VITE v7.3.8  ready in 176 ms
+
+  ➜  Local:   http://127.0.0.1:5317/
+3:13:03 PM [vite] http proxy error: /api/config
+Error: connect ECONNREFUSED 127.0.0.1:3301
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1705:16)
+3:13:03 PM [vite] http proxy error: /api/config
+Error: connect ECONNREFUSED 127.0.0.1:3301
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1705:16)
+
+Browser checks:
+{
+  "checked_at": "2026-12-29T07:13:09.155Z",
+  "results": [
+    {
+      "route": "/",
+      "status": 200,
+      "body_nonempty": true
+    },
+    {
+      "route": "/demo",
+      "status": 200,
+      "body_nonempty": true
+    },
+    {
+      "route": "/verify",
+      "status": 200,
+      "body_nonempty": true
+    },
+    {
+      "route": "/app",
+      "status": 200,
+      "body_nonempty": true
+    }
+  ],
+  "page_errors": [],
+  "real_transactions": 0
+}

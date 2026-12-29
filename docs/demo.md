@@ -1,6 +1,6 @@
 # Three-minute live demonstration
 
-Use **Testnet** labels on screen throughout. Explain that DemoUSD is an unbacked test asset. The browser-signing checklist is still pending; do not describe prerecorded script transactions as live wallet clicks.
+Use **Testnet** labels on screen throughout. Explain that DemoUSD is an unbacked test asset. The normal browser wallet run is recorded complete; the three exception wallet paths remain pending. Do not describe prerecorded script transactions or isolated fixture tests as live wallet clicks. See the current [verification index](verification-index.md) and [Chinese recording script](demo-script.zh-CN.md).
 
 ## Preparation
 

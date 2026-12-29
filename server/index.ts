@@ -11,6 +11,7 @@ import {
 } from "@stellar/stellar-sdk";
 import { Store } from "./store.ts";
 import { confirmedInvocation } from "./confirmed.ts";
+import { recoveryService } from "./recovery.ts";
 import {
   validateTerms,
   digest,
@@ -55,6 +56,11 @@ app.post("/api/challenge", (q, r) => r.json(store.challenge(q.body.address)));
 app.post("/api/login", (q, r) =>
   r.json(store.login(q.body.nonce, q.body.signature)),
 );
+app.post("/api/logout", (q, r) => {
+  const authorization = q.headers.authorization || "";
+  if (authorization.startsWith("Bearer ")) store.logout(authorization.slice(7));
+  r.json({ ok: true });
+});
 app.get("/api/orders", (q, r) => r.json(store.list(user(q))));
 app.get("/api/orders/:id", async (q, r) => {
   new Address(q.params.id);
@@ -132,6 +138,7 @@ app.post("/api/prepare", async (q, r) => {
       xdr: tx.toXDR(),
       hash: Buffer.from(tx.hash()).toString("hex"),
       fee: tx.fee,
+      expires: Number(tx.timeBounds!.maxTime) * 1000,
     });
     return;
   }
@@ -213,6 +220,7 @@ app.post("/api/prepare", async (q, r) => {
     xdr: tx.toXDR(),
     hash: Buffer.from(tx.hash()).toString("hex"),
     fee: tx.fee,
+    expires: Number(tx.timeBounds!.maxTime) * 1000,
   });
 });
 app.post("/api/submit", async (q, r) => {
@@ -236,72 +244,20 @@ app.get("/api/transactions/:hash", async (q, r) => {
         : null,
   });
 });
-// Idempotent recovery: relation is rebuilt from confirmed chain state, never a client success flag.
-app.post("/api/recover", async (q, r) => {
-  const a = user(q),
-    id = q.body.id,
-    o = await read(id);
-  if (![o.config.provider, o.config.client, o.config.resolver].includes(a))
-    throw Error("Access denied");
-  const t = store.raw(o.config.terms_hash);
-  matchTerms(t, o, await digest(t));
-  store.register(id, t, o.config.terms_hash);
-  r.json({ ok: true });
+// Association recovery validates successful receipts; it never submits funds.
+const recovery = recoveryService(store, {
+  read,
+  getTransaction: (hash) => server.getTransaction(hash),
 });
-app.post("/api/record", async (q, r) => {
-  const a = user(q),
-    { id, tx } = q.body;
-  const result = await server.getTransaction(tx);
-  const operation = confirmedInvocation(result);
-  const o = await read(id);
-  if (
-    ![o.config.provider, o.config.client, o.config.resolver].includes(a) ||
-    ![o.config.provider, o.config.client, o.config.resolver].includes(
-      operation.source,
-    ) ||
-    operation.id !== id
-  )
-    throw Error("Transaction does not belong to this order");
-  store.link(id, o.config.terms_hash, tx, operation.method, String(o.current));
-  r.json({ ok: true });
-});
-app.post("/api/sync", async (q, r) => {
-  const a = user(q),
-    { id, hash, tx } = q.body;
-  const result = await server.getTransaction(tx);
-  if (result.status !== "SUCCESS") throw Error("Transaction not confirmed");
-  const operation = confirmedInvocation(result);
-  if (operation.id !== id) throw Error("Unrelated transaction");
-  const o = await read(id);
-  if (![o.config.provider, o.config.client, o.config.resolver].includes(a))
-    throw Error("Access denied");
-  const s = store.raw(hash);
-  if ((await digest(s)) !== hash) throw Error("Hash mismatch");
-  if (s.kind === "terms") {
-    if (operation.method !== "deploy" || operation.source !== o.config.provider)
-      throw Error("Wrong deployment");
-    matchTerms(s, o, hash);
-    store.register(id, s, hash);
-    store.link(id, hash, tx, "terms", "0");
-  } else {
-    if (
-      s.order !== id ||
-      operation.source !== s.author ||
-      !operation.args.includes(hash)
-    )
-      throw Error("Wrong snapshot transaction");
-    const stage = o.stages[Number(s.stage)];
-    const key = {
-      delivery: "delivery_hash",
-      dispute: "dispute_hash",
-      decision: "decision_hash",
-    }[s.kind as "delivery" | "dispute" | "decision"];
-    if (!key || stage?.[key] !== hash)
-      throw Error("Snapshot not recorded on chain");
-    store.link(id, hash, tx, s.kind, s.stage);
-  }
-  r.json({ ok: true });
-});
+app.post("/api/recover", async (q, r) =>
+  r.json(await recovery.recover(q.body.id, user(q))),
+);
+app.post("/api/record", async (q, r) =>
+  r.json(await recovery.record(q.body.id, q.body.tx, user(q))),
+);
+app.post("/api/sync", async (q, r) =>
+  r.json(await recovery.sync(q.body.id, q.body.hash, q.body.tx, user(q))),
+);
 app.use((err: any, _q: any, r: any, _n: any) => {
   console.error(err.message);
   r.status(400).json({ error: err.message || "Request failed" });

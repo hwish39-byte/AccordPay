@@ -1,0 +1,50 @@
+$ npm run test:contract
+Started: 2026-12-29T07:23:37.641Z
+Completed: 2026-12-29T07:23:40.262Z
+Exit: 0
+
+
+> accordpay@0.1.0 test:contract
+> bash scripts/cargo.sh test --workspace
+
+warning: use of deprecated method `soroban_sdk::events::Events::publish`: use the #[contractevent] macro on a contract event type
+  --> contracts/escrow/src/lib.rs:54:55
+   |
+54 | fn event(e: &Env, name: &str, o: &Order) { e.events().publish((String::from_str(e,name),o.current),(o.status.clone(),o.provider_pending,o...
+   |                                                       ^^^^^^^
+   |
+   = note: `#[warn(deprecated)]` on by default
+
+warning: `accordpay-escrow` (lib) generated 1 warning
+warning: `accordpay-escrow` (lib test) generated 1 warning (1 duplicate)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.63s
+     Running unittests src/lib.rs (target/debug/deps/accordpay_escrow-8e902359343c72af)
+
+running 19 tests
+test test::constructor_requires_provider_and_is_not_callable_again ... ok
+test test::failed_funding_has_no_partial_ledger ... ok
+test test::extra_transfer_and_ttl ... ok
+test test::delivery_boundaries ... ok
+test test::allocation_bounds_and_state_race ... ok
+test test::failed_withdrawal_rolls_back_and_retries ... ok
+test test::missing_and_wrong_authorization ... ok
+test test::normal_two_stages_and_independent_withdrawal ... ok
+test test::all_decision_roles_are_bound_to_root_authorization ... ok
+test test::offer_hash_expiry_withdrawal_and_repeat ... ok
+test test::invalid_constructor_parameters ... ok
+test test::repeated_delivery_future_isolation_and_all_wrong_roles ... ok
+test test::persistent_snapshot_restores_initialized_disputed_ledger ... ok
+test test::ordinary_mode_limits_and_overflow ... ok
+test test::ttl_maintenance_preserves_full_ledger ... ok
+test test::overdue_dispute_execution_order_and_no_automatic_resolution ... ok
+test test::overdue_boundaries_and_history ... ok
+test test::dispute_three_stages_all_splits ... ok
+test test::review_boundaries ... ok
+
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.27s
+
+   Doc-tests accordpay_escrow
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s

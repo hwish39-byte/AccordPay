@@ -1,0 +1,25 @@
+{
+  "checked_at": "2026-12-28T09:51:44.443265+00:00",
+  "scope": "All pre-existing evidence/ files compared with the task-start byte snapshot; Git index compared with task-start index",
+  "historical_files": 15,
+  "all_unchanged": true,
+  "git_index_unchanged": true,
+  "base_commit": "583d889dee855634d213d9a156201c53e150b510",
+  "files": {
+    "evidence/README.md": "878e44b5fc6c0a10746ae7dc210f0da03f83393069b90ab35ebb66bc37d36859",
+    "evidence/api-smoke.json": "328048a472cf305e86887d6d7c0b38b1809665615f8bea2eac0922c0e544f9a3",
+    "evidence/audit.json": "13fcb3da97bb12dc20e2e60c1a5e923c1a6151bfd728fd336e676bb64ac46523",
+    "evidence/browser-normal.json": "87e82e6dd8805a70f562462baf2d4084dc9ebc03edcdba0ab2823c996cdaa686",
+    "evidence/browser-preflight.json": "330db58ebae90fa2d45083d2f10422337e5fc3f98678bc6312a4431ef555203f",
+    "evidence/browser-verification.json": "d9af2e82bbe3b48046123de8edb99253a03883e94bb95b943fca1c715c8c9ce7",
+    "evidence/contract-build.txt": "e3a5768c280edcd767ad40029648b35ce5409efeefe0812a956c4ba59eb67cfd",
+    "evidence/contract-tests.txt": "510bd6e04e5375faa4748c6da34ade3aab839b1724a0ae030d426517c2e1e899",
+    "evidence/demo-snapshots.json": "2ace098ea1d7e7d727c40f70d61ce0e14b35dffb30eb3f3a40b0b4dc11c441d8",
+    "evidence/dependency-audit.json": "f63f13315f87d7db27ae524cddbf8eff05bc8362df6e0e328953ccbf89688f2d",
+    "evidence/service-tests.txt": "c191ac4e8f4c882d1872f1ecc49eba7a55a0ad93ed480e93b1292132bcab1650",
+    "evidence/source-manifest.json": "113d57c232cd7d503dfbbd17cdc7b22aad409f0baaad7757e5fd2be7148711fd",
+    "evidence/testnet-negative.json": "db88663a29c034a31714153f1b48b0bb7991c3b39818a97eb8ff6ae379fb431c",
+    "evidence/testnet.json": "3a30a0ad1b47b84e7622cc0a0dc1724129eaa219a318d6a7475ffbe109e1bec7",
+    "evidence/web-build.txt": "2082d764a398a25276939135b6b482213ba99fa95ddd7a0e4516fd332272b2b5"
+  }
+}

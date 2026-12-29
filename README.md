@@ -4,29 +4,60 @@
 
 AccordPay puts scope, price, acceptance rules and escrow in one agreement for independent developers serving overseas clients. Stellar **Testnet only**, using a clearly marked **DemoUSD test asset**, with no real-dollar backing or redemption promise.
 
-## Delivery status
+## Current delivery and verification
 
-Implemented: isolated Soroban escrow, wallet-connected React routes, immutable/private document snapshots, wallet login, SQLite order index, transaction simulation/signature/submission/query flow, and recovery tools. All four Testnet **script** funds paths completed. Browser checks verified live chain reads, private-document boundaries, draft persistence and missing-extension feedback.
+Start with the [documentation guide](docs/README.md) for architecture, operations, wallet demonstrations and verification.
 
-**Browser progress:** the normal two-stage workflow is complete in Google Chrome / Varial with user-performed wallet signing: deploy → fund 20 DemoUSD → submit/approve both stages → withdraw 20 DemoUSD. Seven successful transactions, fixed roles, the full ledger and actual asset changes are recorded in [browser evidence](evidence/browser-normal.json). Provider increased from 44 to 64 DemoUSD; Client decreased from 9,956 to 9,936; escrow and pending balances ended at zero. The three exception browser paths (review timeout, delivery overdue, dispute resolution) still require separate new orders and manual signatures, so **full P0 browser acceptance is not yet complete**. Actual archived Testnet restoration was also not exercised; persistent snapshot restoration and TTL renewal were unit tested. See [known limitations](docs/known-limitations.md) and [browser checklist](docs/browser-verification.md).
+The workspace navigation, project portal and overview tasks have a separate [implementation and verification note](docs/workspace-verification.md). The subsequent [creation wizard, templates, local drafts and confirmed-project sharing](docs/creation-verification.md) are documented separately. The [funds overview and per-project withdrawals](docs/payments-verification.md) have their own implementation and verification note. The current reports under `deliverables/` have been refreshed for this working tree; dated reports under `docs/` and `evidence/` retain their original scope.
 
-## Quick start: inspect this deployment
+Implemented: isolated Soroban escrow; wallet-connected creation, funding, delivery, acceptance, dispute and withdrawal; immutable participant-only documents; SQLite discovery/timeline index; transaction simulation/signature/query flow; durable recovery for unknown transactions and confirmed-but-unindexed work.
 
-Requires Node **24.15.0 or later in Node 24**, npm 11, and network access to Stellar Testnet RPC. Rust is only needed to run contract tests or create a deployment.
+Public routes are `/` (product introduction), `/demo` (wallet-free archived walkthrough) and `/verify` (historical verification). The workspace starts at `/app` (role-specific tasks), with `/app/projects`, `/app/projects/new` and `/app/projects/:id` (project overview, milestones, agreement/files, activity and dispute sections). The funds overview is `/app/payments`. Templates live at `/app/templates`, wallet-separated local drafts at `/app/drafts` and `/app/drafts/:id`, and confirmed-project sharing at `/app/projects/:id/share`. Legacy `/projects`, `/create`, `/orders/:id` and client links `/orders/:id/confirm` remain supported. Public home/demo/verification browsing does not require API configuration, a wallet or a signature. Known-order current reads need Testnet RPC; private materials and funds actions need the API and an authorized wallet.
+
+| Verification | Recorded result | Scope |
+| --- | --- | --- |
+| Current shared/service tests | See the [latest run](deliverables/verification.json) | Local automated tests; includes recovery, ACL, exact amounts and bundle boundaries |
+| Contract SDK tests | 19 passed | Current contract test suite; existing event API deprecation warning |
+| Current TypeScript / production build | Passed in the reliability run; refreshed for this delivery | SDK and wallet remain deferred; exact latest sizes are in the current bundle report |
+| Isolated production browser | Reliability regression passed, zero page errors | API and wallet responses are fixtures; no new chain transaction |
+| Clean source-copy installation | Install, 55 tests, build and startup passed | Empty npm cache and fresh database on the same host; [scope and commands](docs/clean-install-verification.md) |
+| Four Testnet funds paths | Recorded complete | Historical script execution: normal, review timeout, delivery overdue, dispute |
+| Normal browser wallet path | Seven transactions recorded complete | Historical Chrome/Varial user-signed deploy, fund, two deliveries, two approvals and withdrawal |
+| Three exception browser wallet paths | Pending | Separate real wallets/orders/signatures still needed |
+| Actually archived Testnet restoration | Unverified | SDK persistent snapshot and TTL tests are a different verification level |
+
+Use the [current verification index](docs/verification-index.md) for the latest results and their sources. The [delivery manifest](deliverables/manifest.json) hashes the source, docs and evidence captured before the delivery commit; its Git commit field identifies the **base commit**, not the later commit containing that snapshot. The older [source manifest](evidence/source-manifest.json) and every original `evidence/` file are preserved as historical records. They do not attest to the updated frontend or API.
+
+The normal historical browser run ended with 20 DemoUSD withdrawn by Provider, zero contract/pending balances and actual Provider balance 44 → 64; details are in [browser-normal.json](evidence/browser-normal.json). These are recorded balances, not a live wallet balance query.
+
+## Quick start
+
+Requires Node **24.15.0 or later in Node 24** and npm 11. Rust is needed for contract tests or a fresh deployment, not public walkthrough browsing.
 
 ```sh
-cd /Users/quanpiao/project/Github/my_project/AccordPay
+git clone https://github.com/hwish39-byte/AccordPay.git
+cd AccordPay
 npm ci
 cp .env.example .env
-npm run seed:demo
 npm run dev
 ```
 
-Open **http://127.0.0.1:5173**. The API runs on 127.0.0.1:3001; Vite proxies `/api`. The services are already running in the development session that created this delivery; check the ports before starting a second copy. Ctrl-C stops both.
+Open **http://127.0.0.1:5173**. The API listens on 127.0.0.1:3001 and Vite proxies `/api`. Check whether ports are occupied before starting another copy; Ctrl-C stops both processes. Source, public deployment configuration and archived demo data are included in the repository; local dependencies, databases and private test identities are not.
 
-Public on-chain state can be opened without a wallet using the known contract links in the [evidence index](evidence/README.md). Private scope and evidence require a participant wallet login. Importing the seed recreates the local index from explicitly public synthetic demo materials, not user data. It never alters chain state.
+Choose the appropriate path:
 
-The four routes are `/` (projects and filters), `/create` (draft/preview), `/orders/:id/confirm` (customer agreement/payment), and `/orders/:id` (milestones, evidence, disputes, withdrawals).
+- **No wallet / offline chain:** `/`, `/demo` and `/verify` explain the product and archived evidence. They do not contact Testnet merely to play a walkthrough. Installing dependencies and external fonts can still require network access.
+- **Inspect known orders:** follow the historical contract links. Current state needs network access to Testnet RPC. Optional `npm run seed:demo` imports explicitly public synthetic materials into the local database; it does not modify the chain or grant a stranger access to participant-only documents.
+- **Create/fund new orders:** use distinct Testnet participant wallets, XLM and DemoUSD trustlines. New wallets do not inherit the historical roles or issuer credentials. See the wallet walkthrough below; a clone needs its own fresh deployment/identities for a reproducible funds run.
+
+For public frontend preview only:
+
+```sh
+npm run build
+node node_modules/vite/bin/vite.js preview --config web/vite.config.ts --host 127.0.0.1 --port 5176 --strictPort
+```
+
+A frontend-only preview supports the public pages; it does not start the API or provide private documents and transaction operations. No externally hosted site or completed demo video is included. A [recording script](docs/demo-script.zh-CN.md) is available.
 
 ## Versions and installation
 
@@ -37,7 +68,7 @@ The four routes are `/` (projects and filters), `/create` (draft/preview), `/ord
 | Stellar CLI               | 30.1.0                                                                           |
 | Node / npm                | 24.15.0 / 11.12.1                                                                |
 | Stellar JS SDK            | 17.5.0                                                                           |
-| Freighter API             | 6.0.2 (upstream deprecated, integration awaiting browser signature verification) |
+| Freighter API             | 6.0.2 (package deprecation warning; normal Chrome/Varial path recorded, exception paths pending) |
 | React / Vite / TypeScript | 19.2.3 / 7.3.8 / 5.9.3                                                           |
 
 For a local Rust and CLI installation under ignored `work/`:
@@ -50,20 +81,24 @@ The script downloads from official Rust and Stellar releases, does not edit the 
 
 `.env.example` describes `PORT`, `DB_PATH`, `APP_ORIGIN`, optional fixed demo commit and the compile-time token binding. Default SQLite storage is `work/accordpay.sqlite`; it needs Node 24's built-in SQLite and a persistent writable volume. Use one API process and a SQLite-consistent backup. The API never reads deployment secrets.
 
-## Tests actually executed
+## Tests and delivery tools
 
 ```sh
-npm run test:contract   # 18 passing SDK test groups, including exact authorization trees
-npm test               # 7 passing snapshot / XDR / fees / login / ACL / index tests
-npm run build          # strict TypeScript + production Vite build
-npm run test:api        # requires running local services and matching local Testnet keys
-npm run audit:testnet  # independent RPC re-query of recorded network transactions
-npm run test:network-negative # production WASM rejects wrong asset / invalid fast timing in RPC simulation
+npm test
+npm run test:contract
+npm run build
+npm run test:browser:reliability  # separate local preview + Playwright/Chromium required
+npm run verify:delivery         # refresh local test/build logs; no chain operations
+npm run report                  # regenerate a new historical-evidence index under deliverables/
+npm run manifest:delivery       # current snapshot + pending-file inventory; preserves evidence/
+npm run check:delivery          # verify bytes, coverage and aggregate without rewriting files
 ```
 
-[Contract results](evidence/contract-tests.txt), [service results](evidence/service-tests.txt), [HTTP checks](evidence/api-smoke.json), [negative Testnet simulations](evidence/testnet-negative.json), [network re-audit](evidence/audit.json), and [browser observations](evidence/browser-verification.json) distinguish their verification levels. `test:api` tests signed login and real deployment **simulation**, not wallet-extension signing. `audit:testnet` checked 30 successful transactions and four final contract states; RPC history retention limits later re-query, so preserve the original receipts/explorer links.
+The [latest verification report](deliverables/verification.json) contains actual execution times, outcomes, a source digest and log locations. Browser runner prerequisites and fixture boundaries are in [reliability verification](docs/reliability-verification.md). Historical SDK/service logs remain under `evidence/`; their old test counts are intentionally unchanged.
 
-Contract cases cover constructor authorization/takeover protection, invalid roles/params, sum bounds, all time boundaries, wrong/absent authorization, duplicate operations, sequential stages, 0/partial/100% resolution, three-stage historical/current/future isolation, overdue refunds, failed fund/withdraw rollback, retries, terminal withdrawals, extra token transfers, invariant checks, TTL renewal and persistent ledger snapshot restoration.
+Network tools are separate and are **not** part of local delivery verification: `test:api` needs local services and matching local Testnet identities; `audit:testnet` queries historical network receipts; `test:network-negative` simulates production WASM. They can depend on RPC retention and do not substitute for browser extension signing. Do not run funds scripts just to refresh documentation.
+
+The original `evidence/audit.json` records 30 successful transactions/four orders. A later read-only review in [hackathon-review-chain.json](docs/hackathon-review-chain.json), at its recorded time, covers 37 receipts/five orders including the browser run. Neither is a promise that Testnet links remain queryable indefinitely, and neither is a new query made by this documentation update.
 
 ## Testnet deployment and test roles
 
@@ -71,7 +106,7 @@ The current public configuration is [deployments/testnet.json](deployments/testn
 
 `CAZCQ7QUED6CPSJFQZJFMK3LAREJGYJUXNSTBOK3CHIVMSGOBVCCO7WD`
 
-There is one separate escrow instance per order. See the evidence index for all four actual contract IDs, deployments and transaction hashes. The manifest records issuer, all role public keys, WASM hash, upload transaction and source digest. `source_hash` is SHA-256 of escrow source plus Cargo.lock, not an invented Git commit. Full deliverable file hashes are in `evidence/source-manifest.json`.
+There is one separate escrow instance per order. See the evidence index for all four actual contract IDs, deployments and transaction hashes. The manifest records issuer, all role public keys, WASM hash, upload transaction and source digest. `source_hash` is SHA-256 of escrow source plus Cargo.lock, not an invented Git commit. The original file hashes remain in `evidence/source-manifest.json`; current delivery hashes and coverage are in `deliverables/manifest.json`.
 
 To reproduce with **your own new Testnet identities**, preserving the old public evidence in ignored `work/archive-*`:
 
@@ -100,7 +135,7 @@ Every checkpoint verifies `D = L + P + C + WP + WC`, sufficient escrow asset cov
 
 ## Wallet-operated demonstration
 
-For a deferred, step-by-step Chinese handoff with the three prepared roles and every required signature, see [browser handoff](docs/browser-handoff.zh-CN.md). Run `npm run preflight:browser` for a read-only fresh network/trustline/balance check; it never signs or sends a transaction.
+For a step-by-step Chinese handoff (normal historical browser path complete; exception paths pending) with role preparation and required signatures, see [browser handoff](docs/browser-handoff.zh-CN.md). Run `npm run preflight:browser` for a read-only fresh network/trustline/balance check; it never signs or sends a transaction.
 
 Use a regular browser with Freighter installed, choose **Testnet**, fund a new wallet with Friendbot, and click **Connect wallet**. Login uses a one-time signed message. Never enter private keys in AccordPay or chat. Test identities may be imported by the owner through their wallet's own secure import UI, or use newly created wallet identities and prepare the test asset:
 
@@ -126,7 +161,7 @@ See [architecture](docs/architecture.md), [decisions](docs/decisions.md), [opera
 
 - [Soroban constructor example](https://developers.stellar.org/docs/build/smart-contracts/example-contracts/constructor) and [SDK source/docs](https://github.com/stellar/rs-soroban-sdk).
 - [Stellar JavaScript SDK](https://stellar.github.io/js-stellar-sdk/) for typed XDR, deployment, simulation, authorization and RPC.
-- [Freighter API source](https://github.com/stellar/freighter) for wallet interfaces. Its package currently warns of deprecation in favor of Varial; integration remains explicitly unverified for browser signing.
+- [Freighter API source](https://github.com/stellar/freighter) for wallet interfaces. Its package warns of deprecation in favor of Varial. The normal Chrome/Varial browser workflow is recorded separately; exception wallet paths remain unverified.
 - [State archival](https://developers.stellar.org/docs/learn/fundamentals/contract-development/storage/state-archival).
 - [Pinned public Stellar example material](https://github.com/stellar/soroban-examples/tree/2c482d3eafba836731fcde04569bf07aeac0aeaa) used as attributed synthetic delivery evidence. Its files are not claimed as AccordPay-authored code.
 

@@ -1,4 +1,6 @@
-import { StrKey } from "@stellar/stellar-sdk";
+import { StrKey } from "@stellar/stellar-sdk/base";
+import { integer } from "./amounts.ts";
+export { integer, units, display } from "./amounts.ts";
 export type StageTerms = {
   name: string;
   amount: string;
@@ -59,13 +61,6 @@ export async function digest(value: unknown): Promise<string> {
     new Uint8Array(await crypto.subtle.digest("SHA-256", bytes)),
     (b) => b.toString(16).padStart(2, "0"),
   ).join("");
-}
-export function integer(s: string, max = (1n << 127n) - 1n): bigint {
-  if (!/^(0|[1-9][0-9]*)$/.test(s))
-    throw Error("Use canonical nonnegative integers");
-  const n = BigInt(s);
-  if (n > max) throw Error("Integer overflow");
-  return n;
 }
 export function validateTerms(t: Terms) {
   if (
@@ -134,12 +129,3 @@ export function matchTerms(t: Terms, o: any, hash: string) {
     throw Error("Snapshot does not match on-chain execution parameters");
   return true;
 }
-export const units = (s: string) => {
-  if (!/^\d+(\.\d{1,7})?$/.test(s)) throw Error("Use at most 7 decimals");
-  const [a, b = ""] = s.split(".");
-  return (BigInt(a) * 10000000n + BigInt(b.padEnd(7, "0"))).toString();
-};
-export const display = (s: string) => {
-  const n = BigInt(s);
-  return `${n / 10000000n}.${(n % 10000000n).toString().padStart(7, "0").replace(/0+$/, "") || "0"}`;
-};

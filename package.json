@@ -10,7 +10,7 @@
     "dev": "node --env-file-if-exists=.env --use-env-proxy --import tsx scripts/dev.ts",
     "server": "node --env-file-if-exists=.env --use-env-proxy --import tsx server/index.ts",
     "web": "vite --config web/vite.config.ts",
-    "build": "tsc --noEmit && vite build --config web/vite.config.ts",
+    "build": "npm run prepare:public && tsc --noEmit && vite build --config web/vite.config.ts",
     "test": "node --env-file-if-exists=.env --import tsx --test shared/*.test.ts server/*.test.ts",
     "test:contract": "bash scripts/cargo.sh test --workspace",
     "build:contract": "bash scripts/build-contract.sh",
@@ -22,7 +22,12 @@
     "mint:demo": "node --env-file-if-exists=.env --use-env-proxy --import tsx scripts/testnet.ts mint",
     "test:network-negative": "node --env-file-if-exists=.env --use-env-proxy --import tsx scripts/negative-testnet.ts",
     "report": "node --env-file-if-exists=.env --import tsx scripts/report.ts",
-    "preflight:browser": "node --env-file-if-exists=.env --use-env-proxy --import tsx scripts/browser-preflight.ts"
+    "preflight:browser": "node --env-file-if-exists=.env --use-env-proxy --import tsx scripts/browser-preflight.ts",
+    "prepare:public": "node --import tsx scripts/public-evidence.ts",
+    "test:browser:reliability": "node scripts/reliability-browser.mjs",
+    "verify:delivery": "node --import tsx scripts/verify-delivery.ts",
+    "manifest:delivery": "node --import tsx scripts/source-manifest.ts",
+    "check:delivery": "node --import tsx scripts/source-manifest.ts --check"
   },
   "dependencies": {
     "@stellar/freighter-api": "6.0.2",

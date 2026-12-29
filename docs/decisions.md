@@ -1,5 +1,7 @@
 # Decisions
 
+> Historical decision log. Entries below retain their original sequence. The normal Chrome/Varial browser path was completed later; current routes, recovery and delivery status are in [architecture](architecture.md) and [current verification](verification-index.md).
+
 - Original docs/MVP-PRD.md was already the complete requirement baseline; preserved byte-for-byte. Empty repository, no applicable AGENTS.md, no existing service found.
 - Vite/React/TypeScript + Express + Node 24 built-in SQLite. SQLite lives in ignored work/, requires a persistent writable volume and one API instance. No private keys in the API.
 - Atomic Soroban __constructor is the semantic initialize interface. No externally callable initialize or upgrade method. Provider authorization and source-based contract derivation prevent takeover.

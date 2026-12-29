@@ -1,0 +1,51 @@
+$ npm run build
+Started: 2026-12-29T07:23:37.642Z
+Completed: 2026-12-29T07:23:42.476Z
+Exit: 0
+
+
+> accordpay@0.1.0 build
+> npm run prepare:public && tsc --noEmit && vite build --config web/vite.config.ts
+
+
+> accordpay@0.1.0 prepare:public
+> node --import tsx scripts/public-evidence.ts
+
+Selected public ledger fields for 5 archived paths.
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 717 modules transformed.
+rendering chunks...
+computing gzip size...
+../dist/index.html                              0.47 kB │ gzip:  0.31 kB
+../dist/bundle-report.json                      4.72 kB │ gzip:  0.65 kB
+../dist/.vite/manifest.json                     6.64 kB │ gzip:  1.11 kB
+../dist/assets/public-evidence-6uJtj23g.json   19.23 kB │ gzip:  3.10 kB
+../dist/assets/index-DLAI7jVt.css              34.91 kB │ gzip:  7.68 kB
+../dist/assets/funds-B4ZnPJ4Q.js                0.54 kB │ gzip:  0.38 kB
+../dist/assets/base64-DNjeQ_4K.js               0.54 kB │ gzip:  0.34 kB
+../dist/assets/Templates-BWEfnt0N.js            0.67 kB │ gzip:  0.43 kB
+../dist/assets/Drafts-CjCozTFy.js               1.44 kB │ gzip:  0.71 kB
+../dist/assets/Agreement-DQcB8U5o.js            1.96 kB │ gzip:  0.82 kB
+../dist/assets/OpenProject-Cci_p6AZ.js          2.03 kB │ gzip:  1.00 kB
+../dist/assets/snapshot-B6jvDpMd.js             2.35 kB │ gzip:  1.20 kB
+../dist/assets/FundsFlow-Dl5wDzIk.js            2.40 kB │ gzip:  0.99 kB
+../dist/assets/DraftShelf-BY4O4O6w.js           2.87 kB │ gzip:  1.16 kB
+../dist/assets/Projects-BnZuB04A.js             3.80 kB │ gzip:  1.61 kB
+../dist/assets/TemplatePicker-CbpSVwc_.js       4.32 kB │ gzip:  1.75 kB
+../dist/assets/Published-BJRALIPL.js            4.71 kB │ gzip:  1.99 kB
+../dist/assets/Demo-CKqNgxSH.js                 6.09 kB │ gzip:  2.44 kB
+../dist/assets/Overview-Bb3-RT8E.js             6.81 kB │ gzip:  2.29 kB
+../dist/assets/sac-spec-DbwpsrbI.js             9.79 kB │ gzip:  3.03 kB
+../dist/assets/index.min-IxntluJy.js           10.89 kB │ gzip:  3.18 kB
+../dist/assets/Verify-D3rg8spM.js              12.08 kB │ gzip:  5.15 kB
+../dist/assets/public-evidence-Bd8TPkr5.js     12.36 kB │ gzip:  3.01 kB
+../dist/assets/Create-Bd_ksG8K.js              15.78 kB │ gzip:  5.37 kB
+../dist/assets/Payments-B0LuRiji.js            16.96 kB │ gzip:  5.53 kB
+../dist/assets/Order-B_OvLQMB.js               18.87 kB │ gzip:  6.65 kB
+../dist/assets/strkey-B5ne2QA_.js              28.59 kB │ gzip:  9.48 kB
+../dist/assets/client-D7mviiWn.js              46.14 kB │ gzip: 13.69 kB
+../dist/assets/chain-DyzX0sh4.js              186.58 kB │ gzip: 57.25 kB
+../dist/assets/index-fRBCs-49.js              239.78 kB │ gzip: 76.00 kB
+../dist/assets/stellar-xdr-D5gGmgFU.js        397.34 kB │ gzip: 62.85 kB
+✓ built in 1.26s

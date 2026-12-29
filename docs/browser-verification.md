@@ -20,7 +20,7 @@ The first unavailable-extension attempt had waited indefinitely; the implementat
 
 A fault-injection check stopped only the API process while leaving Vite alive. A fresh browser tab still loaded the dispute order directly from public Testnet RPC and retained its exact 30 / 14 / 16 DemoUSD ledger; private materials and signing stayed unavailable. The API was restored after this check.
 
-For the user-requested deferred manual setup and exact new-order inputs, see [Chinese browser handoff](browser-handoff.zh-CN.md). Fresh read-only preparation results are in `evidence/browser-preflight.json`. Manual installation, import and signatures remain pending.
+For the user-requested deferred manual setup and exact new-order inputs, see [Chinese browser handoff](browser-handoff.zh-CN.md). Fresh read-only preparation results are in `evidence/browser-preflight.json`. That preparation report predates the completed normal Chrome/Varial run. Resolver participation and the three exception real-wallet paths remain pending.
 
 ## Required setup
 
@@ -58,6 +58,10 @@ Fund three stages. Complete stage 1 normally. During stage 2, either party saves
 - Terminal pending balances still expose withdrawal for the fixed recipient.
 
 Add a new evidence file with browser version, wallet version, role public keys, order IDs, hashes, ledger results and asset deltas only after these actions actually occur. No secrets or screenshots of recovery phrases.
+
+## Historical follow-up notes
+
+The notes below were recorded before the final withdrawal. Their “pending” language describes those intermediate checkpoints; the current normal-path completion is stated at the top and in browser-normal.json. Current local fixture checks are indexed separately in [verification-index.md](verification-index.md).
 
 ### Second-stage delivery follow-up
 

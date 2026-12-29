@@ -1,0 +1,213 @@
+{
+  "staticGraphs": [
+    {
+      "route": "entry",
+      "files": [
+        {
+          "file": "assets/index-fRBCs-49.js",
+          "bytes": 239782,
+          "gzipBytes": 76000
+        }
+      ],
+      "bytes": 239782,
+      "gzipBytes": 76000,
+      "stellarModules": 0
+    },
+    {
+      "route": "Demo",
+      "files": [
+        {
+          "file": "assets/Demo-CKqNgxSH.js",
+          "bytes": 6089,
+          "gzipBytes": 2438
+        },
+        {
+          "file": "assets/index-fRBCs-49.js",
+          "bytes": 239782,
+          "gzipBytes": 76000
+        },
+        {
+          "file": "assets/public-evidence-Bd8TPkr5.js",
+          "bytes": 12355,
+          "gzipBytes": 3010
+        },
+        {
+          "file": "assets/FundsFlow-Dl5wDzIk.js",
+          "bytes": 2401,
+          "gzipBytes": 986
+        },
+        {
+          "file": "assets/funds-B4ZnPJ4Q.js",
+          "bytes": 536,
+          "gzipBytes": 380
+        }
+      ],
+      "bytes": 261163,
+      "gzipBytes": 82814,
+      "stellarModules": 0
+    },
+    {
+      "route": "Verify",
+      "files": [
+        {
+          "file": "assets/Verify-D3rg8spM.js",
+          "bytes": 12082,
+          "gzipBytes": 5145
+        },
+        {
+          "file": "assets/index-fRBCs-49.js",
+          "bytes": 239782,
+          "gzipBytes": 76000
+        },
+        {
+          "file": "assets/public-evidence-Bd8TPkr5.js",
+          "bytes": 12355,
+          "gzipBytes": 3010
+        },
+        {
+          "file": "assets/FundsFlow-Dl5wDzIk.js",
+          "bytes": 2401,
+          "gzipBytes": 986
+        },
+        {
+          "file": "assets/funds-B4ZnPJ4Q.js",
+          "bytes": 536,
+          "gzipBytes": 380
+        }
+      ],
+      "bytes": 267156,
+      "gzipBytes": 85521,
+      "stellarModules": 0
+    },
+    {
+      "route": "Overview",
+      "files": [
+        {
+          "file": "assets/Overview-Bb3-RT8E.js",
+          "bytes": 6808,
+          "gzipBytes": 2286
+        },
+        {
+          "file": "assets/index-fRBCs-49.js",
+          "bytes": 239782,
+          "gzipBytes": 76000
+        },
+        {
+          "file": "assets/OpenProject-Cci_p6AZ.js",
+          "bytes": 2031,
+          "gzipBytes": 1001
+        },
+        {
+          "file": "assets/DraftShelf-BY4O4O6w.js",
+          "bytes": 2873,
+          "gzipBytes": 1164
+        }
+      ],
+      "bytes": 251494,
+      "gzipBytes": 80451,
+      "stellarModules": 0
+    },
+    {
+      "route": "Payments",
+      "files": [
+        {
+          "file": "assets/Payments-B0LuRiji.js",
+          "bytes": 16957,
+          "gzipBytes": 5533
+        },
+        {
+          "file": "assets/index-fRBCs-49.js",
+          "bytes": 239782,
+          "gzipBytes": 76000
+        },
+        {
+          "file": "assets/funds-B4ZnPJ4Q.js",
+          "bytes": 536,
+          "gzipBytes": 380
+        },
+        {
+          "file": "assets/OpenProject-Cci_p6AZ.js",
+          "bytes": 2031,
+          "gzipBytes": 1001
+        }
+      ],
+      "bytes": 259306,
+      "gzipBytes": 82914,
+      "stellarModules": 0
+    },
+    {
+      "route": "Projects",
+      "files": [
+        {
+          "file": "assets/Projects-BnZuB04A.js",
+          "bytes": 3801,
+          "gzipBytes": 1606
+        },
+        {
+          "file": "assets/index-fRBCs-49.js",
+          "bytes": 239782,
+          "gzipBytes": 76000
+        },
+        {
+          "file": "assets/OpenProject-Cci_p6AZ.js",
+          "bytes": 2031,
+          "gzipBytes": 1001
+        },
+        {
+          "file": "assets/DraftShelf-BY4O4O6w.js",
+          "bytes": 2873,
+          "gzipBytes": 1164
+        }
+      ],
+      "bytes": 248487,
+      "gzipBytes": 79771,
+      "stellarModules": 0
+    },
+    {
+      "route": "Templates",
+      "files": [
+        {
+          "file": "assets/Templates-BWEfnt0N.js",
+          "bytes": 667,
+          "gzipBytes": 425
+        },
+        {
+          "file": "assets/index-fRBCs-49.js",
+          "bytes": 239782,
+          "gzipBytes": 76000
+        },
+        {
+          "file": "assets/TemplatePicker-CbpSVwc_.js",
+          "bytes": 4319,
+          "gzipBytes": 1745
+        }
+      ],
+      "bytes": 244768,
+      "gzipBytes": 78170,
+      "stellarModules": 0
+    },
+    {
+      "route": "Drafts",
+      "files": [
+        {
+          "file": "assets/Drafts-CjCozTFy.js",
+          "bytes": 1442,
+          "gzipBytes": 707
+        },
+        {
+          "file": "assets/index-fRBCs-49.js",
+          "bytes": 239782,
+          "gzipBytes": 76000
+        },
+        {
+          "file": "assets/DraftShelf-BY4O4O6w.js",
+          "bytes": 2873,
+          "gzipBytes": 1164
+        }
+      ],
+      "bytes": 244097,
+      "gzipBytes": 77871,
+      "stellarModules": 0
+    }
+  ]
+}

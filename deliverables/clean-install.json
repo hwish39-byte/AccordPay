@@ -1,0 +1,68 @@
+{
+  "checked_at": "2026-12-29T07:13:09Z",
+  "source": "current working-tree copy; no Git commit or push",
+  "fresh_npm_cache": true,
+  "author_keys_or_database_copied": false,
+  "api_config": "passed via Vite proxy",
+  "api_port": 3301,
+  "web_port": 5317,
+  "browser": {
+    "checked_at": "2026-12-29T07:13:09.155Z",
+    "results": [
+      {
+        "route": "/",
+        "status": 200,
+        "body_nonempty": true
+      },
+      {
+        "route": "/demo",
+        "status": 200,
+        "body_nonempty": true
+      },
+      {
+        "route": "/verify",
+        "status": 200,
+        "body_nonempty": true
+      },
+      {
+        "route": "/app",
+        "status": 200,
+        "body_nonempty": true
+      }
+    ],
+    "page_errors": [],
+    "real_transactions": 0
+  },
+  "source_aggregate": "e80014700129307b76d10e4cc1d5855171f7658576a38434d960446b47ca6702",
+  "node": "24.15.0",
+  "npm": "11.12.1",
+  "environment": "separate source directory on the same macOS host, not an independent machine or a GitHub clone",
+  "checks": [
+    {
+      "command": "npm ci --cache <empty temporary cache> --no-audit --no-fund",
+      "exit_code": 0,
+      "log": "deliverables/logs/clean-install.txt"
+    },
+    {
+      "command": "npm test",
+      "exit_code": 0,
+      "tests_passed": 55,
+      "log": "deliverables/logs/clean-service-tests.txt"
+    },
+    {
+      "command": "npm run build",
+      "exit_code": 0,
+      "log": "deliverables/logs/clean-web-build.txt"
+    },
+    {
+      "command": "PORT=3301 npm run server; PORT=3301 npm run web -- --host 127.0.0.1 --port 5317 --strictPort (separate processes)",
+      "exit_code": 0,
+      "log": "deliverables/logs/clean-startup.txt"
+    }
+  ],
+  "limitations": [
+    "No new deployment, wallet signatures or funds transactions",
+    "Contract tests ran in the original workspace with the existing Rust toolchain",
+    "The combined npm run dev launcher was not started because its default ports were already occupied; its API and Vite commands were started separately on unused ports"
+  ]
+}

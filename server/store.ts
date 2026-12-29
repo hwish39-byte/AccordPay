@@ -15,6 +15,15 @@ export class Store {
  CREATE TABLE IF NOT EXISTS snapshots(hash TEXT PRIMARY KEY,body TEXT NOT NULL,owner TEXT NOT NULL,created INTEGER NOT NULL);
  CREATE TABLE IF NOT EXISTS orders(id TEXT PRIMARY KEY,terms TEXT NOT NULL,provider TEXT NOT NULL,client TEXT NOT NULL,resolver TEXT NOT NULL,title TEXT NOT NULL);
  CREATE TABLE IF NOT EXISTS links(order_id TEXT NOT NULL,hash TEXT NOT NULL,tx TEXT NOT NULL,kind TEXT NOT NULL,stage TEXT NOT NULL,UNIQUE(order_id,hash,tx));`);
+    // One timeline entry per confirmed transaction. Keep material associations
+    // when consolidating old /sync + /record duplicates. Existing records stay readable.
+    this.db.exec(`BEGIN;
+      DELETE FROM links WHERE rowid IN (SELECT rowid FROM (
+        SELECT rowid, ROW_NUMBER() OVER (PARTITION BY order_id,tx ORDER BY
+          CASE WHEN hash=(SELECT terms FROM orders WHERE id=order_id) THEN 1 ELSE 0 END,rowid) AS n FROM links
+      ) WHERE n>1);
+      CREATE UNIQUE INDEX IF NOT EXISTS links_transaction ON links(order_id,tx);
+      COMMIT;`);
   }
   challenge(address: string) {
     Keypair.fromPublicKey(address);
@@ -41,6 +50,9 @@ export class Store {
       .prepare("INSERT INTO sessions VALUES(?,?,?)")
       .run(token, c.address, Date.now() + 3600000);
     return { token, address: c.address };
+  }
+  logout(token: string) {
+    this.db.prepare("DELETE FROM sessions WHERE token=?").run(token);
   }
   session(token: string) {
     const s = this.db
@@ -99,8 +111,29 @@ export class Store {
       .all(id);
   }
   link(id: string, hash: string, tx: string, kind: string, stage: string) {
+    const normalized =
+      (
+        {
+          terms: "deploy",
+          delivery: "submit_delivery",
+          dispute: "raise_dispute",
+          decision: "resolve_dispute",
+        } as Record<string, string>
+      )[kind] || kind;
+    const existing = this.db
+      .prepare("SELECT * FROM links WHERE order_id=? AND tx=?")
+      .get(id, tx) as any;
+    const terms = this.order(id)?.terms;
+    // /record must not overwrite a previously verified material association.
+    const selectedHash = existing && hash === terms ? existing.hash : hash;
+    const selectedStage =
+      stage === "unknown" && existing?.stage !== "unknown"
+        ? existing?.stage || "unknown"
+        : stage;
     this.db
-      .prepare("INSERT OR IGNORE INTO links VALUES(?,?,?,?,?)")
-      .run(id, hash, tx, kind, stage);
+      .prepare(
+        "INSERT INTO links VALUES(?,?,?,?,?) ON CONFLICT(order_id,tx) DO UPDATE SET hash=excluded.hash,kind=excluded.kind,stage=excluded.stage",
+      )
+      .run(id, selectedHash, tx, normalized, selectedStage);
   }
 }

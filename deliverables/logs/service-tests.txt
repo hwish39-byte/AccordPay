@@ -1,0 +1,72 @@
+$ npm test
+Started: 2026-12-29T07:23:37.640Z
+Completed: 2026-12-29T07:23:39.986Z
+Exit: 0
+
+
+> accordpay@0.1.0 test
+> node --env-file-if-exists=.env --import tsx --test shared/*.test.ts server/*.test.ts
+
+✔ historical stage uses transaction-time event and handles advancement, final settlement and unknown (8.020625ms)
+✔ receipt-backed sync is idempotent, retains material hash and never infers current as historical stage (10.589416ms)
+✔ legacy duplicate links migrate without losing the material association, then repeated repairs update one row (5.836583ms)
+✔ logout revokes only the presented session and is idempotent (42.223125ms)
+✔ one-use expiring wallet challenge, address binding and session (7.342167ms)
+✔ immutable snapshots and private access (5.082708ms)
+✔ order index keeps distinct participants and idempotent associations (1.096458ms)
+✔ lazy route API calls share the login session and retain request/error behavior (21.928417ms)
+✔ API cancellation, timeout, network errors and stale wallet responses are explicit and never retried (10.42775ms)
+✔ deployment configuration rejects incomplete, wrong-network and wrong-asset responses (0.806167ms)
+✔ logout clears local authorization immediately, revokes only the old token and rejects old responses even after identical-token login (0.878167ms)
+✔ public bundle guard allows deferred SDK but rejects static transitive SDK and wallet dependencies (3.270583ms)
+✔ delivery hashes exact bytes, excludes self/private files/caches and preserves historical inputs (9.8625ms)
+✔ delivery checker detects edits, deletions, additions, aggregate tampering and unsafe manifest paths (1.972875ms)
+✔ source provenance includes new implementation/tests/config but document-only edits do not claim code re-execution (2.181458ms)
+✔ XLM fee preflight preserves reserve, sponsorship and selling liabilities (0.526667ms)
+✔ snapshot execution parameters encode with exact Soroban XDR types (8.331208ms)
+✔ client terms reject invalid mode, sums and malformed integer strings (0.402334ms)
+✔ funds: unpaid, split pending, terminal pending and full withdrawal conserve integer units (1.565958ms)
+✔ payments use exact role-specific amounts across mixed developer/client/resolver projects (1.852ms)
+✔ unavailable, malformed, wrong-asset and inconsistent ledgers produce partial coverage, not zero projects (0.589458ms)
+✔ unrelated wallets and unauthenticated reads never expose personal amounts or withdrawal targets (0.972042ms)
+✔ duplicate indexed projects are excluded instead of being counted twice (0.246666ms)
+✔ pending funds remain withdrawable for active, disputed, completed and terminated projects (1.083584ms)
+✔ summary math retains smallest units beyond Number precision and never adds escrow to personal availability (0.7015ms)
+✔ activity uses indexed receipts, deduplicates per project and excludes invalid references (1.152625ms)
+✔ missing activity is independent of valid balances; payments route remains a workspace route (0.930667ms)
+✔ malformed activity and unknown status never fabricate history or break valid balance reads (1.732416ms)
+✔ project drafts persist multiple projects and isolate fixed wallet identities (3.438917ms)
+✔ draft stale-tab writes, deleted records and malformed storage never silently replace source (1.385167ms)
+✔ storage failures leave transaction recovery keys and original drafts untouched (0.334875ms)
+✔ legacy draft import and explicit local adoption create separate copies without deleting originals (0.350333ms)
+✔ publication locks drafts, retains unknown receipts and only releases the matching attempt (0.878083ms)
+✔ confirmed publication retains project link and cannot be unlocked by a late failure (0.656958ms)
+✔ templates have valid structure, independent copies and require user-set positive prices (0.771167ms)
+✔ final terms preserve full escrow, exact amounts, fixed roles and both time modes (4.00175ms)
+✔ final terms reject missing/duplicate roles, fractional seconds, overflow and invalid time ranges (1.195ms)
+✔ publication metadata is optional, deploy-only and keeps older transaction journals valid (0.481375ms)
+✔ public evidence maps every checkpoint to its receipt, source and execution level (2.797917ms)
+✔ legacy pending migrates atomically; malformed records stay quarantined without permitting funds (1.38675ms)
+✔ storage read/write/delete failure blocks funds and never submits or silently discards pending (0.24225ms)
+✔ SUCCESS persists a repair task before releasing pending; failed sync survives reload and login change (0.348209ms)
+✔ partial association retries only unfinished work; history errors retain tasks and independent pending is allowed (0.381916ms)
+✔ unknown journal versions remain untouched; write failure during confirmation preserves a recoverable identity (0.141959ms)
+✔ a concurrent tab cannot overwrite a journal, and disappearing storage cannot clear an unknown transaction (0.115375ms)
+✔ late duplicate confirmation or failure cannot clear a newer pending transaction (0.108875ms)
+✔ a disappeared known SUCCESS-only queue can restore its exact export without inventing a pending transaction (0.124209ms)
+✔ canonical cross-runtime fixture, normalization and integer precision (8.559375ms)
+✔ workspace delivery and termination boundary follows inclusive cutoff and exclusive overdue (1.036583ms)
+✔ workspace review deadline hands eligibility from client to developer exactly once (0.117542ms)
+✔ workspace offer expiry is derived and withdrawn offers never suggest payment (0.132375ms)
+✔ workspace withdrawals remain independent of stage status and current task (0.213291ms)
+✔ only fixed resolver receives a dispute task; unrelated wallets receive no tasks or amounts (0.391166ms)
+✔ same wallet has a project-specific role, not a global role selection (0.102583ms)
+✔ canonical project tabs and legacy links resolve without treating new as a contract (0.303166ms)
+ℹ tests 55
+ℹ suites 0
+ℹ pass 55
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2213.087458

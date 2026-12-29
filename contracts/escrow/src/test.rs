@@ -39,6 +39,23 @@ impl T {
 #[test] fn missing_and_wrong_authorization(){let t=T::new(1);assert!(t.c().try_fund(&t.cfg.terms_hash).is_err());t.auth(&t.cfg.provider,"fund",(t.cfg.terms_hash.clone(),).into_val(&t.e));assert!(t.c().try_fund(&t.cfg.terms_hash).is_err());t.e.set_auths(&[]);t.fund();assert!(t.c().try_submit_delivery(&t.cfg.terms_hash).is_err());t.auth(&t.cfg.client,"submit_delivery",(t.cfg.terms_hash.clone(),).into_val(&t.e));assert!(t.c().try_submit_delivery(&t.cfg.terms_hash).is_err());t.e.set_auths(&[]);t.submit();assert!(t.c().try_approve().is_err());assert!(t.c().try_settle_after_review().is_err());assert!(t.c().try_raise_dispute(&t.cfg.client,&t.cfg.terms_hash).is_err());assert!(t.c().try_terminate_overdue().is_err());t.dispute(&t.cfg.provider);assert!(t.c().try_resolve_dispute(&50,&t.cfg.terms_hash).is_err());t.auth(&t.cfg.client,"resolve_dispute",(50i128,t.cfg.terms_hash.clone()).into_val(&t.e));assert!(t.c().try_resolve_dispute(&50,&t.cfg.terms_hash).is_err());t.check();}
 #[test] fn offer_hash_expiry_withdrawal_and_repeat(){for delta in [0,1]{let t=T::new(1);t.at(2000+delta);if delta==0{t.fund();t.auth(&t.cfg.client,"fund",(t.cfg.terms_hash.clone(),).into_val(&t.e));assert!(t.c().try_fund(&t.cfg.terms_hash).is_err());t.e.set_auths(&[]);t.submit();t.at(2001);t.approve();assert_eq!(t.c().get_order().status,Status::Completed);}else{t.e.mock_all_auths();assert!(t.c().try_fund(&t.cfg.terms_hash).is_err());}t.check();}let t=T::new(1);t.e.mock_all_auths();assert!(t.c().try_fund(&BytesN::from_array(&t.e,&[9;32])).is_err());t.e.set_auths(&[]);assert!(t.c().try_withdraw_offer().is_err());t.auth(&t.cfg.provider,"withdraw_offer",().into_val(&t.e));t.c().withdraw_offer();t.e.mock_all_auths();assert!(t.c().try_fund(&t.cfg.terms_hash).is_err());t.check();}
 #[test] fn allocation_bounds_and_state_race(){let t=T::new(1);t.fund();t.dispute(&t.cfg.provider);for amount in [-1i128,101]{t.auth(&t.cfg.resolver,"resolve_dispute",(amount,t.cfg.terms_hash.clone()).into_val(&t.e));assert!(t.c().try_resolve_dispute(&amount,&t.cfg.terms_hash).is_err());t.check();}let t=T::new(1);t.fund();t.submit();t.approve();t.e.mock_all_auths();assert!(t.c().try_raise_dispute(&t.cfg.client,&t.cfg.terms_hash).is_err());assert!(t.c().try_approve().is_err());t.check();}
+#[test] fn overdue_dispute_execution_order_and_no_automatic_resolution(){
+ // Existing policy: a late, unsubmitted stage can still be disputed.
+ let t=T::new(3);t.fund();t.submit();t.approve();t.at(1151);
+ t.dispute(&t.cfg.provider);
+ t.auth(&t.cfg.client,"terminate_overdue",().into_val(&t.e));
+ assert!(t.c().try_terminate_overdue().is_err());
+ t.at(1000000);
+ let o=t.c().get_order();assert_eq!(o.status,Status::Disputed);
+ assert_eq!(o.locked,200);assert_eq!(o.provider_pending,100);t.check();
+ // Opposite execution order: successful termination prevents a later dispute.
+ let t=T::new(3);t.fund();t.submit();t.approve();t.at(1151);
+ t.auth(&t.cfg.client,"terminate_overdue",().into_val(&t.e));t.c().terminate_overdue();
+ t.auth(&t.cfg.provider,"raise_dispute",(t.cfg.provider.clone(),t.cfg.terms_hash.clone()).into_val(&t.e));
+ assert!(t.c().try_raise_dispute(&t.cfg.provider,&t.cfg.terms_hash).is_err());
+ let o=t.c().get_order();assert_eq!(o.status,Status::Terminated);
+ assert_eq!(o.provider_pending,100);assert_eq!(o.client_pending,200);t.check();
+}
 #[test] fn failed_withdrawal_rolls_back_and_retries(){
  let t=T::new(2);t.fund();t.dispute(&t.cfg.client);
  t.auth(&t.cfg.resolver,"resolve_dispute",(40i128,t.cfg.terms_hash.clone()).into_val(&t.e));t.c().resolve_dispute(&40,&t.cfg.terms_hash);t.check();

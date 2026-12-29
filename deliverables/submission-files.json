@@ -1,0 +1,643 @@
+{
+  "created_at": "2026-12-29T07:41:05.757Z",
+  "base_commit": "583d889dee855634d213d9a156201c53e150b510",
+  "action": "Review inventory only; no staging, commit or push",
+  "files": [
+    {
+      "path": "DESIGN.md",
+      "status": "A ",
+      "group": "design",
+      "recommendation": "include"
+    },
+    {
+      "path": "README.md",
+      "status": "M ",
+      "group": "documentation",
+      "recommendation": "include"
+    },
+    {
+      "path": "contracts/escrow/src/test.rs",
+      "status": "M ",
+      "group": "implementation and tests",
+      "recommendation": "include"
+    },
+    {
+      "path": "deliverables/browser-results.json",
+      "status": "A ",
+      "group": "delivery artifacts",
+      "recommendation": "include"
+    },
+    {
+      "path": "deliverables/bundle-report.json",
+      "status": "A ",
+      "group": "delivery artifacts",
+      "recommendation": "include"
+    },
+    {
+      "path": "deliverables/clean-install.json",
+      "status": "A ",
+      "group": "delivery artifacts",
+      "recommendation": "include"
+    },
+    {
+      "path": "deliverables/historical-preservation.json",
+      "status": "A ",
+      "group": "delivery artifacts",
+      "recommendation": "include"
+    },
+    {
+      "path": "deliverables/logs/clean-install.txt",
+      "status": "A ",
+      "group": "delivery artifacts",
+      "recommendation": "include"
+    },
+    {
+      "path": "deliverables/logs/clean-service-tests.txt",
+      "status": "A ",
+      "group": "delivery artifacts",
+      "recommendation": "include"
+    },
+    {
+      "path": "deliverables/logs/clean-startup.txt",
+      "status": "A ",
+      "group": "delivery artifacts",
+      "recommendation": "include"
+    },
+    {
+      "path": "deliverables/logs/clean-web-build.txt",
+      "status": "A ",
+      "group": "delivery artifacts",
+      "recommendation": "include"
+    },
+    {
+      "path": "deliverables/logs/contract-tests.txt",
+      "status": "AM",
+      "group": "delivery artifacts",
+      "recommendation": "include"
+    },
+    {
+      "path": "deliverables/logs/diff-check.txt",
+      "status": "AM",
+      "group": "delivery artifacts",
+      "recommendation": "include"
+    },
+    {
+      "path": "deliverables/logs/service-tests.txt",
+      "status": "A ",
+      "group": "delivery artifacts",
+      "recommendation": "include"
+    },
+    {
+      "path": "deliverables/logs/web-build.txt",
+      "status": "A ",
+      "group": "delivery artifacts",
+      "recommendation": "include"
+    },
+    {
+      "path": "deliverables/manifest.json",
+      "status": "A ",
+      "group": "delivery artifacts",
+      "recommendation": "include"
+    },
+    {
+      "path": "deliverables/submission-files.json",
+      "status": "A ",
+      "group": "delivery artifacts",
+      "recommendation": "include"
+    },
+    {
+      "path": "deliverables/submission-files.md",
+      "status": "A ",
+      "group": "delivery artifacts",
+      "recommendation": "include"
+    },
+    {
+      "path": "deliverables/testnet-evidence-index.md",
+      "status": "A ",
+      "group": "delivery artifacts",
+      "recommendation": "include"
+    },
+    {
+      "path": "deliverables/verification.json",
+      "status": "A ",
+      "group": "delivery artifacts",
+      "recommendation": "include"
+    },
+    {
+      "path": "docs/README.md",
+      "status": "A ",
+      "group": "documentation",
+      "recommendation": "include"
+    },
+    {
+      "path": "docs/architecture.md",
+      "status": "M ",
+      "group": "documentation",
+      "recommendation": "include"
+    },
+    {
+      "path": "docs/browser-handoff.zh-CN.md",
+      "status": "M ",
+      "group": "documentation",
+      "recommendation": "include"
+    },
+    {
+      "path": "docs/browser-verification.md",
+      "status": "M ",
+      "group": "documentation",
+      "recommendation": "include"
+    },
+    {
+      "path": "docs/clean-install-verification.md",
+      "status": "A ",
+      "group": "documentation",
+      "recommendation": "include"
+    },
+    {
+      "path": "docs/creation-verification.md",
+      "status": "A ",
+      "group": "documentation",
+      "recommendation": "include"
+    },
+    {
+      "path": "docs/decisions.md",
+      "status": "M ",
+      "group": "documentation",
+      "recommendation": "include"
+    },
+    {
+      "path": "docs/demo-script.zh-CN.md",
+      "status": "A ",
+      "group": "documentation",
+      "recommendation": "include"
+    },
+    {
+      "path": "docs/demo.md",
+      "status": "M ",
+      "group": "documentation",
+      "recommendation": "include"
+    },
+    {
+      "path": "docs/hackathon-review-chain.json",
+      "status": "A ",
+      "group": "documentation",
+      "recommendation": "include"
+    },
+    {
+      "path": "docs/known-limitations.md",
+      "status": "M ",
+      "group": "documentation",
+      "recommendation": "include"
+    },
+    {
+      "path": "docs/operations.md",
+      "status": "M ",
+      "group": "documentation",
+      "recommendation": "include"
+    },
+    {
+      "path": "docs/payments-verification.md",
+      "status": "A ",
+      "group": "documentation",
+      "recommendation": "include"
+    },
+    {
+      "path": "docs/reliability-verification.md",
+      "status": "A ",
+      "group": "documentation",
+      "recommendation": "include"
+    },
+    {
+      "path": "docs/verification-index.md",
+      "status": "A ",
+      "group": "documentation",
+      "recommendation": "include"
+    },
+    {
+      "path": "docs/wallet-and-lifecycle-review.zh-CN.md",
+      "status": "A ",
+      "group": "documentation",
+      "recommendation": "include"
+    },
+    {
+      "path": "docs/wallet-lifecycle-browser-results.json",
+      "status": "A ",
+      "group": "documentation",
+      "recommendation": "include"
+    },
+    {
+      "path": "docs/workspace-verification.md",
+      "status": "A ",
+      "group": "documentation",
+      "recommendation": "include"
+    },
+    {
+      "path": "package.json",
+      "status": "M ",
+      "group": "implementation and tests",
+      "recommendation": "include"
+    },
+    {
+      "path": "scripts/client-bundle.ts",
+      "status": "A ",
+      "group": "implementation and tests",
+      "recommendation": "include"
+    },
+    {
+      "path": "scripts/public-evidence.ts",
+      "status": "A ",
+      "group": "implementation and tests",
+      "recommendation": "include"
+    },
+    {
+      "path": "scripts/reliability-browser.mjs",
+      "status": "A ",
+      "group": "implementation and tests",
+      "recommendation": "include"
+    },
+    {
+      "path": "scripts/report.ts",
+      "status": "M ",
+      "group": "implementation and tests",
+      "recommendation": "include"
+    },
+    {
+      "path": "scripts/source-manifest.ts",
+      "status": "M ",
+      "group": "implementation and tests",
+      "recommendation": "include"
+    },
+    {
+      "path": "scripts/verify-delivery.ts",
+      "status": "A ",
+      "group": "implementation and tests",
+      "recommendation": "include"
+    },
+    {
+      "path": "server/index.ts",
+      "status": "M ",
+      "group": "implementation and tests",
+      "recommendation": "include"
+    },
+    {
+      "path": "server/recovery.test.ts",
+      "status": "A ",
+      "group": "implementation and tests",
+      "recommendation": "include"
+    },
+    {
+      "path": "server/recovery.ts",
+      "status": "A ",
+      "group": "implementation and tests",
+      "recommendation": "include"
+    },
+    {
+      "path": "server/store.test.ts",
+      "status": "M ",
+      "group": "implementation and tests",
+      "recommendation": "include"
+    },
+    {
+      "path": "server/store.ts",
+      "status": "M ",
+      "group": "implementation and tests",
+      "recommendation": "include"
+    },
+    {
+      "path": "shared/amounts.ts",
+      "status": "A ",
+      "group": "implementation and tests",
+      "recommendation": "include"
+    },
+    {
+      "path": "shared/api-client.test.ts",
+      "status": "A ",
+      "group": "implementation and tests",
+      "recommendation": "include"
+    },
+    {
+      "path": "shared/chain.ts",
+      "status": "M ",
+      "group": "implementation and tests",
+      "recommendation": "include"
+    },
+    {
+      "path": "shared/client-bundle.test.ts",
+      "status": "A ",
+      "group": "implementation and tests",
+      "recommendation": "include"
+    },
+    {
+      "path": "shared/delivery.test.ts",
+      "status": "A ",
+      "group": "implementation and tests",
+      "recommendation": "include"
+    },
+    {
+      "path": "shared/delivery.ts",
+      "status": "A ",
+      "group": "implementation and tests",
+      "recommendation": "include"
+    },
+    {
+      "path": "shared/funds.test.ts",
+      "status": "A ",
+      "group": "implementation and tests",
+      "recommendation": "include"
+    },
+    {
+      "path": "shared/funds.ts",
+      "status": "A ",
+      "group": "implementation and tests",
+      "recommendation": "include"
+    },
+    {
+      "path": "shared/network.ts",
+      "status": "A ",
+      "group": "implementation and tests",
+      "recommendation": "include"
+    },
+    {
+      "path": "shared/payments.test.ts",
+      "status": "A ",
+      "group": "implementation and tests",
+      "recommendation": "include"
+    },
+    {
+      "path": "shared/payments.ts",
+      "status": "A ",
+      "group": "implementation and tests",
+      "recommendation": "include"
+    },
+    {
+      "path": "shared/project-drafts.test.ts",
+      "status": "A ",
+      "group": "implementation and tests",
+      "recommendation": "include"
+    },
+    {
+      "path": "shared/project-drafts.ts",
+      "status": "A ",
+      "group": "implementation and tests",
+      "recommendation": "include"
+    },
+    {
+      "path": "shared/project-templates.ts",
+      "status": "A ",
+      "group": "implementation and tests",
+      "recommendation": "include"
+    },
+    {
+      "path": "shared/project-terms.ts",
+      "status": "A ",
+      "group": "implementation and tests",
+      "recommendation": "include"
+    },
+    {
+      "path": "shared/public-evidence.test.ts",
+      "status": "A ",
+      "group": "implementation and tests",
+      "recommendation": "include"
+    },
+    {
+      "path": "shared/public-evidence.ts",
+      "status": "A ",
+      "group": "implementation and tests",
+      "recommendation": "include"
+    },
+    {
+      "path": "shared/recovery.test.ts",
+      "status": "A ",
+      "group": "implementation and tests",
+      "recommendation": "include"
+    },
+    {
+      "path": "shared/snapshot.ts",
+      "status": "M ",
+      "group": "implementation and tests",
+      "recommendation": "include"
+    },
+    {
+      "path": "shared/workspace.test.ts",
+      "status": "A ",
+      "group": "implementation and tests",
+      "recommendation": "include"
+    },
+    {
+      "path": "shared/workspace.ts",
+      "status": "A ",
+      "group": "implementation and tests",
+      "recommendation": "include"
+    },
+    {
+      "path": "web/src/components/Agreement.tsx",
+      "status": "A ",
+      "group": "implementation and tests",
+      "recommendation": "include"
+    },
+    {
+      "path": "web/src/components/DraftShelf.tsx",
+      "status": "A ",
+      "group": "implementation and tests",
+      "recommendation": "include"
+    },
+    {
+      "path": "web/src/components/ErrorBoundary.tsx",
+      "status": "A ",
+      "group": "implementation and tests",
+      "recommendation": "include"
+    },
+    {
+      "path": "web/src/components/FundsFlow.tsx",
+      "status": "A ",
+      "group": "implementation and tests",
+      "recommendation": "include"
+    },
+    {
+      "path": "web/src/components/OpenProject.tsx",
+      "status": "A ",
+      "group": "implementation and tests",
+      "recommendation": "include"
+    },
+    {
+      "path": "web/src/components/PublicCommon.tsx",
+      "status": "A ",
+      "group": "implementation and tests",
+      "recommendation": "include"
+    },
+    {
+      "path": "web/src/components/RecoveryPanel.tsx",
+      "status": "A ",
+      "group": "implementation and tests",
+      "recommendation": "include"
+    },
+    {
+      "path": "web/src/components/TemplatePicker.tsx",
+      "status": "A ",
+      "group": "implementation and tests",
+      "recommendation": "include"
+    },
+    {
+      "path": "web/src/components/WalletMenu.tsx",
+      "status": "A ",
+      "group": "implementation and tests",
+      "recommendation": "include"
+    },
+    {
+      "path": "web/src/data/public-evidence.json",
+      "status": "A ",
+      "group": "implementation and tests",
+      "recommendation": "include"
+    },
+    {
+      "path": "web/src/lib/api.ts",
+      "status": "A ",
+      "group": "implementation and tests",
+      "recommendation": "include"
+    },
+    {
+      "path": "web/src/lib/config.ts",
+      "status": "A ",
+      "group": "implementation and tests",
+      "recommendation": "include"
+    },
+    {
+      "path": "web/src/lib/drafts.ts",
+      "status": "A ",
+      "group": "implementation and tests",
+      "recommendation": "include"
+    },
+    {
+      "path": "web/src/lib/format.ts",
+      "status": "A ",
+      "group": "implementation and tests",
+      "recommendation": "include"
+    },
+    {
+      "path": "web/src/lib/order-context.ts",
+      "status": "A ",
+      "group": "implementation and tests",
+      "recommendation": "include"
+    },
+    {
+      "path": "web/src/lib/recovery.ts",
+      "status": "A ",
+      "group": "implementation and tests",
+      "recommendation": "include"
+    },
+    {
+      "path": "web/src/lib/use-projects.ts",
+      "status": "A ",
+      "group": "implementation and tests",
+      "recommendation": "include"
+    },
+    {
+      "path": "web/src/lib/wallet.ts",
+      "status": "A ",
+      "group": "implementation and tests",
+      "recommendation": "include"
+    },
+    {
+      "path": "web/src/main.tsx",
+      "status": "M ",
+      "group": "implementation and tests",
+      "recommendation": "include"
+    },
+    {
+      "path": "web/src/navigation.ts",
+      "status": "A ",
+      "group": "implementation and tests",
+      "recommendation": "include"
+    },
+    {
+      "path": "web/src/pages/Create.tsx",
+      "status": "A ",
+      "group": "implementation and tests",
+      "recommendation": "include"
+    },
+    {
+      "path": "web/src/pages/Demo.tsx",
+      "status": "A ",
+      "group": "implementation and tests",
+      "recommendation": "include"
+    },
+    {
+      "path": "web/src/pages/Drafts.tsx",
+      "status": "A ",
+      "group": "implementation and tests",
+      "recommendation": "include"
+    },
+    {
+      "path": "web/src/pages/Home.tsx",
+      "status": "A ",
+      "group": "implementation and tests",
+      "recommendation": "include"
+    },
+    {
+      "path": "web/src/pages/Order.tsx",
+      "status": "A ",
+      "group": "implementation and tests",
+      "recommendation": "include"
+    },
+    {
+      "path": "web/src/pages/Overview.tsx",
+      "status": "A ",
+      "group": "implementation and tests",
+      "recommendation": "include"
+    },
+    {
+      "path": "web/src/pages/Payments.tsx",
+      "status": "A ",
+      "group": "implementation and tests",
+      "recommendation": "include"
+    },
+    {
+      "path": "web/src/pages/Projects.tsx",
+      "status": "A ",
+      "group": "implementation and tests",
+      "recommendation": "include"
+    },
+    {
+      "path": "web/src/pages/Published.tsx",
+      "status": "A ",
+      "group": "implementation and tests",
+      "recommendation": "include"
+    },
+    {
+      "path": "web/src/pages/Templates.tsx",
+      "status": "A ",
+      "group": "implementation and tests",
+      "recommendation": "include"
+    },
+    {
+      "path": "web/src/pages/Verify.tsx",
+      "status": "A ",
+      "group": "implementation and tests",
+      "recommendation": "include"
+    },
+    {
+      "path": "web/src/routes.ts",
+      "status": "A ",
+      "group": "implementation and tests",
+      "recommendation": "include"
+    },
+    {
+      "path": "web/src/style.css",
+      "status": "M ",
+      "group": "implementation and tests",
+      "recommendation": "include"
+    },
+    {
+      "path": "web/src/vite-env.d.ts",
+      "status": "A ",
+      "group": "implementation and tests",
+      "recommendation": "include"
+    },
+    {
+      "path": "web/vite.config.ts",
+      "status": "M ",
+      "group": "implementation and tests",
+      "recommendation": "include"
+    }
+  ]
+}

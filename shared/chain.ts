@@ -2,7 +2,6 @@ import { availableXlm, requireAvailableFee } from "./fees.ts";
 import {
   Address,
   Contract,
-  Networks,
   Operation,
   TransactionBuilder,
   rpc,
@@ -13,8 +12,8 @@ import {
 } from "@stellar/stellar-sdk";
 import { Buffer } from "buffer";
 import type { Terms } from "./snapshot.ts";
-export const NETWORK = Networks.TESTNET;
-export const RPC = "https://soroban-testnet.stellar.org";
+import { NETWORK, RPC } from "./network.ts";
+export { NETWORK, RPC, state } from "./network.ts";
 export const server = new rpc.Server(RPC);
 export const addr = (s: string) => new Address(s).toScVal();
 export const bytes = (s: string) => sc(Buffer.from(s, "hex"));
@@ -56,7 +55,6 @@ export function json(value: any): any {
     );
   return value;
 }
-export const state = (o: any): string => (Array.isArray(o) ? o[0] : o);
 export function call(id: string, method: string, args: xdr.ScVal[] = []) {
   return new Contract(id).call(method, ...args);
 }

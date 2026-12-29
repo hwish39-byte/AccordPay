@@ -2,6 +2,26 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { Keypair } from "@stellar/stellar-sdk";
 import { Store } from "./store.ts";
+test("logout revokes only the presented session and is idempotent", () => {
+  const s = new Store(":memory:"),
+    k = Keypair.random();
+  const signIn = () => {
+    const c = s.challenge(k.publicKey());
+    return s.login(
+      c.nonce,
+      Buffer.from(k.signMessage(c.message)).toString("base64"),
+    ).token;
+  };
+  const first = signIn(),
+    second = signIn();
+  s.logout(first);
+  assert.throws(() => s.session(first), /login required/);
+  assert.equal(s.session(second), k.publicKey());
+  s.logout(first);
+  s.logout("");
+  assert.equal(s.session(second), k.publicKey());
+  s.db.close();
+});
 test("one-use expiring wallet challenge, address binding and session", () => {
   const s = new Store(":memory:"),
     k = Keypair.random(),

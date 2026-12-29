@@ -1,0 +1,29 @@
+{
+  "checkedAt": "2026-12-28T18:02:31.171Z",
+  "mode": "isolated production UI; all API and wallet responses are fixtures",
+  "results": [
+    "Public routes: no API or wallet/chain requests; API 503 does not affect browsing; desktop/mobile pass",
+    "Corrupt JSON, unknown metadata and denied storage: public demo renders; originals retained; no submission",
+    "Configuration: 503, non-JSON, connection failure and retry recovery without document reload",
+    "Stalled configuration request times out in the browser and recovers by local retry",
+    "Consent resets across orders and wallet changes; no stale acceptance",
+    "Late old-order response is cancelled and cannot replace the current verified agreement",
+    "Drafts: same-context refresh/rejection preserve content; order/type/stage/wallet isolated; fixture success clears only its own draft",
+    "SUCCESS -> retained repair queue; reload/logout/wrong wallet safe; partial sync skips completed steps; discovery recovery retains document/session; no signatures/submission",
+    "Workspace: API-free welcome; role-specific delivery/review/funding/resolver tasks; independent withdrawals; canonical portal tabs retain session/drafts; partial reads and index outage recover; desktop overview/portal have no overflow; zero submissions",
+    "Workspace recovery: initial index outage and all-project read failures are not empty states; retry and accessible project-list navigation work on desktop; withdrawal deep links and browser history retain document context",
+    "Creation: template -> local draft -> reload -> explicit wallet adoption -> fixed preview -> rejected signature retains draft -> confirmed publication -> refresh-safe sharing links; exact full escrow; published draft duplication/deletion affect only local records",
+    "Draft storage: stale-tab changes cannot overwrite saved content; unsaved edits survive quota failures and retry; reload restores the saved step; malformed originals remain untouched; no transactions",
+    "Publication recovery: wallet-scoped drafts and consent isolation; five-minute final-preview expiry; unknown result locks across reload; original receipt recovery reaches share page without redeploying even if index repair fails",
+    "Funds: exact mixed developer/client totals; filters preserve total scope; indexed activity and unavailable receipts do not change balances; signature refusal preserves funds; changed balance requires renewed review; single-project service and terminal-refund withdrawals use existing method/id only",
+    "Funds coverage: initial index outage, partial reads, wrong asset and all-unavailable reads are not zero balances; missing activity does not hide valid balances; wallet switch removes prior confirmation; resolver cannot withdraw participant funds",
+    "Withdrawal recovery: unknown receipt survives reload and blocks subsequent signing; original transaction confirmation updates chain-read balances; activity indexing failure is repaired without resending or signing again",
+    "Withdrawal failure: verified failed receipt preserves the original balance, clears only its pending identity and requires renewed review before any retry",
+    "Wallet menu: full address/copy, Escape/outside close, sign out clears private drafts and access, retains project drafts, revokes only current session; switch explains extension account selection",
+    "Logout service failure: immediate local sign-out, explicit revocation uncertainty, original pending transaction and recovery journal retained without resubmission",
+    "Lifecycle desktop characterization: exact review/delivery boundaries, role-specific actions, no automatic settlement, overdue dispute still permitted, disputed actions frozen and resolver allocation bounded; unreadable-delivery approval remains a documented gap"
+  ],
+  "pageErrors": [],
+  "blockedExternalRequests": 34,
+  "realTransactions": 0
+}

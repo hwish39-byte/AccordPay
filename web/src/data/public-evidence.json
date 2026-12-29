@@ -1,0 +1,592 @@
+{
+  "deployment": {
+    "network": "Test SDF Network ; September 2015",
+    "token": "CAZCQ7QUED6CPSJFQZJFMK3LAREJGYJUXNSTBOK3CHIVMSGOBVCCO7WD",
+    "issuer": "GDYNWCSW42H7SYXBDZLDGNS7FVW2GHRGLTFAEFTGITWEA3YNOVOR7DAA",
+    "wasm_hash": "3245ea9f590a4fdaee8c9681aa7d50836b2fbfc3f854fac7287b28d3d5149133",
+    "source_hash": "6b2794b10cbaf71885bb0856c71f5e6ff47f564e03863552fada289f44f58bde",
+    "built_at": "2026-12-26T14:18:26.422Z",
+    "wasm_upload_tx": "f6914f1d641d1cf214ebf2d422dba5db01fecde93816857ddebe690f0a287d78"
+  },
+  "archiveCapturedAt": "2026-12-27T08:59:01.777Z",
+  "auditAt": "2026-12-26T14:30:49.754Z",
+  "paths": [
+    {
+      "id": "normal",
+      "title": "Normal · two milestones",
+      "contract": "CDOGCDWHH7PZRGYLGWAGBNXCEFLDEQYPLSKN77TOH37QBRAIFCUYUVYS",
+      "source": "evidence/testnet.json",
+      "browser": false,
+      "complete": true,
+      "checkpoints": [
+        {
+          "label": "Published",
+          "at": "2026-12-26T14:22:47.653Z",
+          "tx": "a02bda452f14485a939e2390949e104a7c940a12e314b545e50a07d9032d3c73",
+          "actor": "provider",
+          "funds": {
+            "deposited": "0",
+            "locked": "0",
+            "provider_pending": "0",
+            "client_pending": "0",
+            "provider_withdrawn": "0",
+            "client_withdrawn": "0"
+          },
+          "status": "Published",
+          "stage": 1,
+          "phase": "Pending"
+        },
+        {
+          "label": "fund",
+          "at": "2026-12-26T14:22:52.296Z",
+          "tx": "1481a179d96230d56b1307a70384bbd7b0abecc3f400f52a544c6fabf89c7573",
+          "actor": "client",
+          "funds": {
+            "deposited": "200000000",
+            "locked": "200000000",
+            "provider_pending": "0",
+            "client_pending": "0",
+            "provider_withdrawn": "0",
+            "client_withdrawn": "0"
+          },
+          "status": "Active",
+          "stage": 1,
+          "phase": "Active"
+        },
+        {
+          "label": "submit_delivery",
+          "at": "2026-12-26T14:22:58.269Z",
+          "tx": "bd409cb70c23e557490456e41799fbff83014f3b8df411061f27e545f7d0d8c0",
+          "actor": "provider",
+          "funds": {
+            "deposited": "200000000",
+            "locked": "200000000",
+            "provider_pending": "0",
+            "client_pending": "0",
+            "provider_withdrawn": "0",
+            "client_withdrawn": "0"
+          },
+          "status": "Active",
+          "stage": 1,
+          "phase": "Submitted"
+        },
+        {
+          "label": "approve",
+          "at": "2026-12-26T14:23:03.147Z",
+          "tx": "a36f58fc17c85e9fdb408d48362dd8f5d41070e51f224dc4c896182f542ae2c1",
+          "actor": "client",
+          "funds": {
+            "deposited": "200000000",
+            "locked": "100000000",
+            "provider_pending": "100000000",
+            "client_pending": "0",
+            "provider_withdrawn": "0",
+            "client_withdrawn": "0"
+          },
+          "status": "Active",
+          "stage": 2,
+          "phase": "Active"
+        },
+        {
+          "label": "submit_delivery",
+          "at": "2026-12-26T14:23:08.046Z",
+          "tx": "05daa9337d93b239742f512d22f68d3c4b10a9da7655756f1691ea0ff286ff21",
+          "actor": "provider",
+          "funds": {
+            "deposited": "200000000",
+            "locked": "100000000",
+            "provider_pending": "100000000",
+            "client_pending": "0",
+            "provider_withdrawn": "0",
+            "client_withdrawn": "0"
+          },
+          "status": "Active",
+          "stage": 2,
+          "phase": "Submitted"
+        },
+        {
+          "label": "approve",
+          "at": "2026-12-26T14:23:12.689Z",
+          "tx": "27e779f87d11517650accde4e20b0555d3e975275a37230c6f5072fe967f1324",
+          "actor": "client",
+          "funds": {
+            "deposited": "200000000",
+            "locked": "0",
+            "provider_pending": "200000000",
+            "client_pending": "0",
+            "provider_withdrawn": "0",
+            "client_withdrawn": "0"
+          },
+          "status": "Completed",
+          "stage": 2,
+          "phase": "Settled"
+        },
+        {
+          "label": "withdraw",
+          "at": "2026-12-26T14:23:17.351Z",
+          "tx": "9b2c9f6959fb8ed661962c92aa20746850ac6f68f4cac3f90e82fe5e19f8aa9b",
+          "actor": "provider",
+          "funds": {
+            "deposited": "200000000",
+            "locked": "0",
+            "provider_pending": "0",
+            "client_pending": "0",
+            "provider_withdrawn": "200000000",
+            "client_withdrawn": "0"
+          },
+          "status": "Completed",
+          "stage": 2,
+          "phase": "Settled"
+        }
+      ]
+    },
+    {
+      "id": "review-timeout",
+      "title": "Review timeout",
+      "contract": "CDEABP2LLR23V56UJZ46KL6EQCNZXDZZFLB7ZZRZMWXAVGFOZVT377OH",
+      "source": "evidence/testnet.json",
+      "browser": false,
+      "complete": true,
+      "checkpoints": [
+        {
+          "label": "Published",
+          "at": "2026-12-26T14:23:22.047Z",
+          "tx": "c55314edb848f5458ce913318289e1ca14b053505d5a5b4d076f70912c187dd6",
+          "actor": "provider",
+          "funds": {
+            "deposited": "0",
+            "locked": "0",
+            "provider_pending": "0",
+            "client_pending": "0",
+            "provider_withdrawn": "0",
+            "client_withdrawn": "0"
+          },
+          "status": "Published",
+          "stage": 1,
+          "phase": "Pending"
+        },
+        {
+          "label": "fund",
+          "at": "2026-12-26T14:23:28.710Z",
+          "tx": "a3530c9b7a07461e27bd45ec638cd95706775b76a27c3822c3b47a73b598bcae",
+          "actor": "client",
+          "funds": {
+            "deposited": "100000000",
+            "locked": "100000000",
+            "provider_pending": "0",
+            "client_pending": "0",
+            "provider_withdrawn": "0",
+            "client_withdrawn": "0"
+          },
+          "status": "Active",
+          "stage": 1,
+          "phase": "Active"
+        },
+        {
+          "label": "submit_delivery",
+          "at": "2026-12-26T14:23:33.227Z",
+          "tx": "a73504894114c58401b62a238f346f576b1781072f1d5560bddc0b289aec9618",
+          "actor": "provider",
+          "funds": {
+            "deposited": "100000000",
+            "locked": "100000000",
+            "provider_pending": "0",
+            "client_pending": "0",
+            "provider_withdrawn": "0",
+            "client_withdrawn": "0"
+          },
+          "status": "Active",
+          "stage": 1,
+          "phase": "Submitted"
+        },
+        {
+          "label": "settle_after_review",
+          "at": "2026-12-26T14:24:37.069Z",
+          "tx": "f00394d3bdb583c9f87c12a4c531901409f3133d5448fe6bb7f4fbd846c94b35",
+          "actor": "provider",
+          "funds": {
+            "deposited": "100000000",
+            "locked": "0",
+            "provider_pending": "100000000",
+            "client_pending": "0",
+            "provider_withdrawn": "0",
+            "client_withdrawn": "0"
+          },
+          "status": "Completed",
+          "stage": 1,
+          "phase": "Settled"
+        },
+        {
+          "label": "withdraw",
+          "at": "2026-12-26T14:24:43.467Z",
+          "tx": "cbddb45d82a145aca675ee2c70eeaef46ac91a6782b97e11a17291740d2af105",
+          "actor": "provider",
+          "funds": {
+            "deposited": "100000000",
+            "locked": "0",
+            "provider_pending": "0",
+            "client_pending": "0",
+            "provider_withdrawn": "100000000",
+            "client_withdrawn": "0"
+          },
+          "status": "Completed",
+          "stage": 1,
+          "phase": "Settled"
+        }
+      ]
+    },
+    {
+      "id": "delivery-overdue",
+      "title": "Delivery overdue",
+      "contract": "CD4JJ3DP2JT4D34REJOBBTEM2Q6LOID7F5EDGRAVEZSTJUTEZTJNV7YY",
+      "source": "evidence/testnet.json",
+      "browser": false,
+      "complete": true,
+      "checkpoints": [
+        {
+          "label": "Published",
+          "at": "2026-12-26T14:24:48.551Z",
+          "tx": "05ff37ee88f3ebda168c5bdd201140b1ee8edb7dc8944d86386b60a52c5aa7fa",
+          "actor": "provider",
+          "funds": {
+            "deposited": "0",
+            "locked": "0",
+            "provider_pending": "0",
+            "client_pending": "0",
+            "provider_withdrawn": "0",
+            "client_withdrawn": "0"
+          },
+          "status": "Published",
+          "stage": 1,
+          "phase": "Pending"
+        },
+        {
+          "label": "fund",
+          "at": "2026-12-26T14:24:52.876Z",
+          "tx": "b8f2cd5c0e64f8088aea7266a3896b45f07508df60d2ce5286bf62dd962c3551",
+          "actor": "client",
+          "funds": {
+            "deposited": "100000000",
+            "locked": "100000000",
+            "provider_pending": "0",
+            "client_pending": "0",
+            "provider_withdrawn": "0",
+            "client_withdrawn": "0"
+          },
+          "status": "Active",
+          "stage": 1,
+          "phase": "Active"
+        },
+        {
+          "label": "terminate_overdue",
+          "at": "2026-12-26T14:27:38.263Z",
+          "tx": "bc081dd24320c22a4b563ea58ebd13a4355b6e45eed2e5e2c59a03753651d5ef",
+          "actor": "client",
+          "funds": {
+            "deposited": "100000000",
+            "locked": "0",
+            "provider_pending": "0",
+            "client_pending": "100000000",
+            "provider_withdrawn": "0",
+            "client_withdrawn": "0"
+          },
+          "status": "Terminated",
+          "stage": 1,
+          "phase": "Settled"
+        },
+        {
+          "label": "withdraw",
+          "at": "2026-12-26T14:27:42.833Z",
+          "tx": "2c2a5d68263a3cbd1578069f1debd35ce7e53a3ca994b48d3f2f12ab49784f70",
+          "actor": "client",
+          "funds": {
+            "deposited": "100000000",
+            "locked": "0",
+            "provider_pending": "0",
+            "client_pending": "0",
+            "provider_withdrawn": "0",
+            "client_withdrawn": "100000000"
+          },
+          "status": "Terminated",
+          "stage": 1,
+          "phase": "Settled"
+        }
+      ]
+    },
+    {
+      "id": "dispute",
+      "title": "Dispute · three milestones",
+      "contract": "CAEOS74PSUHGVDPYP52L7OAPDB6YPIYKKD54VDDLU6M6WJD4QEOPJPBS",
+      "source": "evidence/testnet.json",
+      "browser": false,
+      "complete": true,
+      "checkpoints": [
+        {
+          "label": "Published",
+          "at": "2026-12-26T14:27:47.020Z",
+          "tx": "da3c1411ac11d0353c785269f68ad0b31617e02893413fe77e4ddbf489ce8b42",
+          "actor": "provider",
+          "funds": {
+            "deposited": "0",
+            "locked": "0",
+            "provider_pending": "0",
+            "client_pending": "0",
+            "provider_withdrawn": "0",
+            "client_withdrawn": "0"
+          },
+          "status": "Published",
+          "stage": 1,
+          "phase": "Pending"
+        },
+        {
+          "label": "fund",
+          "at": "2026-12-26T14:27:52.914Z",
+          "tx": "b44c614af94dcee3d0b8f324dfa167b34536873229f4d38ee8dbf8f1b0df0247",
+          "actor": "client",
+          "funds": {
+            "deposited": "300000000",
+            "locked": "300000000",
+            "provider_pending": "0",
+            "client_pending": "0",
+            "provider_withdrawn": "0",
+            "client_withdrawn": "0"
+          },
+          "status": "Active",
+          "stage": 1,
+          "phase": "Active"
+        },
+        {
+          "label": "submit_delivery",
+          "at": "2026-12-26T14:27:58.031Z",
+          "tx": "602f998e97b6fb549f08e1ae357184b16a9a723674bd206a7f11aeee909da024",
+          "actor": "provider",
+          "funds": {
+            "deposited": "300000000",
+            "locked": "300000000",
+            "provider_pending": "0",
+            "client_pending": "0",
+            "provider_withdrawn": "0",
+            "client_withdrawn": "0"
+          },
+          "status": "Active",
+          "stage": 1,
+          "phase": "Submitted"
+        },
+        {
+          "label": "approve",
+          "at": "2026-12-26T14:28:02.207Z",
+          "tx": "2a6892485e93517bf8659b9f7ce6baf225d335c2b3ceacdc1c57b0028dbc7ae7",
+          "actor": "client",
+          "funds": {
+            "deposited": "300000000",
+            "locked": "200000000",
+            "provider_pending": "100000000",
+            "client_pending": "0",
+            "provider_withdrawn": "0",
+            "client_withdrawn": "0"
+          },
+          "status": "Active",
+          "stage": 2,
+          "phase": "Active"
+        },
+        {
+          "label": "raise_dispute",
+          "at": "2026-12-26T14:28:08.226Z",
+          "tx": "3fe2c6c8cb6ca5e857184a4192abd945a9370abea510cf725d55b4886c4147f1",
+          "actor": "client",
+          "funds": {
+            "deposited": "300000000",
+            "locked": "200000000",
+            "provider_pending": "100000000",
+            "client_pending": "0",
+            "provider_withdrawn": "0",
+            "client_withdrawn": "0"
+          },
+          "status": "Disputed",
+          "stage": 2,
+          "phase": "Disputed"
+        },
+        {
+          "label": "resolve_dispute",
+          "at": "2026-12-26T14:28:12.448Z",
+          "tx": "cc0c3c8fd11f4b3bf165b93afbaed9c8aa9e839552a2e033b4f4f500998ec134",
+          "actor": "resolver",
+          "funds": {
+            "deposited": "300000000",
+            "locked": "0",
+            "provider_pending": "140000000",
+            "client_pending": "160000000",
+            "provider_withdrawn": "0",
+            "client_withdrawn": "0"
+          },
+          "status": "Terminated",
+          "stage": 2,
+          "phase": "Settled"
+        },
+        {
+          "label": "withdraw",
+          "at": "2026-12-26T14:28:17.229Z",
+          "tx": "271ca701664d06385ad13785100fb603b6e690c3d83a8cc0820d18667629a391",
+          "actor": "provider",
+          "funds": {
+            "deposited": "300000000",
+            "locked": "0",
+            "provider_pending": "0",
+            "client_pending": "160000000",
+            "provider_withdrawn": "140000000",
+            "client_withdrawn": "0"
+          },
+          "status": "Terminated",
+          "stage": 2,
+          "phase": "Settled"
+        },
+        {
+          "label": "withdraw",
+          "at": "2026-12-26T14:28:23.253Z",
+          "tx": "3b5d01191e55bf425caae3da0b7de0ab0be93edc2751eec0e6e6fe0e2bfcfd5a",
+          "actor": "client",
+          "funds": {
+            "deposited": "300000000",
+            "locked": "0",
+            "provider_pending": "0",
+            "client_pending": "0",
+            "provider_withdrawn": "140000000",
+            "client_withdrawn": "160000000"
+          },
+          "status": "Terminated",
+          "stage": 2,
+          "phase": "Settled"
+        }
+      ]
+    },
+    {
+      "id": "browser-normal",
+      "title": "Normal · browser wallet",
+      "contract": "CAVTY2FUN56T5DYQYPHYDHTBVS4DZ6KBENZBVNGDF5IU3MSFY5VQRK5G",
+      "source": "evidence/browser-normal.json",
+      "browser": true,
+      "complete": true,
+      "checkpoints": [
+        {
+          "label": "after browser publish, before client funding",
+          "at": "2026-12-27T08:41:16.228Z",
+          "tx": "de84c314a5f26a761ccc102534fb2e829020b79ff5b4e2a26887cc7a0a506802",
+          "actor": "provider",
+          "funds": {
+            "deposited": "0",
+            "locked": "0",
+            "provider_pending": "0",
+            "client_pending": "0",
+            "provider_withdrawn": "0",
+            "client_withdrawn": "0"
+          },
+          "status": "Published",
+          "stage": 1,
+          "phase": "Pending"
+        },
+        {
+          "label": "observed after browser fund",
+          "at": "2026-12-27T08:13:11.433Z",
+          "tx": "9c704247c138dbc582178080bc16ce24e470a91529ca6b3c1c91af1b510ca56b",
+          "actor": "client",
+          "funds": {
+            "deposited": "200000000",
+            "locked": "200000000",
+            "provider_pending": "0",
+            "client_pending": "0",
+            "provider_withdrawn": "0",
+            "client_withdrawn": "0"
+          },
+          "status": "Active",
+          "stage": 1,
+          "phase": "Active"
+        },
+        {
+          "label": "observed after first browser delivery",
+          "at": "2026-12-27T08:18:10.447Z",
+          "tx": "9393dd9f7c669a63dd759b7332d4e3aaf5854c811c80265b1479c4eee990e81f",
+          "actor": "provider",
+          "funds": {
+            "deposited": "200000000",
+            "locked": "200000000",
+            "provider_pending": "0",
+            "client_pending": "0",
+            "provider_withdrawn": "0",
+            "client_withdrawn": "0"
+          },
+          "status": "Active",
+          "stage": 1,
+          "phase": "Submitted"
+        },
+        {
+          "label": "observed after first Client approval",
+          "at": "2026-12-27T08:29:43.363Z",
+          "tx": "d2c207ec4bf58f5e74225cef8c6cf94b7c48a34d21f504629806bdf2a9bfd809",
+          "actor": "client",
+          "funds": {
+            "deposited": "200000000",
+            "locked": "100000000",
+            "provider_pending": "100000000",
+            "client_pending": "0",
+            "provider_withdrawn": "0",
+            "client_withdrawn": "0"
+          },
+          "status": "Active",
+          "stage": 2,
+          "phase": "Active"
+        },
+        {
+          "label": "observed after second browser delivery",
+          "at": "2026-12-27T08:35:43.909Z",
+          "tx": "d4e5438f7f203853df1c2299e80341b54a09b5767ab784a9167a47e83bcba0e0",
+          "actor": "provider",
+          "funds": {
+            "deposited": "200000000",
+            "locked": "100000000",
+            "provider_pending": "100000000",
+            "client_pending": "0",
+            "provider_withdrawn": "0",
+            "client_withdrawn": "0"
+          },
+          "status": "Active",
+          "stage": 2,
+          "phase": "Submitted"
+        },
+        {
+          "label": "observed after second Client approval",
+          "at": "2026-12-27T08:37:59.802Z",
+          "tx": "9e11bccc4c5ef6ad3eed2ed81bd46051a8b2fcdaa20d8386d4751824ae7eb248",
+          "actor": "client",
+          "funds": {
+            "deposited": "200000000",
+            "locked": "0",
+            "provider_pending": "200000000",
+            "client_pending": "0",
+            "provider_withdrawn": "0",
+            "client_withdrawn": "0"
+          },
+          "status": "Completed",
+          "stage": 2,
+          "phase": "Settled"
+        },
+        {
+          "label": "observed after Provider browser withdrawal",
+          "at": "2026-12-27T08:41:16.221Z",
+          "tx": "84e3c1a009823c476b6910c4732cee024feaafabd5118a1ba887e93adcfcea29",
+          "actor": "provider",
+          "funds": {
+            "deposited": "200000000",
+            "locked": "0",
+            "provider_pending": "0",
+            "client_pending": "0",
+            "provider_withdrawn": "200000000",
+            "client_withdrawn": "0"
+          },
+          "status": "Completed",
+          "stage": 2,
+          "phase": "Settled"
+        }
+      ]
+    }
+  ]
+}

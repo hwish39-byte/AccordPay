@@ -4,7 +4,7 @@
 
 AccordPay helps independent developers working with overseas clients agree on scope, pricing and acceptance criteria before work begins. Clients fund an isolated escrow in full, developers deliver by milestone, and recipients withdraw their allocated funds after settlement.
 
-> **Stellar Testnet demonstration only.** DemoUSD is a test asset with no real-dollar backing or redemption promise. Full real-wallet acceptance is incomplete, and production deployment is not configured.
+> **Stellar Testnet demonstration only.** DemoUSD is a test asset with no real-dollar backing or redemption promise. Full real-wallet acceptance is incomplete. Vercel frontend deployment is configured; a hosted backend and production database are not.
 
 [Quick start](#quick-start) · [Wallet walkthrough](#wallet-walkthrough) · [Architecture](#architecture-and-repository-layout) · [Tests and verification](#tests-and-verification) · [Documentation](docs/README.md) · [Demo video](deliverables/demo-video/final/accordpay-demo-en-final.mp4)
 
@@ -20,7 +20,7 @@ AccordPay helps independent developers working with overseas clients agree on sc
 
 ## Demo and verification status
 
-The current working tree includes a [final English demo video](deliverables/demo-video/final/accordpay-demo-en-final.mp4), [subtitles](deliverables/demo-video/final/accordpay-demo-en-final.srt) and [production notes](deliverables/demo-video/final/README.md). The recording follows a real two-milestone Testnet order, with waits shortened in the edit. Its [receipt table](deliverables/demo-video/evidence-en.md) records seven transactions and a 20 DemoUSD withdrawal. Availability from the remote repository depends on whether these new delivery files have been committed.
+The repository includes a [final English demo video](deliverables/demo-video/final/accordpay-demo-en-final.mp4), [subtitles](deliverables/demo-video/final/accordpay-demo-en-final.srt) and [production notes](deliverables/demo-video/final/README.md). The recording follows a real two-milestone Testnet order, with waits shortened in the edit. Its [receipt table](deliverables/demo-video/evidence-en.md) records seven transactions and a 20 DemoUSD withdrawal. The demo is also available on [YouTube](https://www.youtube.com/watch?v=A4LdJgJvois).
 
 | Verification layer                             | Recorded result                                                            | Scope                                                                                      |
 | ---------------------------------------------- | -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
@@ -38,7 +38,7 @@ These are retained verification records, not live chain queries. Testnet resets 
 
 ### Requirements
 
-- **Node.js 24.15.0+; Node 24 recommended**, with npm 11. The API uses Node's built-in SQLite.
+- **Node.js 24.15.0 or newer within Node 24**, with npm 11. The repository pins the Node major to `24.x`; the API uses Node's built-in SQLite.
 - Rust, Stellar CLI and a wallet are unnecessary for public browsing and frontend development.
 - Contract tests, compilation and a fresh Testnet deployment additionally require Rust 1.88.0 and the `wasm32v1-none` target.
 
@@ -80,6 +80,16 @@ node node_modules/vite/bin/vite.js preview --config web/vite.config.ts --host 12
 ```
 
 Open [http://127.0.0.1:5176](http://127.0.0.1:5176). This previews public pages without starting the API. Private documents and transaction operations require the full service. `dist/` is generated output ignored by Git. Video production has a separate toolchain; running the application does not require dependencies from `demo-video/`.
+
+### Deploy the public frontend to Vercel
+
+Import this repository's `main` branch into Vercel. Keep **Root Directory at the repository root**, choose Vite, and use Node 24.x. The root [vercel.json](vercel.json) sets `npm ci`, `npm run build`, output `dist`, and the single-page-app rewrite needed for direct `/demo`, `/verify` and workspace links. Do not select `web/` as the Vercel project root: the build also reads shared code, scripts and public evidence outside that directory.
+
+No environment variables or wallet secrets are required for the public frontend. Vercel regenerates `dist/`; it is not committed. The [project emblem](deliverables/branding/accordpay-logo.png) and demo video remain repository delivery assets, not frontend public URLs.
+
+After deployment, open `/`, `/demo` and `/verify` in a private browser window and reload each page. Use the public production domain for judges and verify it does not require a Vercel login. This repository configuration does not establish a successful cloud deployment; the site must be checked after import.
+
+This is a **frontend-only deployment**. Wallet login, participant documents, publishing, funding and withdrawals require a separately hosted API and persistent database. The current Vite development proxy is local-only; `vercel.json` does not route `/api` to a backend. See [deployment notes](docs/vercel-deployment.md) before enabling real business actions.
 
 ## Wallet walkthrough
 

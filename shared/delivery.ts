@@ -24,6 +24,7 @@ const rootFiles = [
   "package.json",
   "package-lock.json",
   "tsconfig.json",
+  "vercel.json",
   "README.md",
   "LICENSE",
 ];
@@ -102,6 +103,7 @@ export function sourceInputs(root: string) {
         "package.json",
         "package-lock.json",
         "tsconfig.json",
+        "vercel.json",
       ].includes(path),
   );
   const files = fileMap(root, names);

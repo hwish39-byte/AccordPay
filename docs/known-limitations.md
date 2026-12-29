@@ -19,7 +19,7 @@ This is the current working-tree boundary. For dated checks, use [verification i
 
 ## Local storage, documents and operations
 
-- The API is a loopback demo service with one persistent SQLite writer. Public HTTPS hosting, production request limiting and multiple-instance operation are not configured. The static public pages can be previewed without the API; that does not make private documents or transaction services available.
+- The API is a loopback demo service with one persistent SQLite writer. Production API hosting, request limiting and multiple-instance operation are not configured. A [Vercel frontend configuration](vercel-deployment.md) is supplied for static public pages; cloud deployment remains unverified, and that frontend configuration does not make private documents or transaction services available.
 - Private documents remain participant-only. Their loss is not repaired from a chain digest. Snapshots bind the manifest version, not remote file contents, accessibility or delivery quality. The committed seed contains only attributed public synthetic materials.
 - Malformed/unavailable transaction storage conservatively pauses funds actions while public browsing continues. Unknown original metadata cannot be invented. RPC receipts outside retention may prevent completing index repair even when a transaction previously succeeded. See [operations](operations.md).
 - Consent is bound to wallet, order and verified terms. Private material drafts are held in the mounted Order workspace's memory, isolated by wallet/order/stage/kind; full reload or leaving the workspace discards them. Login is also in memory and must be repeated after full reload. Recovery metadata and step progress are durable in the browser.

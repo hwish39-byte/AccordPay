@@ -1,0 +1,26 @@
+{
+  "checked_at": "2026-12-29T14:29:20Z",
+  "scope": "local Vite preview of independent install/build; does not emulate or verify Vercel cloud routing",
+  "routes": [
+    {
+      "route": "/",
+      "status": 200
+    },
+    {
+      "route": "/demo",
+      "status": 200
+    },
+    {
+      "route": "/verify",
+      "status": 200
+    },
+    {
+      "route": "/app",
+      "status": 200
+    },
+    {
+      "route": "/app/projects/new",
+      "status": 200
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 $ npm run test:contract
-Started: 2026-12-29T13:46:56.368Z
-Completed: 2026-12-29T13:46:59.321Z
+Started: 2026-12-29T14:28:00.922Z
+Completed: 2026-12-29T14:28:03.313Z
 Exit: 0
 
 
@@ -17,31 +17,31 @@ warning: use of deprecated method `soroban_sdk::events::Events::publish`: use th
 
 warning: `accordpay-escrow` (lib) generated 1 warning
 warning: `accordpay-escrow` (lib test) generated 1 warning (1 duplicate)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.01s
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.87s
      Running unittests src/lib.rs (target/debug/deps/accordpay_escrow-8e902359343c72af)
 
 running 19 tests
 test test::constructor_requires_provider_and_is_not_callable_again ... ok
 test test::failed_funding_has_no_partial_ledger ... ok
 test test::extra_transfer_and_ttl ... ok
-test test::missing_and_wrong_authorization ... ok
-test test::failed_withdrawal_rolls_back_and_retries ... ok
 test test::allocation_bounds_and_state_race ... ok
-test test::normal_two_stages_and_independent_withdrawal ... ok
+test test::missing_and_wrong_authorization ... ok
 test test::delivery_boundaries ... ok
+test test::failed_withdrawal_rolls_back_and_retries ... ok
+test test::normal_two_stages_and_independent_withdrawal ... ok
 test test::offer_hash_expiry_withdrawal_and_repeat ... ok
 test test::persistent_snapshot_restores_initialized_disputed_ledger ... ok
-test test::invalid_constructor_parameters ... ok
-test test::overdue_dispute_execution_order_and_no_automatic_resolution ... ok
-test test::ordinary_mode_limits_and_overflow ... ok
 test test::repeated_delivery_future_isolation_and_all_wrong_roles ... ok
+test test::ordinary_mode_limits_and_overflow ... ok
+test test::overdue_dispute_execution_order_and_no_automatic_resolution ... ok
+test test::invalid_constructor_parameters ... ok
 test test::all_decision_roles_are_bound_to_root_authorization ... ok
 test test::ttl_maintenance_preserves_full_ledger ... ok
 test test::overdue_boundaries_and_history ... ok
 test test::dispute_three_stages_all_splits ... ok
 test test::review_boundaries ... ok
 
-test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.49s
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.34s
 
    Doc-tests accordpay_escrow
 

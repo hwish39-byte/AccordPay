@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "started_at": "2026-12-29T13:46:56.359Z",
-  "completed_at": "2026-12-29T13:47:03.174Z",
+  "started_at": "2026-12-29T14:28:00.920Z",
+  "completed_at": "2026-12-29T14:28:05.408Z",
   "mode": "local automated checks; no new chain execution or wallet signing",
-  "source_aggregate": "fd9ca9528c6d631115896451514660d8cf158e8b8d3cfce93054b278d7e41b4a",
+  "source_aggregate": "4881ce200a02b24295b569a4dade80fc227a3b93162dca1d337f3fb3e6d0f72a",
   "source_files": {
     ".env.example": {
       "sha256": "5f4eb6feeebb00c7cea8cfb60108b19970bf1c386a422215768b12e3fc308759",
@@ -34,12 +34,12 @@
       "bytes": 17959
     },
     "package-lock.json": {
-      "sha256": "cf5db9d315fd0893f9f23b894c105109a9cc382eab0f54c1be6adcd2798e5257",
-      "bytes": 112493
+      "sha256": "d0f66011d84e25ad712bb2140bf7e4473daf3d40483bd57e1af6371eabf234a0",
+      "bytes": 112488
     },
     "package.json": {
-      "sha256": "28ac66c45fee3d317224277ec5e413531282e0aa15b11da105749e6fdf64e7e8",
-      "bytes": 2533
+      "sha256": "e79678884cfa8788333741b2f72a948a3809a4c60f7b61738ec67b17d933e261",
+      "bytes": 2528
     },
     "rust-toolchain.toml": {
       "sha256": "970af0887eb03b6abfa7b674e011810c1dcde4aac5256bfb5f204520e8bbd39f",
@@ -158,8 +158,8 @@
       "bytes": 3186
     },
     "shared/delivery.ts": {
-      "sha256": "0af0f75ebb112059425a7f4d9db7ee7190fe2f6b94dcf4825f7d39b0d4631763",
-      "bytes": 4302
+      "sha256": "9bb8f7376a28c8a3873e9418e8bbf5645624bdab7fb28412929b5c5e321d1532",
+      "bytes": 4342
     },
     "shared/fees.test.ts": {
       "sha256": "456a2efd0deec2bf4b92a010e331794b4fb1d0f24fc4f7ebe6e4f62ebf79d644",
@@ -240,6 +240,10 @@
     "tsconfig.json": {
       "sha256": "741a66a751274073ea88b6e5bbb0482f7eef24e646a39a40d35238e22b0535f4",
       "bytes": 378
+    },
+    "vercel.json": {
+      "sha256": "0a23edc36d2d0f48662efd7cba9b646378b2ddc70a05b2c0ff351738c6d7060c",
+      "bytes": 267
     },
     "web/index.html": {
       "sha256": "53627e0d847e47ef888c02ad3537c28b4e3d092af8c18e5c92875e9a1e3d01be",
@@ -393,8 +397,8 @@
         "npm",
         "test"
       ],
-      "started_at": "2026-12-29T13:46:56.363Z",
-      "completed_at": "2026-12-29T13:46:59.237Z",
+      "started_at": "2026-12-29T14:28:00.920Z",
+      "completed_at": "2026-12-29T14:28:02.938Z",
       "exit_code": 0,
       "tests_passed": 55,
       "log": "deliverables/logs/service-tests.txt"
@@ -406,8 +410,8 @@
         "run",
         "test:contract"
       ],
-      "started_at": "2026-12-29T13:46:56.368Z",
-      "completed_at": "2026-12-29T13:46:59.321Z",
+      "started_at": "2026-12-29T14:28:00.922Z",
+      "completed_at": "2026-12-29T14:28:03.313Z",
       "exit_code": 0,
       "tests_passed": 19,
       "log": "deliverables/logs/contract-tests.txt"
@@ -419,8 +423,8 @@
         "run",
         "build"
       ],
-      "started_at": "2026-12-29T13:46:56.373Z",
-      "completed_at": "2026-12-29T13:47:03.164Z",
+      "started_at": "2026-12-29T14:28:00.923Z",
+      "completed_at": "2026-12-29T14:28:05.403Z",
       "exit_code": 0,
       "tests_passed": null,
       "log": "deliverables/logs/web-build.txt"
@@ -432,8 +436,8 @@
         "diff",
         "--check"
       ],
-      "started_at": "2026-12-29T13:46:56.377Z",
-      "completed_at": "2026-12-29T13:46:56.419Z",
+      "started_at": "2026-12-29T14:28:00.924Z",
+      "completed_at": "2026-12-29T14:28:00.964Z",
       "exit_code": 0,
       "tests_passed": null,
       "log": "deliverables/logs/diff-check.txt"

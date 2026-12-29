@@ -7,6 +7,7 @@ For installation and startup, use the [project README](../README.md#quick-start)
 | Understand the system and funds rules | [Architecture](architecture.md), [decisions](decisions.md), [known limitations](known-limitations.md) |
 | Inspect current checks and chain evidence | [Verification index](verification-index.md), [Testnet evidence index](../deliverables/testnet-evidence-index.md) |
 | Reproduce installation | [Clean-install verification](clean-install-verification.md) |
+| Deploy the public frontend | [Vercel configuration and backend boundary](vercel-deployment.md) |
 | Operate the API, database and transaction recovery | [Operations](operations.md) |
 | Understand workspace behavior | [Workspace](workspace-verification.md), [creation/drafts/sharing](creation-verification.md), [funds and withdrawals](payments-verification.md) |
 | Run automated browser checks | [Browser regression guide](reliability-verification.md) |

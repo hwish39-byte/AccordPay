@@ -1,0 +1,7 @@
+{
+  "checked_at": "2026-12-29T14:28:30.979155+00:00",
+  "check": "vercel.json against the official JSON schema",
+  "schema_url": "https://openapi.vercel.sh/vercel.json",
+  "result": "passed",
+  "scope": "configuration validation only; no Vercel cloud build or deployment"
+}

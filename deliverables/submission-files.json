@@ -1,20 +1,8 @@
 {
-  "created_at": "2026-12-29T13:49:37.512Z",
-  "base_commit": "0c5be14cdc94a036b3ba0ac886f26937ae1bde87",
+  "created_at": "2026-12-29T14:30:58.668Z",
+  "base_commit": "cb8e98376a34e04b565a5aab833891cd5e5135ab",
   "action": "Review inventory only; no staging, commit or push",
   "files": [
-    {
-      "path": ".gitignore",
-      "status": " M",
-      "group": "implementation and tests",
-      "recommendation": "include"
-    },
-    {
-      "path": "DESIGN.md",
-      "status": " D",
-      "group": "documentation",
-      "recommendation": "include deletion"
-    },
     {
       "path": "README.md",
       "status": " M",
@@ -22,86 +10,14 @@
       "recommendation": "include"
     },
     {
+      "path": "deliverables/branding/accordpay-logo.png",
+      "status": "??",
+      "group": "delivery artifacts",
+      "recommendation": "include"
+    },
+    {
       "path": "deliverables/browser-results.json",
       "status": " M",
-      "group": "delivery artifacts",
-      "recommendation": "include"
-    },
-    {
-      "path": "deliverables/demo-video/README.md",
-      "status": "??",
-      "group": "delivery artifacts",
-      "recommendation": "include"
-    },
-    {
-      "path": "deliverables/demo-video/accordpay-demo-en.srt",
-      "status": "??",
-      "group": "delivery artifacts",
-      "recommendation": "include"
-    },
-    {
-      "path": "deliverables/demo-video/edit-timeline.json",
-      "status": "??",
-      "group": "delivery artifacts",
-      "recommendation": "include"
-    },
-    {
-      "path": "deliverables/demo-video/evidence-en.md",
-      "status": "??",
-      "group": "delivery artifacts",
-      "recommendation": "include"
-    },
-    {
-      "path": "deliverables/demo-video/export-checks.json",
-      "status": "??",
-      "group": "delivery artifacts",
-      "recommendation": "include"
-    },
-    {
-      "path": "deliverables/demo-video/final/README.md",
-      "status": "??",
-      "group": "delivery artifacts",
-      "recommendation": "include"
-    },
-    {
-      "path": "deliverables/demo-video/final/accordpay-demo-en-final.mp4",
-      "status": "??",
-      "group": "delivery artifacts",
-      "recommendation": "include"
-    },
-    {
-      "path": "deliverables/demo-video/final/accordpay-demo-en-final.srt",
-      "status": "??",
-      "group": "delivery artifacts",
-      "recommendation": "include"
-    },
-    {
-      "path": "deliverables/demo-video/final/edit-timeline.json",
-      "status": "??",
-      "group": "delivery artifacts",
-      "recommendation": "include"
-    },
-    {
-      "path": "deliverables/demo-video/final/narration-en-final.txt",
-      "status": "??",
-      "group": "delivery artifacts",
-      "recommendation": "include"
-    },
-    {
-      "path": "deliverables/demo-video/final/quality-checks.json",
-      "status": "??",
-      "group": "delivery artifacts",
-      "recommendation": "include"
-    },
-    {
-      "path": "deliverables/demo-video/narration-en.txt",
-      "status": "??",
-      "group": "delivery artifacts",
-      "recommendation": "include"
-    },
-    {
-      "path": "deliverables/demo-video/poster.jpg",
-      "status": "??",
       "group": "delivery artifacts",
       "recommendation": "include"
     },
@@ -118,19 +34,31 @@
       "recommendation": "include"
     },
     {
-      "path": "deliverables/logs/final-video-check.txt",
-      "status": "??",
-      "group": "delivery artifacts",
-      "recommendation": "include"
-    },
-    {
       "path": "deliverables/logs/service-tests.txt",
       "status": " M",
       "group": "delivery artifacts",
       "recommendation": "include"
     },
     {
-      "path": "deliverables/logs/startup-check.txt",
+      "path": "deliverables/logs/vercel-clean-build.txt",
+      "status": "??",
+      "group": "delivery artifacts",
+      "recommendation": "include"
+    },
+    {
+      "path": "deliverables/logs/vercel-clean-install.txt",
+      "status": "??",
+      "group": "delivery artifacts",
+      "recommendation": "include"
+    },
+    {
+      "path": "deliverables/logs/vercel-config.txt",
+      "status": "??",
+      "group": "delivery artifacts",
+      "recommendation": "include"
+    },
+    {
+      "path": "deliverables/logs/vercel-preview.txt",
       "status": "??",
       "group": "delivery artifacts",
       "recommendation": "include"
@@ -143,19 +71,19 @@
     },
     {
       "path": "deliverables/manifest.json",
-      "status": " M",
+      "status": "??",
       "group": "delivery artifacts",
       "recommendation": "include"
     },
     {
       "path": "deliverables/submission-files.json",
-      "status": " M",
+      "status": "??",
       "group": "delivery artifacts",
       "recommendation": "include"
     },
     {
       "path": "deliverables/submission-files.md",
-      "status": " M",
+      "status": "??",
       "group": "delivery artifacts",
       "recommendation": "include"
     },
@@ -166,116 +94,8 @@
       "recommendation": "include"
     },
     {
-      "path": "demo-video/README.md",
-      "status": "??",
-      "group": "implementation and tests",
-      "recommendation": "include"
-    },
-    {
-      "path": "demo-video/package-lock.json",
-      "status": "??",
-      "group": "implementation and tests",
-      "recommendation": "include"
-    },
-    {
-      "path": "demo-video/package.json",
-      "status": "??",
-      "group": "implementation and tests",
-      "recommendation": "include"
-    },
-    {
-      "path": "demo-video/record.html",
-      "status": "??",
-      "group": "implementation and tests",
-      "recommendation": "include"
-    },
-    {
-      "path": "demo-video/scripts/align-captions.py",
-      "status": "??",
-      "group": "implementation and tests",
-      "recommendation": "include"
-    },
-    {
-      "path": "demo-video/scripts/build-edit.py",
-      "status": "??",
-      "group": "implementation and tests",
-      "recommendation": "include"
-    },
-    {
-      "path": "demo-video/scripts/build-revised-picture.py",
-      "status": "??",
-      "group": "implementation and tests",
-      "recommendation": "include"
-    },
-    {
-      "path": "demo-video/scripts/finalize-edit.py",
-      "status": "??",
-      "group": "implementation and tests",
-      "recommendation": "include"
-    },
-    {
-      "path": "demo-video/scripts/preflight.ts",
-      "status": "??",
-      "group": "implementation and tests",
-      "recommendation": "include"
-    },
-    {
-      "path": "demo-video/scripts/prepare-browser.mjs",
-      "status": "??",
-      "group": "implementation and tests",
-      "recommendation": "include"
-    },
-    {
-      "path": "demo-video/scripts/render-aligned-final.py",
-      "status": "??",
-      "group": "implementation and tests",
-      "recommendation": "include"
-    },
-    {
-      "path": "demo-video/scripts/repair-narration.py",
-      "status": "??",
-      "group": "implementation and tests",
-      "recommendation": "include"
-    },
-    {
-      "path": "demo-video/scripts/transcribe-narration.py",
-      "status": "??",
-      "group": "implementation and tests",
-      "recommendation": "include"
-    },
-    {
-      "path": "demo-video/scripts/verify-current.ts",
-      "status": "??",
-      "group": "implementation and tests",
-      "recommendation": "include"
-    },
-    {
-      "path": "docs/demo-video/README.md",
-      "status": "??",
-      "group": "documentation",
-      "recommendation": "include"
-    },
-    {
-      "path": "docs/demo-video/order-inputs.json",
-      "status": "??",
-      "group": "documentation",
-      "recommendation": "include"
-    },
-    {
-      "path": "docs/demo-video/receipts.csv",
-      "status": "??",
-      "group": "documentation",
-      "recommendation": "include"
-    },
-    {
-      "path": "docs/demo-video/recorded-evidence.json",
-      "status": "??",
-      "group": "documentation",
-      "recommendation": "include"
-    },
-    {
-      "path": "docs/demo-video/recorded-evidence.md",
-      "status": "??",
+      "path": "docs/README.md",
+      "status": " M",
       "group": "documentation",
       "recommendation": "include"
     },
@@ -286,13 +106,25 @@
       "recommendation": "include"
     },
     {
+      "path": "docs/vercel-deployment.md",
+      "status": "??",
+      "group": "documentation",
+      "recommendation": "include"
+    },
+    {
       "path": "docs/verification-index.md",
       "status": " M",
       "group": "documentation",
       "recommendation": "include"
     },
     {
-      "path": "scripts/source-manifest.ts",
+      "path": "package-lock.json",
+      "status": " M",
+      "group": "implementation and tests",
+      "recommendation": "include"
+    },
+    {
+      "path": "package.json",
       "status": " M",
       "group": "implementation and tests",
       "recommendation": "include"
@@ -300,6 +132,12 @@
     {
       "path": "shared/delivery.ts",
       "status": " M",
+      "group": "implementation and tests",
+      "recommendation": "include"
+    },
+    {
+      "path": "vercel.json",
+      "status": "??",
       "group": "implementation and tests",
       "recommendation": "include"
     }

@@ -1,0 +1,3 @@
+npm warn deprecated @stellar/freighter-api@6.0.2: @stellar/freighter-api is deprecated. Use @stellar/varial-sdk for new features. Bug fixes continue for now.
+
+added 180 packages in 3s
